@@ -854,3 +854,32 @@ note・コンテンツ制作
 ステータス：新規★候補なし。既存ドラフト2件（`job-posting-fit-score`・`invoice-tax-prep`）への注記追記のみ実施。`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加は見送り。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-19）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-11-21（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照はHEAD detached状態だったが、`origin/main`とは完全一致（遅れなし）していたため`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補**：なし（4カテゴリすべて）
+
+**既存ドラフトへの実装参考追記**
+- `invoice-tax-prep`ドラフトに、**マネーフォワード クラウド会計 公式MCPサーバー**（https://biz.moneyforward.com/accounting/smb/function/mcp/ ）を追記。freee公式MCP（既出）とは別会社・別製品の公式MCPで、仕訳取得・作成・更新や残高試算表取得等に対応。公式SaaS機能のためライセンス不確実性は無いが、1時間ごとの再認証・AI学習データ提供オプトアウト設定必須という注意点がある。請求書発行・確定申告そのものへの直接対応は未確認のため、採用検討時に別途確認が必要と明記した
+
+**ネタ帳（今回の調査分・補足のみ）**
+
+転職活動
+- 新規性なし。`MadsLorentzen/ai-job-search`（MIT、`/scrape`→`/apply`で求人検索・応募を自動化、star数は出典間で12.9k〜33kと不一致）を確認したが、既存の「応募代行・スクレイピング系は規約・方針不一致で不採用」路線に該当するため不採用（LoopCV・SkillMatch MCP等と同カテゴリ）
+
+note・コンテンツ制作
+- 新規性なし（弱い候補1件のみ、確度低く記録に留める）：**Note Writer & AI Publisher**（mcpmarket.com掲載）。note.com向けSEO最適化記事作成＋AI画像生成込み自動投稿とされるが、出典はコミュニティディレクトリのみでライセンス・一次リポジトリ未確認。既出`GarlondWorks note-article`と機能重複が大きく独立候補とは言い難い
+
+個人の業務効率
+- 上記マネーフォワード公式MCP以外では新規性なし。Executive Assistant系（jay-stacey/executive-assistant、jeremylongshore系、ailabs-393 personal-assistant等）も複数ヒットしたが、いずれも既出Google Workspace MCP＋Todoist/Jira/Linear等の組み合わせで機能重複、出典もコミュニティディレクトリのみでライセンス未検証のため報告対象外
+
+チームの業務効率
+- 新規性のある候補は確度が低いため★候補にはせず参考メモのみ：**SalesNow MCP連携事例**（salesnow.jp記事、出典1件・ネットワーク制限でWebFetch不可・本文未検証）。BtoB SaaS企業向けに対象企業動向を週次自動確認→Slack通知し、営業朝会準備の週8時間をゼロにしたと報告。営業インテリジェンス×Slack通知という既出事例にない組み合わせだが、出典・数値・ライセンス/料金体系いずれも未検証のため即反映は非推奨
+
+ステータス：新規★候補なし。`invoice-tax-prep`ドラフトへの実装参考追記のみ実施。`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加は見送り。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-20）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
