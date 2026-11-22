@@ -883,3 +883,39 @@ note・コンテンツ制作
 ステータス：新規★候補なし。`invoice-tax-prep`ドラフトへの実装参考追記のみ実施。`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加は見送り。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-20）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-11-22（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`はHEAD detached状態だったが、`origin/main`とは完全一致（遅れなし）していたため`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（categories.mdに反映。ドラフト化は見送り）**
+- **[xungirl/jd-resume-tailor]**（https://github.com/xungirl/jd-resume-tailor 、GitHub本体を直接確認：MIT・0 stars・54 commits・公開直後）：既存の経歴から「事実バンク」を作り求人票に合わせて選択・並べ替えのみで履歴書を作る（新しい実績の捏造禁止）、根拠のないスキルは「準備すべきギャップ」として報告するという発想。`job-hunt-kit`に無い「捏造防止＋ギャップの面接対策への変換」という工程
+  - 判断：0 stars・公開直後（2026-11-20に3エージェントでのE2Eテストを実施したと記載されたばかり）で実績・継続性が未確認のため、即ドラフト化はせず`categories.md`「未導入・検討中」に★候補として追記のみ。求人票取得のATS API連携部分は規約・個人情報観点で不採用（手動貼り付け前提に読み替える）
+
+**既存ドラフトへの実装参考追記**
+- `invoice-tax-prep`ドラフトに、`Ryou-Koshimizu/japan-business-mcp`（GitHub本体を直接確認：MIT・0 stars・54 commits）を追記。和暦変換・祝日営業日計算・支払期日算出・適格請求書登録番号チェック・消費税/源泉徴収計算・印紙税判定等12ツールを、LLMの推測ではなく決定的な計算ツールとして提供する発想が、本ドラフトが「要確認」としてきた税額計算部分の実装参考になる。0 stars・公開直後のため採用時は動作確認が必要
+
+**ネタ帳（今回の調査分）**
+
+転職活動
+- `mark-ua/claude-career-kit`（MIT、全スキルが`master-resume.json`という単一の事実データを参照する設計）：設計思想のみ参考メモ。同リポジトリのjob-huntスキル自体はLinkedIn/Indeed等をブラウザ巡回して求人をランク付けする構成のため、既出の「応募代行・スクレイピング系は方針不一致で不採用」に該当し不採用
+- `Remotivated/job-hunt-skills`（MIT、20★）：proof-asset-creator（実績の証拠化）・claim-check（主張の裏取り）という着眼点はevidence-miner（squerne/open-career-skills、2026-10-25既出）と同系統。新規候補には追加せず参考メモ
+- `autopilot-jobhunt`（206★、130社の採用ページを夜間巡回しスコア・Telegram通知）：既出の「応募代行・スクレイピング系」路線のため不採用
+- その他（sourikduttanyu/interview-prep、resume-mcp-server、Faizee-Asad/job-seeker-claude-skills）は既出領域との重複または成熟度不明で保留
+
+note・コンテンツ制作
+- note.com/qiita.com/claudskills.comがこのクラウド実行環境のネットワーク許可リスト外で本文取得不可（既出の制約と同様）。検索スニペットのみで`shimayuz/note-com-mcp`・`go-555-note-post-mcp`（いずれも非公式note API、下書き作成まででPlaywrightログイン必須、公開は人手）を確認したが、既出の「note自動投稿は規約上要注意」の範囲内のためネタ帳止まり
+
+個人の業務効率
+- `freelancer-ops-mcp`（Apache-2.0、0★）：受注〜請求督促・工数集計のワークフロー8種26ツールだが、Stripe/Linear/Gmail等の海外SaaS前提で日本の個人事業主向けではなく既出のGoogle Workspace MCP系と機能重複。ネタ帳止まり
+- `alirezarezvani/claude-skills`（410スキル集）：規模が大きく個別品質未確認のため不採用寄り
+
+チームの業務効率／AIコンサル方向
+- Anthropic公式「Operationsプラグイン」（`anthropics/knowledge-work-plugins`内、既出11分野の一部と判断）：ベンダー管理・プロセス文書化・変更管理等。新規性は低いがネタ帳止まり（`ai-workflow-redesign`の前段に使える可能性）
+- `takusaotome.github.io`のスキルライブラリ（Change Management Consultant等、日本語対応）：ライセンス・更新日未確認のため参考メモ程度
+
+ステータス：新規★候補1件（xungirl/jd-resume-tailor）を`categories.md`に反映。ドラフト作成は見送り（0 stars・公開直後のため）。`invoice-tax-prep`ドラフトへ実装参考1件追記。`スキル活用一覧.xlsx`は今回対象の新規行なし（ドラフト未作成のため）。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-21）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

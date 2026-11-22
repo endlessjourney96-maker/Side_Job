@@ -75,6 +75,7 @@
 - [転職活動最適化（求人分析・書類カスタマイズ）実践ガイド](https://library.libecity.com/articles/01KQ15KN1N3210WWDFZVBMY320)（2026-10-22調査）：フォルダ運用で複数社の求人比較→書類カスタマイズを繰り返す手順。`job-hunt-kit`の運用改善に参考
 - 転職エージェント向けClaude Code活用セミナー（2026-10-22調査）：求職者本人向けではなくエージェント業界側の動向。AIコンサル方向の市場感として一応メモ
 - ★[squerne/open-career-skills](https://trendshift.io/repositories/75916)（2026-10-25調査、MITライセンス）：evidence-miner（git履歴・過去資料から実績を自動抽出しSTARストーリー化）という発想が`job-hunt-kit`に無い工程。実績の裏取りをレビュー担当が行う二段構成も品質チェックの参考
+- ★[xungirl/jd-resume-tailor](https://github.com/xungirl/jd-resume-tailor)（2026-11-22調査、GitHub本体を直接確認：MIT・0 stars・公開直後）：既存の経歴から「事実バンク」を作り、求人票に合わせて箇条書きを選択・並べ替えるだけで新しい実績を作らない（捏造禁止）、根拠のないスキルは「準備すべきギャップ」として報告するという発想。`job-hunt-kit`にない「捏造防止＋ギャップの面接対策への変換」という工程。求人票の自動取得(ATS API)部分は規約・個人情報観点で不採用、求人票の手動貼り付け前提に読み替える想定。0 stars・公開直後で実績が無いため、即ドラフト化はせず次回以降`job-hunt-kit`への機能追加候補として検討
 
 ### 個人の業務効率
 - ★Executive Assistant Persona／Claude Blattmanの非エンジニア向けツールキット：「コードを書かずにAIに運用を任せる」という自分のスタンスに最も近く、note記事の切り口としても使える
