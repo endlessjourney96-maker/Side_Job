@@ -919,3 +919,37 @@ note・コンテンツ制作
 ステータス：新規★候補1件（xungirl/jd-resume-tailor）を`categories.md`に反映。ドラフト作成は見送り（0 stars・公開直後のため）。`invoice-tax-prep`ドラフトへ実装参考1件追記。`スキル活用一覧.xlsx`は今回対象の新規行なし（ドラフト未作成のため）。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-21）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-11-23（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`は`origin/main`と完全に一致していた（HEAD detachedや参照キャッシュのズレは発生せず）。作業ツリーに未コミットの変更も無し。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規ドラフト作成：[salary-negotiation]**
+- 2026-09-11から「優先度B・未着手」のままだった`salary-negotiation`候補（年収証憑＋市場価値から交渉戦略を作る）について、今回`davila7/claude-code-templates`（MIT、GitHub star 25k〜30k超の大規模・頻繁更新スキル集）内に`salary-negotiation-prep`／`offer-comparison-analyzer`という2スキルを発見。市場相場調査→交渉戦略立案→BATNA（交渉決裂時の代替案）整理→基本給以外の交渉項目設定、複数内定を総報酬ベースで比較するロジックを持つ。`job-hunt-kit`は内定後（交渉・複数内定比較）の工程を持たないため有望と判断し、`skill-scout/drafts/salary-negotiation/SKILL.md`としてドラフト化した（コードそのものの移植ではなく発想の再設計。リポジトリ規模が大きく該当スキルファイル個別の内容は直接確認できていない旨を注記済み）
+  - `categories.md`「未導入・検討中」（転職活動）と`スキル活用一覧.xlsx`に新規行として反映済み
+  - ステータス：ドラフト作成済み（→ `skill-scout/drafts/salary-negotiation`）。本採用判断はユーザー確認後
+
+**既存ドラフトへの実装参考追記**
+- `invoice-tax-prep`ドラフトに2件追記：①`estimate-creator`（作者mashharuki、skillsmp.com/Smithery上で公開、ライセンス未確認）の「原価÷(1−粗利率)」で販売単価を自動算出し原価情報に社外秘フラグを付す発想。②Telegram/LINE経由でレシート写真を送るだけでマネーフォワード等への仕訳登録まで行う運用（複数の個人ブログ実践例、再現可能なOSS実装は未発見のため発想の参考止まり）
+
+**新規候補（ネタ帳に追加。★だが低実績のため発想のみ参考に）**
+- note・コンテンツ制作：**note-serial-monetization**（skills.sh、kimny1143/claude-code-template内）：連載noteの無料/有料の線引きと価格設計（稀少性に応じた100〜1,980円の価格帯提案、安価スタート→値上げ運用）をAIに判断させる発想。既存7工程（note-boss以下）は構成・切り口までで「マネタイズ設計」工程を持たないため新規性ありと判断したが、インストール34件・スター4件と採用実績が極小でライセンス未確認のため、コード移植ではなく価格設計ロジックのみを参考にする方針。`categories.md`・`スキル活用一覧.xlsx`に「検討中（要注意）」として反映済み
+
+**ネタ帳（補強メモのみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- その他は既知候補の再ヒットのみ。`varunr89/resume-tailoring-skill`（既出のjd-resume-tailorと発想重複のため不採用）、`agent-data/job-search`・`gooseworks-ai/goose-skills`job-search・`placed-skills`（いずれもスクレイピング・自動応募系または既知パターンの再編で、既存の「応募代行は方針不一致」判断に該当または新規性薄い）
+
+チームの業務効率／AIコンサル方向
+- Claude Cowork「Legal」プラグイン（Anthropic公式、claude.com/ja/plugins/legal）：契約条項をGREEN/YELLOW/RED三段階でフラグ判定＋修正案提示、NDA自動振分、ベンダー契約確認という「リスク信号化」の発想。研究プレビュー段階・要弁護士レビュー注記ありで第三者検証なし。`dx-consulting-framework`/`spot-consulting-kit`の診断レポートへの手法転用ネタとして参考メモ（独立スキル化の要否は追って判断、まずは発想のみ記録）
+- Anthropic Cowork私設プラグインマーケットプレイス（2026-02-24発表）：企業が自社GitHub等からHR/財務/エンジニアリング部門別プラグインを配布管理できる機能。提案ネタとしては使えるが定量効果の裏付けがないため参考メモ止め
+- OpusClip事例（Anthropic公式カスタマーストーリー）：非エンジニアの営業チーム10名がClaude Codeでコールインテリジェンス等を自走構築し、通話レビュー網羅率が5〜10%→100%に改善と報告。「診断・提案」止まりの既存スキルに無い“非エンジニアが自走して内製化する”導入プロセス例として`ai-workflow-redesign`のクライアント提案事例に引用価値あり（公式単独事例・第三者検証なしの点は留意）
+
+個人の業務効率
+- 上記2件（estimate-creator、Telegram/LINE経費キャプチャ）以外では新規性のある候補なし。FreelanceOS/Frihet MCP/go-invoice等の海外SaaS系は既出の「日本の個人事業主向けではない」判断の範囲内
+
+ステータス：新規★候補1件（salary-negotiation）をドラフト化。`categories.md`・`スキル活用一覧.xlsx`に反映済み（新規2行：salary-negotiation、note-serial-monetization）。`invoice-tax-prep`ドラフトへ実装参考2件追記。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-22）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
