@@ -953,3 +953,29 @@ note・コンテンツ制作
 ステータス：新規★候補1件（salary-negotiation）をドラフト化。`categories.md`・`スキル活用一覧.xlsx`に反映済み（新規2行：salary-negotiation、note-serial-monetization）。`invoice-tax-prep`ドラフトへ実装参考2件追記。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-22）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-11-24（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`は`origin/main`と完全に一致していた（HEAD detachedや参照キャッシュのズレは発生せず）。作業ツリーに未コミットの変更も無し。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補**：なし（4カテゴリすべて）
+
+**ネタ帳（今回の調査分・補足のみ）**
+
+転職活動
+- 新規ヒットなし。Career-Ops・Proficiently Claude Skills・ResumeSkills・varunr89/resume-tailoring-skill・MadsLorentzen/ai-job-search・claude-jobs等は既出の重複または既に方針不一致で不採用済みの再ヒットのみ。補足で、人材紹介会社・企業側（採用側）向けの求人票レビュー自動化記事とAnthropic公式`knowledge-work-plugins`内の`job-post-builder`（採用担当者向け）がヒットしたが、いずれも求職者本人向けではなく既出カテゴリ（エージェント業界動向／knowledge-work-plugins）の範囲内のため追加なし
+
+note・コンテンツ制作
+- 新規ヒットなし。`io.github.GitHub30/note-mcp-server`（note.com投稿用MCPサーバー）が新たにヒットしたが、既出の`shimayuz/note-com-mcp`・`go-555-note-post-mcp`と同系統（非公式API・ブラウザ自動化）。1件の掲載例でMCP接続URLのクエリパラメータに平文のemail/password認証情報を埋め込む実装が示されており、既存の「note自動投稿は規約・実装上要注意」判断を補強する具体的リスク事例として記録のみ（独立候補としては追加しない）。TacoSkill LAB note-draft・Note Writer & AI Publisher・claudskills.com系も既出の再ヒットのみ
+
+個人の業務効率
+- 新規ヒットなし。コミュニティスキルレジストリ（skillselion.com等）・日本語記事（sejuku・fyve.co.jp・claudelab.jp）ともに既出のExecutive Assistant Persona系／`invoice-tax-prep`実装参考群と重複する範囲内で、新たに追加すべき実装参考は見つからず
+
+チームの業務効率
+- 新規ヒットなし。Tactiq／Zoom MCP等の会議データ連携コネクタ、Workato「8ヶ月で800超のMCPサーバー作成」事例（2026-11-17既出）、Money Forwardケーススタディ（2026-11-07/21既出）はいずれも再ヒットのみ
+
+ステータス：新規★候補なし。既出テーマの重複・補強メモのみのため`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加は見送り。ドラフト作成もなし（既存6ドラフト：company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiationはいずれも前回から変更なし、本採用はユーザー確認待ち）。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-23）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
