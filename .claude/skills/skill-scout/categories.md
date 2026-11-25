@@ -60,7 +60,7 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-11-23）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-11-25）
 
 詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。
 
@@ -86,6 +86,7 @@
 - ★**invoice-tax-prep**（2026-10-22調査・ドラフト作成済み）：請求書・見積書作成のテンプレ化と、確定申告の要否判定・経費仕分けのたたき台作成。`gig-work-kit`/`spot-consulting-kit`の収益記録と直結する副業の定常作業。詳細は`backlog.md`参照
 
 ### note・コンテンツ制作
+- ★[SE Ranking×Planable「Claude SEO/Content Skills」](https://github.com/seranking/seo-skills)（2026-11-25調査、MIT）：SEO企業公式の32種スキル群。SEO記事ブリーフ作成（キーワード・SERP分析・競合分解・内部リンク計画・AI検索(AI Overview/LLM citation)向け切り口）という、既存7工程（リサーチ→企画→執筆→編集→集客）に無い「SEO設計・ブリーフ化」「AI検索最適化(GEO)」工程。note自体のSEO効果は限定的だが、`note-research`/`note-planner`の拡張工程の参考として有望
 - 過去記事の文体パターンを抽出してスキル化し再利用する事例（2026-10-22調査）：`note-writer`に「自分の過去記事から文体を学習する」工程を追加するアイデア。おすすめ度4
 - note記事の執筆〜入稿・公開までの自動化手順（2026-10-22調査）：Playwrightでの自動投稿に触れるが、note利用規約上の扱いが未確認のため「要注意」。公開前の目視確認は必須という立場は`note-boss`の運用方針と一致
 - ★[note-serial-monetization](https://www.skills.sh/kimny1143/claude-code-template/note-serial-monetization)（2026-11-23調査）：連載noteの無料/有料の線引きと価格設計（稀少性に応じた100〜1,980円の価格帯提案、安価スタート→値上げ運用）をAIに判断させる発想。既存7工程（リサーチ→企画→執筆→編集→集客）は構成・切り口までで「どこで切って何円にするか」というマネタイズ設計を持たないため新規性あり。ただしインストール34件・スター4件と採用実績が極小でライセンス未確認のため、コードを直接取り込むのではなく価格設計ロジックのみを参考にする方針が安全
@@ -100,3 +101,4 @@
 - Claude Code×freee/HubSpot/SlackのAPI連携による部門横断automation事例（2026-10-22調査）：`dx-consulting-framework`の提案ネタに使える具体例
 - Claude Code×Slack公式連携（2025-12-08研究プレビュー、2026-10-22調査で確認）：コーディングタスク特化のため今回のユーザー業務とはズレるが、開発チームを持つクライアント向けの提案ネタとして一応メモ
 - ★[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)（2026-10-25調査、Anthropic公式・Apache-2.0）：営業・法務・財務・データ分析・マーケティング等11分野以上のプラグイン集。Anthropic公式でライセンス的にも取り込みやすく、財務/法務/データ分析系は`dx-consulting-framework`/`spot-consulting-kit`のクライアント提案ネタとして相性が良い。範囲が広いため次回以降に個別プラグインを絞って調査予定
+- ★[Claude for Small Business](https://www.anthropic.com/news/claude-for-small-business)（2026-11-25調査、Anthropic公式発表2026-05-13）：中小企業オーナー自身が使う想定で、QuickBooks/Google Workspace/HubSpot/DocuSign等に直結したキャッシュフロー予測・請求督促文作成（レビュー後送信）・契約書リスク条項の平易な要約・リード優先度付け等の業務リストを提供。スキル移植対象ではないが、`dx-consulting-framework`/`spot-consulting-kit`の診断レポート項目設計のベンチマークとして有望

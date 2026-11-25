@@ -979,3 +979,39 @@ note・コンテンツ制作
 ステータス：新規★候補なし。既出テーマの重複・補強メモのみのため`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加は見送り。ドラフト作成もなし（既存6ドラフト：company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiationはいずれも前回から変更なし、本採用はユーザー確認待ち）。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-23）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-11-25（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`はHEAD detached状態だったが、`origin/main`とは完全一致（遅れなし）していたため`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+- **[Claude for Small Business]**（Anthropic公式発表2026-05-13、https://www.anthropic.com/news/claude-for-small-business ）：中小企業オーナー自身が使う想定で、QuickBooks/Google Workspace/HubSpot/DocuSign等に直結したキャッシュフロー予測・請求督促文作成（レビュー後送信）・契約書リスク条項の平易な要約・リード優先度付け等の業務リストを提供する公式パッケージ。スキルとして移植する対象ではなく、`dx-consulting-framework`/`spot-consulting-kit`の診断レポート項目設計のベンチマーク（Anthropic自身が「中小企業がAIで何をすべきか」を定義した一次情報）として有望と判断
+- **[SE Ranking×Planable「Claude SEO/Content Skills」]**（https://github.com/seranking/seo-skills 、MIT）：SEO企業SE Ranking社とPlanable社が公式公開する32種のスキル群。SEO記事ブリーフ作成（キーワード・SERP分析・競合分解・内部リンク計画・AI検索(AI Overview/LLM citation)向け切り口）という、既存7工程（note-boss：リサーチ→企画→執筆→編集→集客）に無い「SEO設計・ブリーフ化」「AI検索最適化(GEO)」工程を持つ。note自体のSEO効果は限定的だが、`note-research`/`note-planner`の拡張工程の参考として有望。いずれも即ドラフト化はせず、カテゴリ・xlsxへの★反映のみ（前者はスキル移植対象ではなく参考資料、後者は既存チーム構成への追記候補のため独立スキル化はまだ不要と判断）
+
+**既存ドラフトへの実装参考追記**
+- `invoice-tax-prep`ドラフトに2件追記：①`nta-invoice-mcp`（国税庁の適格請求書発行事業者公表システムWeb-APIで取引先のT番号をリアルタイム検証するMCP。出典はQiita個人記事のみで未検証）。②`tera911/mf-invoice-mcp`（MIT、マネーフォワード クラウド請求書API v3特化の個人実装MCP。見積→請求書変換・PDF生成・インボイス制度対応の実装上の落とし穴が具体的に明記されており参考価値が高い）
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- `mohitagw15856/pm-resignation-plugins`内の**counteroffer-decoder**（claudepluginhub.com掲載）：退職表明後の現職からの引き止めオファーの是非判断を支援する、転職活動の「後工程（退職プロセス）」に特化したスキル。既存候補は内定後の交渉（`salary-negotiation`）までが中心で退職プロセス自体は扱っていないため着眼点は新しいが、GitHub本体に辿れずライセンス・実績とも未確認のためネタ帳止まり
+- `Zenine/resume-intelligence-hub`（MIT、star 0・コミット16件）：個人の成果・チームの成果・会社指標を明確に区別して帰属管理し、提出前に主要な主張を公開情報と照合する「提出前ファクトチェック」ステップを持つ。既出のevidence-miner(squerne)と similar だが、帰属区別の明確さが参考になる。実装・実績ともに薄くネタ帳止まり
+
+個人の業務効率
+- **Financial & Invoice Manager skill**（mcpmarket.com掲載）：請求書ファイル登録＋Googleカレンダー連携での請求可能時間同期＋リアルタイム時間単価計算＋納税スケジュール自動作成という「請求書×カレンダー×税務」複合型。税額計算の正確性・原典GitHub未確認のためネタ帳止まり
+- 弥生会計Next 公式MCP（2026年12月以降リリース予定、https://www.yayoi-kk.co.jp/kaikei/kaikei-next/function/mcp/ ）：freee・マネーフォワードに続く国内大手会計ソフト3社目の公式MCP。未リリースのため12月の正式案内後に再調査
+- 海外事例「I Hate Invoicing」等の「draft→approve→send」承認ゲート付き請求送信フローは、日本向け実装ではないが設計パターンとして参考メモ
+
+チームの業務効率／AIコンサル方向
+- Cowork私設マーケットプレイス＋部門別プラグインテンプレート（2026-02-24発表の発展版、claude.com/blog/cowork-plugins-across-enterprise）：管理者が部門別（財務・HR・エンジニアリング）にプラグインを自動配布できる「private marketplace」機能とPlugin Create（自作ウィザード）が新規。HRプラグイン（オファーレター作成・オンボーディング計画・人事評価・報酬分析）は既知候補に無い具体業務領域だが、独立候補にはせず「自社専用プラグイン集」提案ネタとしてメモ
+
+note・コンテンツ制作
+- 音声入力(口述)→記事化ワークフロー（verging.ai Speech-to-Text、claudskills.com「voice-article」等）：STT→整形→Markdown記事生成という、note-bossに無い「音声メモからの入力」工程。個人公開レベルでライセンス・品質未確認のためネタ帳止まり
+- Zenn記事「three-repo-blog-skill-design」（ネットワーク制限で本文未確認）：リサーチ→執筆→静的チェック→下書き投稿→投稿後検証という5段階を手順書/コマンド/スクリプトの3層で実装した個人事例。「投稿前の静的チェック」「投稿後の効果検証」はnote-bossに無い工程だが詳細未確認のためメモ程度
+- note自動投稿の規約リスクを覆す新情報は無し（new-village/note-mcp-community、TaisukeAndo/note-mcp等も既出の「非公式API・認証情報リスク」カテゴリの範囲内）
+
+ステータス：新規★候補2件を`categories.md`・`スキル活用一覧.xlsx`に反映（ドラフト化は見送り）。`invoice-tax-prep`ドラフトへ実装参考2件追記。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-24）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
