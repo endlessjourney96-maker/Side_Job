@@ -1015,3 +1015,26 @@ note・コンテンツ制作
 ステータス：新規★候補2件を`categories.md`・`スキル活用一覧.xlsx`に反映（ドラフト化は見送り）。`invoice-tax-prep`ドラフトへ実装参考2件追記。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-24）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-11-26（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照はHEAD detached状態で`origin/main`より1コミット遅れていた（原因は前回までと同様、クローン時の参照キャッシュの古さ）。作業ツリーに未コミットの変更は無かったため`git checkout -B main origin/main`で整合済み（fast-forwardのみ、追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査。
+
+**新規★候補**：なし（4カテゴリすべて）
+
+**ネタ帳（今回の調査分）**
+
+チームの業務効率／AIコンサル方向
+- **Claude for Manufacturing**（Anthropic公式、2026-11-12発表、[claude.com/blog/claude-for-manufacturing](https://claude.com/blog/claude-for-manufacturing)）：製造業向けの17スキル＋4コネクタ（Autodesk Fusion／Infor／Microsoft 365／Oracle NetSuite）構成プラグイン。見積作成・検査不合格の原因調査・設備故障の診断などプラント運用周辺の情報作業を支援し、常にユーザーレビューで終わる設計（設備操作そのものは行わない）。既出の`anthropics/financial-services`（2026-10-28、Wall Street向けで対象レイヤーがズレると判断）と同様、本プロジェクトが想定するSME向けDXコンサル（`dx-consulting-framework`/`spot-consulting-kit`）とは対象業種が特化しすぎているため★候補にはせず。クライアントに製造業が含まれる場合の将来ネタとして記録のみ
+- Claude.ai側の管理画面変更として、サイドバーの「Customize」が「Plugins」に改称され、Skills・Connectors・Pluginsの3タブが1つの「Plugins」ページに統合される変更が進行中（Free/Pro/Max/Teamは10/29〜、Enterpriseは11/30〜）。組織でSkillsを無効化しているとClaude Desktop／Cowork／Code tabでプラグインがブロックされる注意点もあるが、本プロジェクトは個人運用でSkillsを無効化していないため実害なし。スキル内容自体の変更ではなくUI/ガバナンス面の変更のため、`categories.md`への反映は見送り（参考メモのみ）
+
+転職活動／note・コンテンツ制作／個人の業務効率
+- 既出のCareer-Ops（`job-posting-fit-score`としてドラフト化済み）・ResumeSkills・proficiently-claude-skills・varunr89/resume-tailoring-skill等の再ヒットのみで新情報なし
+- note・コンテンツ制作は既出のzenn.dev（note/Qiita/Zenn3媒体への自動下書き投稿パイプライン、Playwright使用）・library.libecity.com（文体パターン抽出・skill-creator活用体験記）・TacoSkill LAB/claudskills.comのnote-draft系スキルの再ヒットが中心で、いずれも既出テーマ（文体学習・自動投稿の規約要注意）の範囲内
+- 個人の業務効率は新規ヒットなし。Anthropic公式の新スキル・プラグインリリースも、上記Claude for Manufacturing以外は2026年11月時点で確認できず
+
+ステータス：新規★候補なし。Claude for Manufacturingは対象業種のズレを理由に参考メモのみとし`categories.md`・`スキル活用一覧.xlsx`への反映は見送り。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-25）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
