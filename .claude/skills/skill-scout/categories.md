@@ -60,7 +60,7 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-11-25）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-11-27）
 
 詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。
 
@@ -102,3 +102,4 @@
 - Claude Code×Slack公式連携（2025-12-08研究プレビュー、2026-10-22調査で確認）：コーディングタスク特化のため今回のユーザー業務とはズレるが、開発チームを持つクライアント向けの提案ネタとして一応メモ
 - ★[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)（2026-10-25調査、Anthropic公式・Apache-2.0）：営業・法務・財務・データ分析・マーケティング等11分野以上のプラグイン集。Anthropic公式でライセンス的にも取り込みやすく、財務/法務/データ分析系は`dx-consulting-framework`/`spot-consulting-kit`のクライアント提案ネタとして相性が良い。範囲が広いため次回以降に個別プラグインを絞って調査予定
 - ★[Claude for Small Business](https://www.anthropic.com/news/claude-for-small-business)（2026-11-25調査、Anthropic公式発表2026-05-13）：中小企業オーナー自身が使う想定で、QuickBooks/Google Workspace/HubSpot/DocuSign等に直結したキャッシュフロー予測・請求督促文作成（レビュー後送信）・契約書リスク条項の平易な要約・リード優先度付け等の業務リストを提供。スキル移植対象ではないが、`dx-consulting-framework`/`spot-consulting-kit`の診断レポート項目設計のベンチマークとして有望
+- ★Claude Meetings／Claude Whiteboards／Claude Sheets（2026-11-27調査、Anthropic公式、2026-11-10/12発表、Team/Enterprise向けベータ）：Claudeがビデオ会議（Google Meet等）に参加者として参加し、会話中にリアルタイムでメモ・要約・ホワイトボード（タイムライン・担当者・期限付き）を作成する機能。`pm-ai-kit`の議事録整理は事後処理の下ごしらえだが、本機能は「会議中にリアルタイムで構造化する」という一段進んだ方向性をAnthropic自身が製品化した動き。スキル移植対象ではなく、`pm-ai-kit`/`dx-consulting-framework`のクライアント提案ネタのベンチマークとして有望

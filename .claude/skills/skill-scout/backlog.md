@@ -1038,3 +1038,33 @@ note・コンテンツ制作
 ステータス：新規★候補なし。Claude for Manufacturingは対象業種のズレを理由に参考メモのみとし`categories.md`・`スキル活用一覧.xlsx`への反映は見送り。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-25）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-11-27（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照はHEAD detached状態で`origin/main`より1コミット遅れていた（原因は前回までと同様、クローン時の参照キャッシュの古さ）。作業ツリーに未コミットの変更は無かったため`git checkout -B main origin/main`で整合済み（fast-forwardのみ、追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+- **[Claude Meetings／Claude Whiteboards／Claude Sheets]**（Anthropic公式、2026-11-10/12発表、Team/Enterprise向けベータ）：Claudeがビデオ会議（Google Meet等）に参加者として参加し、会話中にリアルタイムでメモ・要約・ホワイトボード（タイムライン・担当者・期限付き）を作成する機能。既出の`pm-ai-kit`議事録整理（事後処理）や「議事録→Issue自動起票」系の既出事例が目指していた方向性を、Anthropic自身が製品として先取りした動き。スキル移植対象ではなく`pm-ai-kit`/`dx-consulting-framework`の提案ネタのベンチマークとして有望と判断し、`categories.md`「未導入・検討中」とスキル活用一覧.xlsxに反映済み
+
+**既存ドラフトへの実装参考追記**
+- `invoice-tax-prep`ドラフトに、弥生会計Next 公式MCPについて「2026年12月に提供予定」という具体的な時期が弥生公式サイトに明記されたことを追記。freee公式MCP・マネーフォワード公式MCPに続く国内大手3社目の公式MCPとなる見込みで、12月の正式リリース後に改めて確認する
+
+**ネタ帳（今回の調査分・補足のみ）**
+
+転職活動
+- 新規ヒットなし。Career-Ops関連記事で「11週間で631件評価・354件カスタマイズ履歴書生成」という新しい具体数字が出てきたが既存判断（成長中リポジトリの数値揺れ）を変えるものではない。`resumasher`（earino.github.io、履歴書1件を求人票と照合するだけの軽量スキル）を新規確認したが、既存`job-posting-fit-score`ドラフトより機能が単純なため独立候補としては追加せず
+
+note・コンテンツ制作
+- 新規性のある独立候補なし。Ahrefs社のコンテンツエンジニアリング事例（23個のカスタムスキルを連結し記事ドラフトを6〜12分で生成）、Anthropic社内マーケティングチームの広告制作時間短縮事例（30分→30秒）を確認したが、いずれも既出の`SE Ranking×Planable SEO/Content Skills`や英語圏ブログ・広告制作向けで対象がnote記事制作とはズレるため参考メモ止め
+
+個人の業務効率
+- 弥生会計Next公式MCPの「2026年12月提供予定」確定情報のみ（上記のとおり`invoice-tax-prep`に反映）。その他Executive Assistant系の新規ヒットは既出系と機能重複
+
+チームの業務効率／AIコンサル方向
+- 上記Claude Meetings/Whiteboards/Sheets以外では新規性なし。Claude for Manufacturing関連の新情報もなし（既出の通り対象業種特化のため不採用判断は変わらず）
+
+ステータス：新規★候補1件（Claude Meetings/Whiteboards/Sheets）を`categories.md`・`スキル活用一覧.xlsx`に反映（ベンチマーク参考、ドラフト化は見送り）。`invoice-tax-prep`ドラフトへ実装参考1件追記。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-26）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
