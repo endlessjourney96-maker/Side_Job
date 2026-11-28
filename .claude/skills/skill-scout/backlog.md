@@ -1068,3 +1068,21 @@ note・コンテンツ制作
 ステータス：新規★候補1件（Claude Meetings/Whiteboards/Sheets）を`categories.md`・`スキル活用一覧.xlsx`に反映（ベンチマーク参考、ドラフト化は見送り）。`invoice-tax-prep`ドラフトへ実装参考1件追記。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-26）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
+
+## 2026-11-28（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照はHEAD detached状態で`origin/main`より1コミット遅れていた（原因は前回までと同様、クローン時の参照キャッシュの古さ）。作業ツリーに未コミットの変更は無かったため`git checkout -B main origin/main`で整合済み（fast-forwardのみ、追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補**：なし（4カテゴリすべて）
+
+**各カテゴリの調査結果概要**
+- 転職活動：新規ヒットなし。既出候補（Career-Ops／job-posting-fit-score、proficiently-claude-skills、ResumeSkills、varunr89/resume-tailoring-skill、MadsLorentzen/ai-job-search等）の再ヒットのみ。唯一の細部情報として、Anthropic公式`knowledge-work-plugins`内の`interview-prep`スキルが**採用担当者(hiring manager)向け**（候補者評価用の構造化面接プラン作成）であることを確認したが、求職者本人向けではなく既出の「エージェント/採用側動向」カテゴリに該当するため不採用
+- note・コンテンツ制作：新規ヒットなし。`AgriciDaniel/claude-blog`（MIT、GitHub、Skillselion経由で約1.8k install、SEO監査・スキーマ・トピッククラスタ・AI引用最適化の30サブスキル構成）を確認したが、既出の`SE Ranking×Planable「Claude SEO/Content Skills」`（2026-11-25記録済み）と発想が重複するためネタ帳止まり。note.comのAI学習データ提供オプトイン制度（2025-08-01〜、記事単位選択）も既存情報の再確認のみで、自動投稿の規約リスク判断（「要注意」）を変える新情報はなし
+- 個人の業務効率：新規ヒットなし。弥生会計Next公式MCP（2026年12月提供予定）を再確認したが、既に`invoice-tax-prep`ドラフトへ反映済みの内容と一致し追記不要と判断。Executive Assistant/個人タスク管理系も既出系との機能重複のみ
+- チームの業務効率／AIコンサル方向：新規ヒットなし。Anthropic公式プラグイン関連の検索では2026年1-2月のCowork plugins発表（既出）の再ヒットのみで、12月予告の新発表は確認できず。中小企業DX診断の検索は経産省等の行政資料が中心でClaude Code固有の型は見当たらず
+
+ステータス：新規★候補なし。既出テーマの重複・補強メモのみのため`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加・既存ドラフトへの追記はいずれも見送り。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-27）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
