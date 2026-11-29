@@ -1086,3 +1086,40 @@ note・コンテンツ制作
 ステータス：新規★候補なし。既出テーマの重複・補強メモのみのため`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加・既存ドラフトへの追記はいずれも見送り。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-27）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
+
+## 2026-11-29（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照はHEAD detached状態で`origin/main`より1コミット遅れていた（原因は前回までと同様、クローン時の参照キャッシュの古さ）。作業ツリーに未コミットの変更は無かったため`git checkout -B main origin/main`で整合済み（fast-forwardのみ、追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+- **[セッションログ由来の工数/稼働時間自動記録]**（個人の業務効率）：`Suto-Michimasa/cc-session-tools`（MIT、`~/.claude/projects/`のタイムスタンプから案件別作業時間を自動推定しtimesheet/daily-report化。アイドル30分で作業ブロック分割、15分単位丸め）、`k-kuwan0/daily-reflection`（ライセンス未確認、Googleカレンダー・Slack・Git log・セッションログから日報と工数管理CSVを生成）。既存の請求書・確定申告系スキルは金額・取引先の「入力」側が中心だが、時間課金（スポット相談の時間単価、受託作業の工数）の根拠記録を自動化する点で新規性あり。`invoice-tax-prep`ドラフトに実装参考として追記済み
+- **[Skills over MCP／Tasks／Elicitation GA]**（チームの業務効率、Anthropic公式2026-11-24発表）：MCPサーバーがツールと一緒にスキルも配布できる仕組み（パブリックベータ）、長時間処理のバックグラウンド実行（Tasks）、課金・削除等の承認をユーザーに求める仕組み（Elicitation）が一般提供開始。`mcp-builder`スキルが前提とする設計パターンの更新であり、クライアントへのMCP説明資料・DX提案ネタのベンチマークとして有望
+
+**ネタ帳（今回の調査分）**
+
+転職活動
+- jerbs（pjunod、skills.cat掲載）：Gmail/LinkedIn DMのリクルーターメッセージを希望条件で自動スクリーニングし追うべきものに返信ドラフトを作る「スカウト対応」ワークフロー。`job-hunt-kit`の返信文面は手動トリガー型だが受信トレイ監視→自動スクリーニング→返信ドラフト→ログ化を一括処理する点が新しい。ただしGitHub本体・スター数・ライセンスをskills.cat経由では確認できず実在性未確認のため、★は付けず次回以降の実在確認待ちとする
+- reference-check-prepper（findskill.ai）：内定後〜入社前の「リファレンスチェック対策」（推薦人への事前コーチング等）という既存kitに無い空白領域だが、OSSではなくPRO課金のプロンプト販売サイトでライセンス不明のため直接導入は不可。着眼点のみ参考メモ
+- rwtibbs/open-to-work（★5、更新1ヶ月前）：オンボーディング一回で履歴書・ファクトパック・文体を構築する自己完結型パイプラインだが、`job-hunt-kit`/`research-kit`と機能重複が大きく新規性は限定的
+
+note・コンテンツ制作
+- 公開前ファクトチェック/リーガルチェック：`daymade/claude-code-skills`のfact-checker（MIT・約1300★、記事の主張・数字を検証）、Legal/Libel Risk Checker（claudskills.com、ライセンス未確認、名誉毀損・プライバシーリスクを赤旗チェックリスト化）。既存7工程に無い「公開前の正確性・法的リスク確認」工程として★反映済み
+- `jamditis/claude-skills-journalism`（MIT）：source-verification（SIFT法・ディープフェイク検出）、ai-writing-detox（AI特有表現検出、既存note-editorより厳格）等のジャーナリズム向けスキル集。note-editor機能強化の参考だが単独導入は過剰気味のため参考メモ止め
+- `kkoppenhaver/cc-skills`：kit-broadcast（記事のメルマガ化・ConvertKit配信）、social-content（LinkedIn/Instagram/TikTok等マルチSNS予約投稿）、featured-image（HTML→ヘッドレスChromiumでPNG自動生成、`note-thumbnail`の手動Artifact作業の自動化候補）、youtube-producer（記事ネタの動画企画転換）。`note-promoter`の多チャネル化・`note-thumbnail`自動化の着眼点として参考価値あり
+
+個人の業務効率
+- CRM Maintenance Jp（claudskills.com、ライセンス未確認）：顧客台帳の月次・四半期メンテナンス（kintone・スプレッドシート・freee運用）を棚卸チェックリスト化。日本市場特化のCRM系スキルは今回初めて発見。想定ユーザーは法人営業向けで個人事業主への読み替えが必要なため参考メモ止め
+- FreelanceOS MCP（海外製、有料/APIキー必須）：既出のfreelancer-ops-mcpと同じ理由（海外SaaS前提・有料）で見送り
+- 弥生会計Next公式MCPは「12月提供予定」のステータス変更なし。11/10に経営分析AI強化のプレス説明会実施、公式機能ページに利用例の追加掲載を確認（補足情報のみ）
+
+チームの業務効率／AIコンサル方向
+- 提案書・RFP対応スキル（`mohitagw15856/pm-claude-skills`のconsulting-proposal、`OneWave-AI/claude-skills`のclient-proposal-generator、`alirezarezvani/claude-skills`のrfp-responder）：`pm-ai-kit`6機能に「提案書・RFP対応」工程が無く、AIコンサル受注活動に直結する新工程。star数・ライセンス・メンテ状況は未検証のため「検討中（要検証）」としてcategories.md・xlsxに反映
+- 要件発掘・ヒアリング技法スキル（`aiskillstore/marketplace`のrequirements-elicitation、`melodic-software/claude-code-plugins`のelicitation-methodology＋interview-conducting）：`pm-ai-kit`の要件整理は既存情報整理が中心だが、能動的な質問設計そのものを扱う点が新しい。`dx-consulting-framework`のヒアリングフェーズ強化候補としてcategories.mdに反映
+- Zero Data Retention（Enterprise Frontier Safeguards、2026-11-23発表）：企業向けデータ非保持設定。本文URLが404で詳細未確認のため次回以降再調査。DX提案時のガバナンス訴求材料になり得るためメモのみ
+- 「Introducing Claude Ship」：claude.comブログ一覧でタイトルのみ確認できたが実体の裏取りができず、既出のCode Review機能（2026年3月発表）との混同の可能性もあるため要再調査・未確定扱い
+
+ステータス：新規★候補2件（セッションログ由来の工数記録、Skills over MCP/Tasks/Elicitation GA）＋検討中（要検証）1件（提案書・RFP対応）＋発想参考1件（公開前ファクトチェック/リーガルチェック）＋参考メモ1件（要件発掘・ヒアリング技法）を`categories.md`・`スキル活用一覧.xlsx`（4行追加）に反映。`invoice-tax-prep`ドラフトへ実装参考1件追記。新規ドラフト作成は見送り（いずれも既存ドラフトへの追記または将来検討候補の段階）。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-28）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。

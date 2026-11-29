@@ -60,7 +60,7 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-11-27）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-11-29）
 
 詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。
 
@@ -74,6 +74,7 @@
 - **salary-negotiation**：年収証憑（`lessons-learned.md`参照）＋市場価値から交渉戦略を作る
 - [転職活動最適化（求人分析・書類カスタマイズ）実践ガイド](https://library.libecity.com/articles/01KQ15KN1N3210WWDFZVBMY320)（2026-10-22調査）：フォルダ運用で複数社の求人比較→書類カスタマイズを繰り返す手順。`job-hunt-kit`の運用改善に参考
 - 転職エージェント向けClaude Code活用セミナー（2026-10-22調査）：求職者本人向けではなくエージェント業界側の動向。AIコンサル方向の市場感として一応メモ
+- jerbs（pjunod、2026-11-29調査、skills.cat掲載）：Gmail/LinkedIn DMのリクルーターメッセージを希望条件で自動スクリーニングし返信ドラフトまで作る「スカウト対応」ワークフロー。job-hunt-kitの返信文面は手動トリガー型だが受信トレイ監視〜ログ化まで一括処理する点が新しい。GitHub本体・スター数・ライセンスをskills.cat経由では確認できず実在性未確認のため★は付けず次回以降の実在確認待ち
 - ★[squerne/open-career-skills](https://trendshift.io/repositories/75916)（2026-10-25調査、MITライセンス）：evidence-miner（git履歴・過去資料から実績を自動抽出しSTARストーリー化）という発想が`job-hunt-kit`に無い工程。実績の裏取りをレビュー担当が行う二段構成も品質チェックの参考
 - ★[xungirl/jd-resume-tailor](https://github.com/xungirl/jd-resume-tailor)（2026-11-22調査、GitHub本体を直接確認：MIT・0 stars・公開直後）：既存の経歴から「事実バンク」を作り、求人票に合わせて箇条書きを選択・並べ替えるだけで新しい実績を作らない（捏造禁止）、根拠のないスキルは「準備すべきギャップ」として報告するという発想。`job-hunt-kit`にない「捏造防止＋ギャップの面接対策への変換」という工程。求人票の自動取得(ATS API)部分は規約・個人情報観点で不採用、求人票の手動貼り付け前提に読み替える想定。0 stars・公開直後で実績が無いため、即ドラフト化はせず次回以降`job-hunt-kit`への機能追加候補として検討
 - ★**salary-negotiation**（2026-11-23ドラフト化）：内定後の年収交渉準備（市場相場整理・交渉戦略・BATNA整理）と複数内定の総報酬ベース比較を支援。`davila7/claude-code-templates`（MIT）内の`salary-negotiation-prep`/`offer-comparison-analyzer`を実装参考に`skill-scout/drafts/salary-negotiation`としてドラフト化。`job-hunt-kit`は内定後の工程を持たないため有望
@@ -84,11 +85,13 @@
 - Google Workspace MCP／Notion MCP：Gmail/Calendar連携の拡張、Notionでのタスク・企画管理の選択肢
 - **secure-document-prep**：機密資料のPDFマスキング〜ZIP暗号化送付までの自動化（`lessons-learned.md`の失敗事例が土台）
 - ★**invoice-tax-prep**（2026-10-22調査・ドラフト作成済み）：請求書・見積書作成のテンプレ化と、確定申告の要否判定・経費仕分けのたたき台作成。`gig-work-kit`/`spot-consulting-kit`の収益記録と直結する副業の定常作業。詳細は`backlog.md`参照
+- ★セッションログ由来の工数/稼働時間自動記録（2026-11-29調査）：`Suto-Michimasa/cc-session-tools`（MIT、`~/.claude/projects/`のタイムスタンプから案件別作業時間を自動推定しtimesheet/daily-report化）、`k-kuwan0/daily-reflection`（ライセンス未確認、Googleカレンダー・Slack・Git log・セッションログから日報と工数管理CSVを生成）。`invoice-tax-prep`の工数ベース請求書作成、`gig-work-kit`/`spot-consulting-kit`の実績記録の根拠データ自動化に接続できる新規性あり
 
 ### note・コンテンツ制作
 - ★[SE Ranking×Planable「Claude SEO/Content Skills」](https://github.com/seranking/seo-skills)（2026-11-25調査、MIT）：SEO企業公式の32種スキル群。SEO記事ブリーフ作成（キーワード・SERP分析・競合分解・内部リンク計画・AI検索(AI Overview/LLM citation)向け切り口）という、既存7工程（リサーチ→企画→執筆→編集→集客）に無い「SEO設計・ブリーフ化」「AI検索最適化(GEO)」工程。note自体のSEO効果は限定的だが、`note-research`/`note-planner`の拡張工程の参考として有望
 - 過去記事の文体パターンを抽出してスキル化し再利用する事例（2026-10-22調査）：`note-writer`に「自分の過去記事から文体を学習する」工程を追加するアイデア。おすすめ度4
 - note記事の執筆〜入稿・公開までの自動化手順（2026-10-22調査）：Playwrightでの自動投稿に触れるが、note利用規約上の扱いが未確認のため「要注意」。公開前の目視確認は必須という立場は`note-boss`の運用方針と一致
+- 公開前ファクトチェック/リーガルチェック（2026-11-29調査、発想参考）：`daymade/claude-code-skills`のfact-checker（MIT・約1300★、記事の主張・数字を検証）、Legal/Libel Risk Checker（ライセンス未確認、名誉毀損・プライバシーリスクを赤旗チェックリスト化）。既存7工程（リサーチ→企画→執筆→編集→集客）に無い「公開前の正確性・法的リスク確認」工程。有料記事・スポンサー記事の保険として参考価値あり
 - ★[note-serial-monetization](https://www.skills.sh/kimny1143/claude-code-template/note-serial-monetization)（2026-11-23調査）：連載noteの無料/有料の線引きと価格設計（稀少性に応じた100〜1,980円の価格帯提案、安価スタート→値上げ運用）をAIに判断させる発想。既存7工程（リサーチ→企画→執筆→編集→集客）は構成・切り口までで「どこで切って何円にするか」というマネタイズ設計を持たないため新規性あり。ただしインストール34件・スター4件と採用実績が極小でライセンス未確認のため、コードを直接取り込むのではなく価格設計ロジックのみを参考にする方針が安全
 
 ### チームの業務効率
@@ -103,3 +106,6 @@
 - ★[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)（2026-10-25調査、Anthropic公式・Apache-2.0）：営業・法務・財務・データ分析・マーケティング等11分野以上のプラグイン集。Anthropic公式でライセンス的にも取り込みやすく、財務/法務/データ分析系は`dx-consulting-framework`/`spot-consulting-kit`のクライアント提案ネタとして相性が良い。範囲が広いため次回以降に個別プラグインを絞って調査予定
 - ★[Claude for Small Business](https://www.anthropic.com/news/claude-for-small-business)（2026-11-25調査、Anthropic公式発表2026-05-13）：中小企業オーナー自身が使う想定で、QuickBooks/Google Workspace/HubSpot/DocuSign等に直結したキャッシュフロー予測・請求督促文作成（レビュー後送信）・契約書リスク条項の平易な要約・リード優先度付け等の業務リストを提供。スキル移植対象ではないが、`dx-consulting-framework`/`spot-consulting-kit`の診断レポート項目設計のベンチマークとして有望
 - ★Claude Meetings／Claude Whiteboards／Claude Sheets（2026-11-27調査、Anthropic公式、2026-11-10/12発表、Team/Enterprise向けベータ）：Claudeがビデオ会議（Google Meet等）に参加者として参加し、会話中にリアルタイムでメモ・要約・ホワイトボード（タイムライン・担当者・期限付き）を作成する機能。`pm-ai-kit`の議事録整理は事後処理の下ごしらえだが、本機能は「会議中にリアルタイムで構造化する」という一段進んだ方向性をAnthropic自身が製品化した動き。スキル移植対象ではなく、`pm-ai-kit`/`dx-consulting-framework`のクライアント提案ネタのベンチマークとして有望
+- ★Skills over MCP／Tasks／Elicitation GA（2026-11-29調査、Anthropic公式、2026-11-24発表）：MCPサーバーがツールと一緒にスキルも配布できる仕組み（パブリックベータ）、長時間処理のバックグラウンド実行（Tasks）、課金・削除等の承認をユーザーに求める仕組み（Elicitation）が一般提供開始。`mcp-builder`スキルが前提とする設計パターンの更新、クライアントへのMCP説明資料・DX提案ネタのベンチマークとして有望
+- 提案書・RFP対応スキル（2026-11-29調査、発想参考・要検証）：`mohitagw15856/pm-claude-skills`のconsulting-proposal（MIT表記）、`OneWave-AI/claude-skills`のclient-proposal-generator、`alirezarezvani/claude-skills`のrfp-responder。`pm-ai-kit`6機能（議事録・言いにくい文面・比較検討・進捗報告・要件整理・リスク洗い出し）に「提案書・RFP対応」工程が無く、AIコンサル受注活動に直結する新工程。star数・ライセンス・メンテ状況は未検証のため導入前に要確認
+- 要件発掘・ヒアリング技法スキル（2026-11-29調査、発想参考）：`aiskillstore/marketplace`のrequirements-elicitation、`melodic-software/claude-code-plugins`のelicitation-methodology＋interview-conducting（AIがステークホルダー役を演じてヒアリング練習ができる機能つき）。`pm-ai-kit`の要件整理は既存情報の整理が中心だが、能動的な質問設計そのものを扱う点が新しい。`dx-consulting-framework`の診断（ヒアリング）フェーズ強化に使える可能性
