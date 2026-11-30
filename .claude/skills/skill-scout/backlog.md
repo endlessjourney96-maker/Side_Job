@@ -1123,3 +1123,30 @@ note・コンテンツ制作
 ステータス：新規★候補2件（セッションログ由来の工数記録、Skills over MCP/Tasks/Elicitation GA）＋検討中（要検証）1件（提案書・RFP対応）＋発想参考1件（公開前ファクトチェック/リーガルチェック）＋参考メモ1件（要件発掘・ヒアリング技法）を`categories.md`・`スキル活用一覧.xlsx`（4行追加）に反映。`invoice-tax-prep`ドラフトへ実装参考1件追記。新規ドラフト作成は見送り（いずれも既存ドラフトへの追記または将来検討候補の段階）。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-28）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
+
+## 2026-11-30（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照はHEAD detached状態だったが、`origin/main`とは完全一致（遅れなし）していたため`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（categories.mdに反映。ドラフト化は見送り）**
+- **[note公式「AI参照」収益還元プログラム]**（[Impress Watch](https://www.watch.impress.co.jp/docs/news/2157450.html)、2026-11-18発表）：AIが回答生成時に記事を「参照」した実績に応じて対価を分配する新スキーム（2025-08開始の既出「AI学習データ提供制度」とは別物で、学習拒否クリエイターも対象）。スキル化対象ではないが、副業のnote収益戦略を考える記事ネタとして`note-research`のリサーチ素材に有望と判断し反映
+- **[Artifactsのデスクトップ/Windowsアプリ化]**（Anthropic公式、[2026-11-24発表](https://claude.com/resources/articles/install-as-app)、Team/Enterpriseベータ）：コード不要でArtifactをインストール型アプリに変換できる機能。既出のClaude Sheets/Whiteboardsよりさらに一歩進み、「SMEにノーコードで簡易業務アプリを作って渡す」という提案デモの実演手段になりうるため有望と判断し反映
+- **[Claude Ship]**（Anthropic公式、[2026-11-23発表](https://claude.com/resources/articles/introducing-claude-ship)）：前回（2026-11-29）「タイトルのみ確認・既出Code Reviewとの混同可能性あり・要再調査」としていた件を今回解消。既存Code Review（GA）にPR Steward（CI失敗・コンフリクト対応の自動修正push）とClaude Approvals（定型変更の自動承認ポリシー）を追加した別機能と確認。開発チーム限定のため非技術SME向け直接提案には使いにくく参考メモ止め
+- **[Claude Projects ベータ]**（Anthropic公式、[2026-11-30発表](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise)、本日発表）：コーディネーターチャットが作業を並行スレッドに分割する仕組み。診断レポート＋提案書＋実装計画など複数文書に分かれるコンサル提案の並行生成に使える可能性があり参考メモとして反映
+
+**既存候補の補強・解消のみ（categories.md反映は見送り）**
+
+転職活動
+- Career-Ops：star数の出典間ばらつきが今回さらに拡大（40.1k→68k→79kという時系列）し、調査エージェントから「ニッチな転職ツールとしては不自然な急増で、マーケットプレイスSEOサイト由来の数値は誇張の疑いが強い」という指摘が出た。既に2026-11-06にGitHub本体を直接確認済み（MIT・実在確認済み）のため`job-posting-fit-score`ドラフト化の判断自体は変更しないが、今後本体コードの追加取り込みを検討する際は数値を一切参考にせず、都度直接確認する方針を徹底する
+- jerbs（スカウト対応、実在性未確認扱いだった件）：skills.cat上のリスティング（pjunod/jerbs）を確認し「ほぼ確認」段階に前進したが、GitHub本体・ライセンスには到達できず完全確認には未達のため★化は見送り継続
+- career-helper/job-scout（Zal4DW）：「自動検索で見つからない求人がある」と限界を明示する設計が目新しいが、star数が出典間で不一致・信頼性未検証のため参考メモ止め
+
+個人の業務効率
+- 弥生会計Next公式MCPは「2026年12月提供予定」のまま変化なし。freee/マネーフォワード公式MCPも直近の新発表は確認できず
+- 海外発フリーランス向けスキル集（`Bleasure34/client-ready-free`の「要件定義の構造化」「納品前QA判定」、dev.to有料パックの契約書redlineレビュー）：型自体は`invoice-tax-prep`に無い新しい着眼点だが、英語圏Web開発フリーランス向けで日本の個人事業主への転用には翻案が必要なため参考メモ止め
+
+ステータス：新規4件（note AI参照収益還元、Artifacts デスクトップアプリ化、Claude Ship、Claude Projects ベータ）を`categories.md`「未導入・検討中」に反映。ドラフト作成なし（いずれもスキル移植対象ではなく記事ネタ／ベンチマーク参考のため）。`スキル活用一覧.xlsx`は今回対象の新規行なし（独立スキル候補ではないため）。既存6ドラフトはいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-29）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。

@@ -60,7 +60,7 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-11-29）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-11-30）
 
 詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。
 
@@ -93,6 +93,7 @@
 - note記事の執筆〜入稿・公開までの自動化手順（2026-10-22調査）：Playwrightでの自動投稿に触れるが、note利用規約上の扱いが未確認のため「要注意」。公開前の目視確認は必須という立場は`note-boss`の運用方針と一致
 - 公開前ファクトチェック/リーガルチェック（2026-11-29調査、発想参考）：`daymade/claude-code-skills`のfact-checker（MIT・約1300★、記事の主張・数字を検証）、Legal/Libel Risk Checker（ライセンス未確認、名誉毀損・プライバシーリスクを赤旗チェックリスト化）。既存7工程（リサーチ→企画→執筆→編集→集客）に無い「公開前の正確性・法的リスク確認」工程。有料記事・スポンサー記事の保険として参考価値あり
 - ★[note-serial-monetization](https://www.skills.sh/kimny1143/claude-code-template/note-serial-monetization)（2026-11-23調査）：連載noteの無料/有料の線引きと価格設計（稀少性に応じた100〜1,980円の価格帯提案、安価スタート→値上げ運用）をAIに判断させる発想。既存7工程（リサーチ→企画→執筆→編集→集客）は構成・切り口までで「どこで切って何円にするか」というマネタイズ設計を持たないため新規性あり。ただしインストール34件・スター4件と採用実績が極小でライセンス未確認のため、コードを直接取り込むのではなく価格設計ロジックのみを参考にする方針が安全
+- note公式「AI参照」収益還元プログラム（2026-11-30調査、[Impress Watch](https://www.watch.impress.co.jp/docs/news/2157450.html)、2026-11-18発表）：AIが回答生成時に記事を「参照」した実績に応じて対価を分配する新スキーム（2025-08開始の「AI学習データ提供制度」とは別物で、学習拒否クリエイターも対象）。対象は2026年4〜7月参照分、支払いは12月中旬。スキル化対象ではないが、副業のnote収益戦略を考える記事ネタ（`note-research`のリサーチ素材）として有望
 
 ### チームの業務効率
 - ★議事録→Issue自動起票（techaide.jp／Qiita事例）：「30分→5分」「週5時間削減」という具体的数字付き。pm-ai-kitの議事録整理をMCP連携で完全自動化する設計図であり、AIコンサルとしてクライアントに提案する際の一枚目スライド候補
@@ -109,3 +110,6 @@
 - ★Skills over MCP／Tasks／Elicitation GA（2026-11-29調査、Anthropic公式、2026-11-24発表）：MCPサーバーがツールと一緒にスキルも配布できる仕組み（パブリックベータ）、長時間処理のバックグラウンド実行（Tasks）、課金・削除等の承認をユーザーに求める仕組み（Elicitation）が一般提供開始。`mcp-builder`スキルが前提とする設計パターンの更新、クライアントへのMCP説明資料・DX提案ネタのベンチマークとして有望
 - 提案書・RFP対応スキル（2026-11-29調査、発想参考・要検証）：`mohitagw15856/pm-claude-skills`のconsulting-proposal（MIT表記）、`OneWave-AI/claude-skills`のclient-proposal-generator、`alirezarezvani/claude-skills`のrfp-responder。`pm-ai-kit`6機能（議事録・言いにくい文面・比較検討・進捗報告・要件整理・リスク洗い出し）に「提案書・RFP対応」工程が無く、AIコンサル受注活動に直結する新工程。star数・ライセンス・メンテ状況は未検証のため導入前に要確認
 - 要件発掘・ヒアリング技法スキル（2026-11-29調査、発想参考）：`aiskillstore/marketplace`のrequirements-elicitation、`melodic-software/claude-code-plugins`のelicitation-methodology＋interview-conducting（AIがステークホルダー役を演じてヒアリング練習ができる機能つき）。`pm-ai-kit`の要件整理は既存情報の整理が中心だが、能動的な質問設計そのものを扱う点が新しい。`dx-consulting-framework`の診断（ヒアリング）フェーズ強化に使える可能性
+- ★Artifactsのデスクトップ/Windowsアプリ化（2026-11-30調査、Anthropic公式、[2026-11-24発表](https://claude.com/resources/articles/install-as-app)、Team/Enterpriseベータ）：コード不要でArtifactを独自アイコン・ウィンドウ・通知を持つインストール型アプリに変換できる機能。既出のClaude Sheets/Whiteboardsよりさらに一歩進み、「SMEにノーコードで簡易業務アプリを作って渡す」という提案デモ・納品物の形を実演できる点で`dx-consulting-framework`/`spot-consulting-kit`に有望。要検証（β版の安定性・配布運用面、HIPAA等の対象外条件）
+- Claude Ship（2026-11-30調査、Anthropic公式、[2026-11-23発表](https://claude.com/resources/articles/introducing-claude-ship)、Team/Enterpriseベータ）：既存のCode ReviewにPR Steward（CI失敗・コンフリクト対応の自動修正push、マージはしない）とClaude Approvals（定型変更の自動承認ポリシー）を追加。開発チーム限定機能で非技術SMEへの直接提案には使いにくいが、開発チームを持つ中堅企業向けDX提案の引用事例として参考メモ
+- Claude Projects ベータ（2026-11-30調査、Anthropic公式、[2026-11-30発表](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise)、Teamは12/9〜デフォルトオン）：コーディネーターチャットが作業を並行スレッドに分割し、各スレッドがプロジェクトの指示・過去決定・メモリを継承する仕組み。診断レポート＋提案書＋実装計画など複数文書に分かれるコンサル提案の並行生成に使える可能性があり参考メモ
