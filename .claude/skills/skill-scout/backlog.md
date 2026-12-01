@@ -1150,3 +1150,31 @@ note・コンテンツ制作
 ステータス：新規4件（note AI参照収益還元、Artifacts デスクトップアプリ化、Claude Ship、Claude Projects ベータ）を`categories.md`「未導入・検討中」に反映。ドラフト作成なし（いずれもスキル移植対象ではなく記事ネタ／ベンチマーク参考のため）。`スキル活用一覧.xlsx`は今回対象の新規行なし（独立スキル候補ではないため）。既存6ドラフトはいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-29）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
+
+## 2026-12-01（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照はHEAD detached状態だったが、`origin/main`とは完全一致（遅れなし）していたため`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補**：なし（4カテゴリすべて）
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- SkillMatch MCP（[socket.dev](https://socket.dev/pypi/package/skillmatch-mcp)掲載）：GitHubポートフォリオ・履歴書・求人検索条件へのアクセスを与え、応募状況（applied/screening/interview/offer/rejected/ghosted）を追跡するジョブトラッキングCRM的MCP。既存`job-hunt-kit`の応募企業一覧更新と近いが、MCP経由でGitHubを直接読む点は新しい。ライセンス・実績・第三者レビューとも未確認で参考メモ止め
+- job-description-analyzer（claudeskills.info掲載）：既存`job-posting-fit-score`ドラフトとほぼ同趣旨で重複のため追加なし
+
+note・コンテンツ制作
+- note公式「AIアシスタント」機能（誤字脱字検出＋ワンクリック炎上リスクチェック、noteプロ向け）：スキル移植対象ではないが`note-editor`の炎上/リスクチェック工程のベンチマークとして参考メモ
+- note公式の多言語自動翻訳トライアル（Google生成AI使用、英語から開始）：note戦略記事のネタ程度のメモ
+
+個人の業務効率
+- Spendlog（[makz81/spendlog](https://github.com/makz81/spendlog)、MIT）：ローカルSQLite保存・OSSの経費管理MCPサーバー（請求書・予算・税務エクスポート対応、42ツール）。既出の海外SaaS系（FreelanceOS等）は有料/APIキー必須で見送り済みだが、本件はOSS・ローカル完結という点で例外になりうる。日本の税務（インボイス制度・確定申告区分）への対応は未確認のため、即導入ではなく`invoice-tax-prep`ドラフトの実装参考候補としてメモ
+
+チームの業務効率／AIコンサル方向
+- 新規ヒットなし。Anthropic社内活用事例の紹介記事等、既出の解説記事群の範囲内
+
+ステータス：新規★候補なし。Spendlogのみ`invoice-tax-prep`ドラフトへの実装参考として次回以降の検討対象にメモ（本backlogへの記録のみ、ドラフト本体への追記は次回以降の判断とする）。`categories.md`・`スキル活用一覧.xlsx`への新規行追加は見送り。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-30）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
