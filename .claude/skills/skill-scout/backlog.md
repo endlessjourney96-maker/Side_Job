@@ -1178,3 +1178,21 @@ note・コンテンツ制作
 ステータス：新規★候補なし。Spendlogのみ`invoice-tax-prep`ドラフトへの実装参考として次回以降の検討対象にメモ（本backlogへの記録のみ、ドラフト本体への追記は次回以降の判断とする）。`categories.md`・`スキル活用一覧.xlsx`への新規行追加は見送り。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-11-30）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
+
+## 2026-12-02（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`は`origin/main`と完全に一致していた（HEAD detachedや参照キャッシュのズレは発生せず）。作業ツリーに未コミットの変更も無し。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補**：なし（4カテゴリすべて）
+
+**各カテゴリの調査結果概要**
+- 転職活動：新規ヒットなし。既出候補の再ヒットのみ。`claude-jobs`（jshchnz、GitHub 69★、ハイテク企業の求人検索特化）を新規確認したが、求人検索自体の自動化はスクレイピング・求人検索代行系に該当し既存の不採用方針（規約・個人情報観点）の範囲内と判断。補足：Career-Ops本体について、第三者セキュリティスキャン（skills.sh系）で「HIGH security risk」評価があるとの指摘を別ソースからも確認したが、`job-posting-fit-score`ドラフトには既に2026-11-20付で同趣旨の注記済みのため追記なし
+- note・コンテンツ制作：新規ヒットなし。content-writing系汎用スキル（`guia-matthieu/clawfu-skills`等）や`anyoneanderson/note-md-publisher`を確認したが、いずれも既出カテゴリ（汎用執筆スキルとの重複／note自動投稿は規約上要注意）の範囲内。note.com本文への直接アクセスは今回も不可で検索スニペットのみでの判断
+- 個人の業務効率：新規ヒットなし。弥生会計Next公式MCPは「2026年12月提供予定」のまま進捗なし（正式リリース日未発表）。有料のfreelance adminスキルパック（dev.to、$27、OSSではない）を確認したがライセンス不明の参考メモ止め
+- チームの業務効率／AIコンサル方向：新規ヒットなし。12月に入ってからのAnthropic公式新発表は未確認で、既出のClaude Whiteboards/Sheets・Claude for Manufacturing等が最新のまま。Classmethodの公式カスタマーストーリー（「開発時間90%削減」）を新規確認したが、企業自身の公表値で第三者検証なしのため既出の「数値は鵜呑み厳禁」判断の範囲内、参考メモ止め
+
+ステータス：新規★候補なし。既出テーマの重複・補強メモのみのため`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加はいずれも見送り。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-01）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
