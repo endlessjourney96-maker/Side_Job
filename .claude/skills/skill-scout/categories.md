@@ -60,7 +60,7 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-11-30）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-03）
 
 詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。
 
@@ -86,6 +86,7 @@
 - **secure-document-prep**：機密資料のPDFマスキング〜ZIP暗号化送付までの自動化（`lessons-learned.md`の失敗事例が土台）
 - ★**invoice-tax-prep**（2026-10-22調査・ドラフト作成済み）：請求書・見積書作成のテンプレ化と、確定申告の要否判定・経費仕分けのたたき台作成。`gig-work-kit`/`spot-consulting-kit`の収益記録と直結する副業の定常作業。詳細は`backlog.md`参照
 - ★セッションログ由来の工数/稼働時間自動記録（2026-11-29調査）：`Suto-Michimasa/cc-session-tools`（MIT、`~/.claude/projects/`のタイムスタンプから案件別作業時間を自動推定しtimesheet/daily-report化）、`k-kuwan0/daily-reflection`（ライセンス未確認、Googleカレンダー・Slack・Git log・セッションログから日報と工数管理CSVを生成）。`invoice-tax-prep`の工数ベース請求書作成、`gig-work-kit`/`spot-consulting-kit`の実績記録の根拠データ自動化に接続できる新規性あり
+- ★shinkoku（2026-12-03調査、[kazukinagata/shinkoku](https://claudemarketplaces.com/plugins/kazukinagata-shinkoku/shinkoku)）：日本の確定申告を帳簿管理→税額計算→e-Tax(国税庁 確定申告書等作成コーナー)への入力代行まで一気通貫で自動化するClaude Codeプラグイン（ブラウザ操作でe-Tax送信、マイナンバーカードQR認証の中断・再開対応）。`invoice-tax-prep`は請求書・経費準備（税務代理行為に踏み込まない前提）が中心だが、本件は提出まで踏み込む点で別物。Star数330〜372（出典間で差）、最終更新2026-03-21頃。ライセンスは一部サイトでMIT表記だが本体未確認のため、ドラフト化はせず参考記録に留める（詳細は`backlog.md`参照）
 
 ### note・コンテンツ制作
 - ★[SE Ranking×Planable「Claude SEO/Content Skills」](https://github.com/seranking/seo-skills)（2026-11-25調査、MIT）：SEO企業公式の32種スキル群。SEO記事ブリーフ作成（キーワード・SERP分析・競合分解・内部リンク計画・AI検索(AI Overview/LLM citation)向け切り口）という、既存7工程（リサーチ→企画→執筆→編集→集客）に無い「SEO設計・ブリーフ化」「AI検索最適化(GEO)」工程。note自体のSEO効果は限定的だが、`note-research`/`note-planner`の拡張工程の参考として有望
@@ -113,3 +114,4 @@
 - ★Artifactsのデスクトップ/Windowsアプリ化（2026-11-30調査、Anthropic公式、[2026-11-24発表](https://claude.com/resources/articles/install-as-app)、Team/Enterpriseベータ）：コード不要でArtifactを独自アイコン・ウィンドウ・通知を持つインストール型アプリに変換できる機能。既出のClaude Sheets/Whiteboardsよりさらに一歩進み、「SMEにノーコードで簡易業務アプリを作って渡す」という提案デモ・納品物の形を実演できる点で`dx-consulting-framework`/`spot-consulting-kit`に有望。要検証（β版の安定性・配布運用面、HIPAA等の対象外条件）
 - Claude Ship（2026-11-30調査、Anthropic公式、[2026-11-23発表](https://claude.com/resources/articles/introducing-claude-ship)、Team/Enterpriseベータ）：既存のCode ReviewにPR Steward（CI失敗・コンフリクト対応の自動修正push、マージはしない）とClaude Approvals（定型変更の自動承認ポリシー）を追加。開発チーム限定機能で非技術SMEへの直接提案には使いにくいが、開発チームを持つ中堅企業向けDX提案の引用事例として参考メモ
 - Claude Projects ベータ（2026-11-30調査、Anthropic公式、[2026-11-30発表](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise)、Teamは12/9〜デフォルトオン）：コーディネーターチャットが作業を並行スレッドに分割し、各スレッドがプロジェクトの指示・過去決定・メモリを継承する仕組み。診断レポート＋提案書＋実装計画など複数文書に分かれるコンサル提案の並行生成に使える可能性があり参考メモ
+- ★株式会社コミクス「Claude Code導入支援プラン」（2026-12-03調査、PR Times/Impress webtan発）：IT専任者不在の中小企業向けに、導入当日に動くものを作るセットアップ代行・セキュリティ設定支援・自社実践156スキルの定着支援までを一気通貫で提供する国内の副業・小規模コンサル事例。スキル移植対象ではないが`spot-consulting-kit`の商品設計・提供範囲の直接的な参考モデルとして有望

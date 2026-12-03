@@ -1196,3 +1196,36 @@ note・コンテンツ制作
 ステータス：新規★候補なし。既出テーマの重複・補強メモのみのため`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加はいずれも見送り。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-01）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-03（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照はHEAD detached状態だったが、`origin/main`とは完全一致（遅れなし）していたため`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+- **[shinkoku]**（個人の業務効率、[kazukinagata/shinkoku](https://claudemarketplaces.com/plugins/kazukinagata-shinkoku/shinkoku)、ほか[claudeskills.info](https://claudeskills.info/ja/plugins/kazukinagata/shinkoku/shinkoku/)・[explainx.ai](https://explainx.ai/skills/kazukinagata/shinkoku/e-tax)）：日本の確定申告自動化Claude Codeプラグイン。帳簿管理→税額計算→e-Tax（国税庁 確定申告書等作成コーナー）への入力代行までを一気通貫で行う点が新規性。e-Tax入力はClaude in Chrome/Antigravity Browser Sub-Agent/Playwright CLIを環境に応じ自動選択するブラウザ操作で実現し、マイナンバーカードQR認証の中断・再開や送信前チェックも備える。Star数330〜372（サイトにより差）、最終更新2026年3月21日頃。ライセンスは一部サイトでMIT表記だが本体リポジトリでは未確認。既存`invoice-tax-prep`ドラフトは請求書・経費準備（税務代理行為には踏み込まない前提）が中心であり、本件は提出まで自動化する点で別物・新規性ありと判断したが、ライセンス未確認のためPublic repoルールに従いドラフト化・コード取り込みは行わず、出典のみbacklogに記録してユーザー判断を仰ぐ（自分自身の確定申告を自動化する用途であり、他者への税務代理行為には該当しない点は確認済み）
+- **[株式会社コミクス「Claude Code導入支援プラン」]**（チームの業務効率／AIコンサル方向、PR Times/Impress webtan発）：IT専任者不在の中小企業向けに、導入当日に動くものを作るセットアップ代行・セキュリティ設定支援・自社実践156スキルの定着支援までを一気通貫で提供する国内の副業・小規模コンサル事例。スキル移植対象ではないが`spot-consulting-kit`の商品設計・提供範囲の直接的な参考モデルとして有望と判断し反映
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- `reggiechan74/jobops`（JobOps）：求人評価・候補者スコアリングに加え、非競争条項(non-compete)分析・失業保険申請準備・職場トラブル調査文書作成まで扱うプラグイン集。既存候補が「応募〜面接〜交渉」中心なのに対し「退職後・労務トラブル対応」という新しい切り口だが、ライセンス・実在性とも未確認のためネタ帳止まり
+- engineer-drill（Qiita記事、作者kuma_3838、GitHub未特定）：「出題→自己回答→採点→模範解答」を繰り返すドリル型の技術面接練習スキル。既存のコーチング型と違う反復ドリル型という方向性だが、個人記事止まりで入手性未確認
+
+note・コンテンツ制作
+- note pro「AI執筆サポート」＋新機能「レビュープラス」（note公式、2026-07-14追加、月額8万円note pro内の有償機能）：インタビュー音声・動画から「文字起こし／Q&A／構成／原稿」4点セットを自動生成し、自社の既存note記事から文体・トンマナを学習して寄せて生成、炎上リスク表現も検知する。既出の「過去記事の文体パターン抽出事例」をnote運営自身が商用プロダクト化した実例で、note公式がどこまでAI執筆支援を許容しているかのベンチマークとして参考価値が高い。スキル移植対象ではなく参考メモ
+- 複数プラットフォーム同時投稿パイプライン（Zenn「three-repo-blog-skill-design」aiandao氏、「0005-adr-claude-code-blog-pipeline」tyabu12氏）：note・Qiita・Zenn3媒体への投稿を1テーマ入力から生成する設計。「.git存在チェック」「未コミット変更時は上書き禁止」等のガード5項目が実務的な安全策として参考。note自動投稿自体のリスク評価（要注意）は変更なし
+
+個人の業務効率
+- Frihet MCP（Frihet-io/frihet-mcp）：請求書・経費・顧客管理＋税金自動化のMCP＋スキルだが、スペインの税制（IVA/IGIC/IPSI）特化で日本向けではない。参考実装としてのみメモ
+- dev.to「7 Claude Code Skills that kill freelance admin work」（$27有料パック）：invoice/proposal/contract redlines/setrate等7スキル。日本の確定申告文脈には直結しないが提案書・単価設計のアイデアとして参考
+- 弥生会計Next公式MCPは「2026年12月提供予定」のまま変化なし
+
+チームの業務効率／AIコンサル方向
+- Skills over MCPの派生情報（2026-11-24）：ShopifyのEC構築・HubSpotのオンボーディング向け業種特化スキルが先行搭載、Carta（エクイティ発行）も追随予定
+- Cowork企業向けプラグイン（2026-02-24発表）：既出の金融分析・投資銀行・PE・資産運用・法務・製造業に加え、HR・エンジニアリング・デザインという新ジャンルを確認
+
+ステータス：新規★候補2件（shinkoku、株式会社コミクスClaude Code導入支援プラン）を`categories.md`に反映。shinkokuはライセンス未確認のためドラフト化見送り（backlogメモのみ、ユーザー判断待ち）。`スキル活用一覧.xlsx`にも2行追加。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-02）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
