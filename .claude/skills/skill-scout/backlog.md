@@ -1229,3 +1229,35 @@ note・コンテンツ制作
 ステータス：新規★候補2件（shinkoku、株式会社コミクスClaude Code導入支援プラン）を`categories.md`に反映。shinkokuはライセンス未確認のためドラフト化見送り（backlogメモのみ、ユーザー判断待ち）。`スキル活用一覧.xlsx`にも2行追加。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-02）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-04（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`は`origin/main`と完全に一致していた（HEAD detachedや参照キャッシュのズレは発生せず）。作業ツリーに未コミットの変更も無し。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（categories.mdに反映。ドラフト化は見送り）**
+- **[HERP Career MCP]**（転職活動）：日本の転職サービスHERPが公式提供するMCP。会話内で語ったキャリア意向・価値観がプロフィールに自動追記されマッチング精度が上がる仕組み。日本発の転職サービス公式連携という点で既存候補と重複なし
+- **[Anthropic公式「draft-content」スキル]**（note・コンテンツ制作、`anthropics/knowledge-work-plugins`内）：ブログ/SNS/メルマガ/プレスリリース等をチャネル別フォーマット＋SEO提案付きで一括ドラフト生成。`note-promoter`の多チャネル展開検討のベンチマークとして有望
+- **[AgriciDaniel/claude-blog]**（note・コンテンツ制作、MIT、オーケストレーター1＋サブスキル31）：品質/SEO/E-E-A-T/GEOスコアリング・サイト健全性監査・編集カレンダー・TTS音声ナレーションを持つ。`note-editor`の採点・監査機能、`note-boss`の編集カレンダー機能として参考価値あり（ただしBRAND.md/VOICE.md等の外部テキスト読み込み設計に要注意の指摘あり）
+- **[Agent Skillsの組織向け配布・パートナー製スキルディレクトリ]**（チームの業務効率、Anthropic公式2025-12-9/12-18発表）：クライアント企業へのスキル導入設計・ガバナンス設計支援という`dx-consulting-framework`の新しい提案ネタ
+- **[Atlassian Rovo MCP GA]**（チームの業務効率、Atlassian公式）：Jira/Confluence/Bitbucket向け公式MCP・スキル。`pm-ai-kit`の提案ネタとして追加
+- **[経営コンサルティング・フレームワーク系スキル4件]**（チームの業務効率）：`DogInfantry/claude-skill-management-consultant-b1`・`sruthir28/enterprise-ai-skills`・`gcamilo/management-consulting`・`anotb/management-consulting-plugin`（いずれもMIT/Apache-2.0・GitHub本体確認済み）。4件が別々にMBB型経営戦略フレームワークを公開している点で需要の裏付けがあり、`dx-consulting-framework`への機能追加（戦略フレームワーク層の追加）候補として次回以降詳細検討する
+
+**既存ドラフトの更新**
+- `invoice-tax-prep`ドラフトに実装参考3件を追記：①`freee/freee-mcp`（freee社自身の公式MCP、Apache-2.0・528 stars。既出のコミュニティ版はライセンス表記不一致で要再確認だったが、公式版はその不確実性が無い）、②`freee-mcp-solo`（個人事業主向けの軽量版、MIT、GitHub本体は未特定のため要確認）、③`kazukinagata/shinkoku`のライセンス状況更新——これまで「ライセンス未確認」としていたが、今回README本体でMITと確認できブロッカーは解消した。ただし「確定申告書の提出まで自動化するか」はライセンスの話ではなくユーザー自身の方針判断（自分の申告であっても提出という後戻りしにくい行為をAIにどこまで委ねるか）のため、ドラフト化・本採用は引き続きユーザー確認待ちとする
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- amanattar/resume-tailoring-skill（MIT・★135、既出jd-resume-tailorと発想重複）、earino/resumasher（既出・軽量版）、proficientlyjobs/proficiently-claude-skills（MIT・★484、応募フォーム自動入力は既存の「応募代行は方針不一致」判断の範囲内で不採用継続）、Indeed公式MCP(ベータ、このクラウド環境のネットワーク制限で本文未確認、要フォロー)
+
+個人の業務効率
+- マネーフォワード クラウド会計 公式MCPのページ（DNSブロックで本文未取得、既出のtera911/mf-invoice-mcp・公式MCP記録と重複の可能性、要再確認）、kakutei-shinkoku（claudskills.com、ライセンス不明の軽量版、API連携なし・マイナンバー非取扱いを明示）、Anthropic公式「Personal Finance in Claude」（2026-11-05発表、個人の資産・口座連携機能。業務効率化カテゴリとは毛色が異なるため参考メモのみ）
+
+チームの業務効率／AIコンサル方向
+- Lancers「miyabidec」（税理士・建設業特化の国内副業コンサル事例、「累計支援100社」は自己申告で要検証）をcategories.mdに参考メモとして反映
+
+ステータス：新規★候補6件を`categories.md`に反映（ドラフト化は見送り、いずれも既存スキル拡張のベンチマーク・実装参考段階）。`invoice-tax-prep`ドラフトへ実装参考3件追記（うち1件はshinkokuのライセンスブロッカー解消）。`スキル活用一覧.xlsx`は個別の新規独立候補が無いため今回は見送り（既存行の更新は行わず）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-03）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
