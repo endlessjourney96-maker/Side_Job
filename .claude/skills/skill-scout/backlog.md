@@ -1261,3 +1261,33 @@ note・コンテンツ制作
 ステータス：新規★候補6件を`categories.md`に反映（ドラフト化は見送り、いずれも既存スキル拡張のベンチマーク・実装参考段階）。`invoice-tax-prep`ドラフトへ実装参考3件追記（うち1件はshinkokuのライセンスブロッカー解消）。`スキル活用一覧.xlsx`は個別の新規独立候補が無いため今回は見送り（既存行の更新は行わず）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ちのまま変更なし。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-03）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-05（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`は`origin/main`と完全に一致していた（HEAD detachedだったが遅れなし。`git checkout -B main origin/main`でブランチ参照のみ整合、追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**★有望な新規候補（categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+- **[Otame4 Work Skills]**（転職活動、[ficilcom/otame4-work-skills](https://github.com/ficilcom/otame4-work-skills)）：フィシルコム株式会社が公式公開した日本の就活・転職・採用支援Agent Skills集（19種）。GitHub本体を直接clone・確認済み（MITライセンス・最終更新2026-09-23・CONTRIBUTING.md/tests同梱の継続メンテ体制あり）。自己分析・ES添削・企業研究・面接対策・内定比較交渉・退職入社準備に加え、「おためし転職」(トライアル就労)の求職者側/企業側双方の支援、副業規定確認までを扱う。既出候補（Career-Ops、HERP Career MCP等）と異なり、「事実・未確認事項・判断基準を分離し、合否や適性は予測・判定しない」という出力規律が全スキル共通で貫かれている点が`job-hunt-kit`に無い新規性。具体的な拡張候補として：①`job-posting-analysis`（求人票の提示年収から固定残業代を分離しみなし残業込み時給に換算）、②`scout-message-triage`（スカウトを文面の熱意ではなく開示事実で仕分け）、③`offer-comparison`/`offer-negotiation`/`resignation-plan`/`onboarding-plan`（内定後〜入社後の工程、既存`salary-negotiation`候補・ドラフトと重なる部分あり）、④`otameshi-candidate`/`trial-work-design`等（おためし転職ワークフロー、既存kitに全く無い領域）。19スキル丸ごとの移植ではなく、`job-hunt-kit`への個別機能追記候補として次回以降詳細検討する方針（出典：PR記事 https://www.tv-tokyo.co.jp/plus/external-pr/entry/251726.html 、2026-12-05にGitHub本体で実在・ライセンス・最終更新を直接確認済み）
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- Career Fit Coach（mcpmarket.com掲載、求人を優先度分類）：既出カテゴリの範囲内で新規性なし
+- resumequick/rezi.ai系MCP（海外製・有料/ATS系）：既出の「応募代行・求人スクレイピング系は方針不一致で不採用」の範囲内
+
+note・コンテンツ制作
+- `AgriciDaniel/claude-seo`（既出`AgriciDaniel/claude-blog`と同作者の別リポジトリ、GEO診断・llms.txt対応）：既出のSE Ranking SEO Skillsとほぼ同趣旨で重複のため追加なし
+
+個人の業務効率
+- 弥生会計Next公式MCP：公式ページの表記が「2026年12月に提供予定」から「2026年12月以降リリース予定」へ微妙に後退（BCN記事でも同様の表現）。正式リリース日は依然未確定。既存の「12月提供予定」判断を「12月以降（日付未確定）」に更新する程度の差分で、新規候補としては追加不要
+
+チームの業務効率／AIコンサル方向
+- classmethop系の設計パターン解説記事（PM Assistant情報集約×3 Skills、Claude CoworkでのGoogle Meet議事録カスタマイズSkill自作例）：`pm-ai-kit`のベンチマークとして参考メモ程度
+- Uravation「中小企業100社のClaude Code導入実態2026」独自調査：数値は「想定」と明記されており既存の「鵜呑み厳禁」方針通りの扱い
+- `nlink-jp/rfp`：社内RFPプロセス支援Skill、既出の提案書・RFP対応候補とは機能が異なるがライセンス・star数未確認のためネタ帳止まり
+
+ステータス：新規★候補1件（Otame4 Work Skills）を`categories.md`・`スキル活用一覧.xlsx`（1行追加）に反映。GitHub本体を直接clone確認し実在性・ライセンス(MIT)を確認済みのためPublic repoルール上の懸念なし。ドラフト作成は見送り（19スキルという広い対象のため、`job-hunt-kit`への個別機能追記候補として次回以降絞り込む）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-04）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

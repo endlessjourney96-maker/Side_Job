@@ -60,11 +60,12 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-04）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-05）
 
 詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。
 
 ### 転職活動
+- ★[Otame4 Work Skills](https://github.com/ficilcom/otame4-work-skills)（フィシルコム株式会社、2026-12-05調査、GitHub本体でMITライセンス・最終更新2026-09-23を直接確認済み）：日本の就活・転職・採用支援Agent Skills集（19種）。自己分析・ES添削・企業研究・面接対策・内定比較交渉・退職入社準備に加え、「おためし転職」(トライアル就労)の求職者側/企業側双方の支援、副業規定確認までを扱う。「事実・未確認事項・判断基準を分離し、合否や適性は予測・判定しない」という出力規律が`job-hunt-kit`に無い観点。固定残業代分離＋みなし残業込み時給換算(`job-posting-analysis`)、スカウト文の事実仕分け(`scout-message-triage`)、内定条件比較・交渉準備(`offer-comparison`/`offer-negotiation`)、おためし転職ワークフロー(`otameshi-candidate`/`trial-work-design`等)が`job-hunt-kit`拡張の具体的な参考候補。19スキル全体の移植ではなく個別機能の取り込みを次回以降検討
 - ★[Career-Ops](https://github.com/santifer/career-ops)（MIT、2026-11-06にGitHub本体を直接確認済み：80.7k★・MIT license・3,935 commits。出典間の星数の揺れ(9.1K〜80.7K)は改ざんではなく短期間での急成長のスナップショット差と判断）：A-F評価(10軸)の求人票評価・ATS最適化CV生成という発想を`job-posting-fit-score`としてドラフト化（→ `skill-scout/drafts/job-posting-fit-score`、2026-11-06）。求人URLスクレイピング等のツール機能は規約・個人情報観点で意図的に不採用
 - interview-coach-skill／The Claude Code Job Search OS：面接想定問答を「スコアリング」する発想、面接準備〜交渉までの工程拡張の参考
 - ResumeSkills：ATS(採用管理システム)通過視点の素材
