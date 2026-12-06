@@ -60,7 +60,7 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-05）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-06）
 
 詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。
 
@@ -78,6 +78,7 @@
 - jerbs（pjunod、2026-11-29調査、skills.cat掲載）：Gmail/LinkedIn DMのリクルーターメッセージを希望条件で自動スクリーニングし返信ドラフトまで作る「スカウト対応」ワークフロー。job-hunt-kitの返信文面は手動トリガー型だが受信トレイ監視〜ログ化まで一括処理する点が新しい。GitHub本体・スター数・ライセンスをskills.cat経由では確認できず実在性未確認のため★は付けず次回以降の実在確認待ち
 - ★[HERP Career MCP](https://herp.careers/careers/mcp-guide)（2026-12-04調査）：日本の転職サービスHERPが公式提供するMCP。Claude Desktopから求人を自然言語検索でき、会話内で語ったキャリア意向・価値観がプロフィールに自動追記されマッチング精度が上がる仕組み。既存候補（応募代行・スクレイピング系）とは異なり日本発の転職サービス公式連携という点で新規性あり。アカウント登録・APIキー発行が前提のため導入検討は要検証
 - amanattar/resume-tailoring-skill（2026-12-04調査、MIT・★135）：求人ごとの職務経歴書調整＋適合度スコア＋カバーレター＋面接対策を一括生成。既出のxungirl/jd-resume-tailorと発想は近いが出力一式が充実。新規候補としては追加せず実装参考メモ止め
+- ★[jobscope](https://github.com/canmenzo/jobscope)（2026-12-06調査、MIT・GitHub本体確認済み・最終更新2026-10-22）：米国テック職専用のClaude Codeプラグイン型ジョブサーチ。LinkedIn/Indeedスクレイピングを使わず公式ATS API(Greenhouse/Lever/Ashby等)のみから求人取得し、スコアリング・ビザスポンサー判定・ゴースト求人検出・応募パイプライン管理までを行うが「応募・履歴書作成は代行しない」と明記。「スクレイピング回避＋パイプライン管理特化」という設計思想が既存候補と異なり新規。米国テック職特化のため日本向けには翻案が必要
 - proficientlyjobs/proficiently-claude-skills（2026-12-04調査、MIT・★484）：`/proficiently:apply`でGreenhouse/Lever/Workdayの応募フォーム入力まで自動化（Claude in Chrome前提）。既存の「応募代行・求人スクレイピング系は方針不一致で不採用」に該当するため採用しない方針を再確認
 - ★[squerne/open-career-skills](https://trendshift.io/repositories/75916)（2026-10-25調査、MITライセンス）：evidence-miner（git履歴・過去資料から実績を自動抽出しSTARストーリー化）という発想が`job-hunt-kit`に無い工程。実績の裏取りをレビュー担当が行う二段構成も品質チェックの参考
 - ★[xungirl/jd-resume-tailor](https://github.com/xungirl/jd-resume-tailor)（2026-11-22調査、GitHub本体を直接確認：MIT・0 stars・公開直後）：既存の経歴から「事実バンク」を作り、求人票に合わせて箇条書きを選択・並べ替えるだけで新しい実績を作らない（捏造禁止）、根拠のないスキルは「準備すべきギャップ」として報告するという発想。`job-hunt-kit`にない「捏造防止＋ギャップの面接対策への変換」という工程。求人票の自動取得(ATS API)部分は規約・個人情報観点で不採用、求人票の手動貼り付け前提に読み替える想定。0 stars・公開直後で実績が無いため、即ドラフト化はせず次回以降`job-hunt-kit`への機能追加候補として検討
@@ -91,6 +92,7 @@
 - ★**invoice-tax-prep**（2026-10-22調査・ドラフト作成済み）：請求書・見積書作成のテンプレ化と、確定申告の要否判定・経費仕分けのたたき台作成。`gig-work-kit`/`spot-consulting-kit`の収益記録と直結する副業の定常作業。詳細は`backlog.md`参照
 - ★セッションログ由来の工数/稼働時間自動記録（2026-11-29調査）：`Suto-Michimasa/cc-session-tools`（MIT、`~/.claude/projects/`のタイムスタンプから案件別作業時間を自動推定しtimesheet/daily-report化）、`k-kuwan0/daily-reflection`（ライセンス未確認、Googleカレンダー・Slack・Git log・セッションログから日報と工数管理CSVを生成）。`invoice-tax-prep`の工数ベース請求書作成、`gig-work-kit`/`spot-consulting-kit`の実績記録の根拠データ自動化に接続できる新規性あり
 - ★shinkoku（2026-12-03調査、[kazukinagata/shinkoku](https://claudemarketplaces.com/plugins/kazukinagata-shinkoku/shinkoku)）：日本の確定申告を帳簿管理→税額計算→e-Tax(国税庁 確定申告書等作成コーナー)への入力代行まで一気通貫で自動化するClaude Codeプラグイン（ブラウザ操作でe-Tax送信、マイナンバーカードQR認証の中断・再開対応）。`invoice-tax-prep`は請求書・経費準備（税務代理行為に踏み込まない前提）が中心だが、本件は提出まで踏み込む点で別物。Star数330〜372（出典間で差）、最終更新2026-03-21頃。**2026-12-04追記**：README本体でMITライセンスと確認できブロッカーは解消。ただし「提出まで自動化する範囲に踏み込むか」はライセンスではなくユーザー自身の方針判断（自分の申告であっても提出という後戻りしにくい行為をAIにどこまで委ねるか）のため、ドラフト化は引き続きユーザー確認待ちとする（詳細は`backlog.md`参照）
+- ★Misoca MCP連携（2026-12-06調査、弥生株式会社公式、[yayoi-kk.co.jp](https://www.yayoi-kk.co.jp/seikyusho/scene/mcp/)、2026-09-15より有料プラン向け提供開始）：Claude・Cursor・Notion AI等からMCP経由でMisocaの請求書を作成・検索・編集できる公式SaaS機能。Excel/Googleスプレッドシートの請求リストから一括生成も可能。個人事業主の請求書作成を直接自動化できる点が既存の会計系公式MCP（freee・マネーフォワード）と異なる新規性。`invoice-tax-prep`ドラフトに実装参考として反映済み
 
 ### note・コンテンツ制作
 - ★[SE Ranking×Planable「Claude SEO/Content Skills」](https://github.com/seranking/seo-skills)（2026-11-25調査、MIT）：SEO企業公式の32種スキル群。SEO記事ブリーフ作成（キーワード・SERP分析・競合分解・内部リンク計画・AI検索(AI Overview/LLM citation)向け切り口）という、既存7工程（リサーチ→企画→執筆→編集→集客）に無い「SEO設計・ブリーフ化」「AI検索最適化(GEO)」工程。note自体のSEO効果は限定的だが、`note-research`/`note-planner`の拡張工程の参考として有望
@@ -101,6 +103,7 @@
 - note公式「AI参照」収益還元プログラム（2026-11-30調査、[Impress Watch](https://www.watch.impress.co.jp/docs/news/2157450.html)、2026-11-18発表）：AIが回答生成時に記事を「参照」した実績に応じて対価を分配する新スキーム（2025-08開始の「AI学習データ提供制度」とは別物で、学習拒否クリエイターも対象）。対象は2026年4〜7月参照分、支払いは12月中旬。スキル化対象ではないが、副業のnote収益戦略を考える記事ネタ（`note-research`のリサーチ素材）として有望
 - ★Anthropic公式「draft-content」スキル（2026-12-04調査、[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)内）：ブログ/SNS/メルマガ/ランディングページ/プレスリリース/ケーススタディをチャネル別フォーマット＋SEO提案付きで一括ドラフト生成。`note-boss`は「note記事」特化の一気通貫チームだが、これはAnthropic公式のマルチチャネル横断スキル。スキル移植対象ではなく`note-promoter`の多チャネル展開（メルマガ化等）を検討する際のベンチマークとして有望
 - ★AgriciDaniel/claude-blog（2026-12-04調査、MIT、オーケストレーター1＋サブスキル31の大規模構成）：記事執筆に加え「5カテゴリ100点満点の品質/SEO/E-E-A-T/AI引用(GEO)スコアリング」「サイト全体の健全性監査（孤立ページ・トピック重複・コンテンツ陳腐化検知）」「編集カレンダー作成」「Gemini TTSによる音声ナレーション生成」を持つ。`note-editor`にはこの採点・監査機能が無く、`note-boss`には編集カレンダー機能が無いため新規性あり。ただしBRAND.md/VOICE.md等を外部テキストとして読み込む設計に関する指摘があり、導入前のファイル内容確認が必要。star数は出典間で319〜1365と不一致のため本体確認済みの数値のみ参考にする
+- ★[humanizer](https://github.com/blader/humanizer)（2026-12-06調査、MIT・スター4万〜6万超）：AI文章特有の29パターンを検出し自然な文体に修正するClaude Codeスキル。特定個人の文体を学習・再現する「voice calibration」機能を持つ。既出の「過去記事の文体パターン抽出事例」より具体的・実装済みのOSSツールで、`note-editor`の「AIっぽさを消す」工程を直接強化できる実装候補として有望
 
 ### チームの業務効率
 - ★議事録→Issue自動起票（techaide.jp／Qiita事例）：「30分→5分」「週5時間削減」という具体的数字付き。pm-ai-kitの議事録整理をMCP連携で完全自動化する設計図であり、AIコンサルとしてクライアントに提案する際の一枚目スライド候補
@@ -125,3 +128,4 @@
 - ★Atlassian Rovo MCP GA＋Atlassian Skills for Claude（2026-12-04調査、[atlassian.com公式発表](https://www.atlassian.com/blog/announcements/atlassian-rovo-mcp-ga)）：Jira/Confluence/Bitbucket向けの公式MCP・スキル・「Claude Agent for Jira」。既出のSlack公式MCP／Notion MCPはカバー済みだがAtlassian系は未調査だった。`pm-ai-kit`の提案ネタ（開発チームを持つクライアント向けの連携事例）として追加
 - ★経営コンサルティング・フレームワーク系スキル4件（2026-12-04調査、いずれもGitHub本体確認済み）：`DogInfantry/claude-skill-management-consultant-b1`(Apache-2.0、★177、ケース面接・戦略フレームワーク・市場規模推定)、`sruthir28/enterprise-ai-skills`(MIT、★168、元McKinsey作、マッキンゼー流フレームワーク13種)、`gcamilo/management-consulting`(MIT、★137、構造化問題解決＋40以上のフレームワーク)、`anotb/management-consulting-plugin`(MIT、★70、マルチエージェント対応)。4件が別々に同種のMBB型経営戦略フレームワークを公開している点で需要の裏付けがあり、既存`dx-consulting-framework`/`pm-ai-kit`とは「経営戦略フレームワーク(MBB型)」という毛色の違いがある。独立スキル化ではなく`dx-consulting-framework`への機能追加候補として次回以降検討
 - Lancers「miyabidec」（2026-12-04調査、国内個人/小規模事業者のClaude Code導入支援事例。税理士・建設業特化、「累計支援100社」を自称だがLancers上の実績表示は10件のみで自己申告の信頼性は要検証）：コミクスに続く国内副業コンサル事例として`spot-consulting-kit`の商品設計参考に追記（数値は鵜呑み厳禁）
+- ★[ai-adoption-consultant](https://github.com/takusaotome/claude-skills-library)（2026-12-06調査、MIT・119スキル収録の活発なOSSライブラリ）：業界別・部門別・企業規模別・AIエージェントタイプ別の4軸でヒアリング→課題分析→提案書(エグゼクティブサマリー・ROI・3フェーズ導入計画)までをテンプレ化したAI活用提案コンサルタントスキル。`dx-consulting-framework`/`spot-consulting-kit`の診断レポート作成フローと直接重なる新規発見。同リポジトリ内の`change-management-consultant`・`itil4-consultant`も関連

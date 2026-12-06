@@ -1291,3 +1291,40 @@ note・コンテンツ制作
 ステータス：新規★候補1件（Otame4 Work Skills）を`categories.md`・`スキル活用一覧.xlsx`（1行追加）に反映。GitHub本体を直接clone確認し実在性・ライセンス(MIT)を確認済みのためPublic repoルール上の懸念なし。ドラフト作成は見送り（19スキルという広い対象のため、`job-hunt-kit`への個別機能追記候補として次回以降絞り込む）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-04）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-06（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照はHEAD detached状態だったが、`origin/main`とは完全一致（遅れなし）していたため`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（4件すべてcategories.md・スキル活用一覧.xlsxに反映）**
+- **[jobscope]**（転職活動、[canmenzo/jobscope](https://github.com/canmenzo/jobscope)、MIT・GitHub本体確認済み・最終更新2026-10-22）：米国テック職専用のClaude Codeプラグイン型ジョブサーチ。LinkedIn/Indeedスクレイピングを使わず、Greenhouse/Lever/Ashby等の公式ATS APIのみから求人取得し、スコアリング・ビザスポンサー有無判定・ゴースト求人検出・応募パイプライン管理・CSV出力までを行うが「応募・履歴書作成は一切代行しない」と明記。既存候補群（Career-Ops等のスコアリング＋生成寄り）とは異なる「スクレイピング回避＋パイプライン管理特化」という設計思想が新規。`job-hunt-kit`は応募企業一覧の更新を手動運用しているため、ATS API前提の管理手法として参考価値あり。米国テック職特化のため日本の転職活動にそのまま使えるかは要検証、次回以降`job-hunt-kit`の応募企業管理の拡張参考として検討
+- **[humanizer]**（note・コンテンツ制作、[blader/humanizer](https://github.com/blader/humanizer)、MIT・スター4万〜6万超）：AI文章特有の29パターンを検出して自然な文体に修正するClaude Codeスキル。特定個人の文体を学習・再現する「voice calibration」機能を持つ。既出の「過去記事の文体パターン抽出事例」（複数の個人ブログ体験談止まり）よりさらに具体的・実装済みのOSSツールで、`note-editor`の「AIっぽさを消す」工程を直接強化できる具体的な実装候補として有望。ライセンス（MIT）・実在性・star数とも複数独立ソースで確認済み
+- **[Misoca MCP連携]**（個人の業務効率、弥生株式会社公式、[yayoi-kk.co.jp](https://www.yayoi-kk.co.jp/seikyusho/scene/mcp/)、2026-09-15より有料プラン向け提供開始）：Claude(Claude.ai/Claude Desktop含む)・Cursor・Notion AI等からMCP経由でMisocaの請求書を作成・検索・編集できる公式SaaS機能。Excel/Googleスプレッドシートの請求リストから数十〜数百件を一括生成できる機能もあり、個人事業主の請求書作成を直接自動化できる点が既存の会計系公式MCP（freee・マネーフォワード）と異なる新規性（請求書サービス単体の公式MCPは初確認）。`invoice-tax-prep`ドラフトに実装参考として追記済み
+- **[ai-adoption-consultant]**（チームの業務効率/AIコンサル方向、[takusaotome/claude-skills-library](https://github.com/takusaotome/claude-skills-library)、MIT・119スキル収録の活発なOSSライブラリ、2026-10-26時点でも更新継続）：業界別(金融/医療/小売/製造/教育)・部門別・企業規模別・AIエージェントタイプ別の4軸でreferenceファイルを持ち、ヒアリング→課題分析→提案書(エグゼクティブサマリー・ROI・3フェーズ導入計画・リスク対策)までをテンプレ化したAI活用提案コンサルタントスキル。`dx-consulting-framework`/`spot-consulting-kit`が目指す「中小企業向けDX診断・業務AI化診断のスポット相談」の診断レポート作成フローと直接重なる新規発見。既出の経営コンサルフレームワーク4件(DogInfantry等、MBB型戦略フレームワーク中心)とは異なる「AI導入提案」に特化した切り口のため重複ではない。同リポジトリ内の`change-management-consultant`(ADKAR/Kotter 8ステップ)・`itil4-consultant`も関連スキルとして存在
+
+**状況更新（既存候補のアップデート、backlogメモのみ）**
+- マネーフォワード クラウド会計 公式MCP：これまで提供状況が未確定扱いだったが、2026-03-26に正式提供開始済みと確認（Claude Desktop/Claude Code/Claude Cowork/Cursor/Gemini CLI対応）。ただしClaude DesktopとClaude WebはAPIキー認証に非対応（2026-09-24時点の公式情報）、サポートは士業事務所限定という制約あり。`invoice-tax-prep`ドラフトに反映済み
+- freee-mcp（公式）：2026-10-02に「freee業務委託管理」が12領域目として対応し、Public API数522件に拡大。請求書・確定申告周りの新機能追加ではなく既存連携領域の拡張のため採用判断への影響は無し。`invoice-tax-prep`ドラフトに反映済み
+- 弥生会計Next公式MCPは依然「2026年12月以降リリース予定」のまま正式リリース告知は未確認
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- CareerProof(wyl000bdml-sys)：evidence-miner系と発想重複。MadsLorentzen/ai-job-search：job_scraperモジュール同梱でスクレイピングリスクあり、既存の不採用方針に該当。career-compass-mcp(npm)：ソースリポジトリ未特定でライセンス・実在性未確認
+
+note・コンテンツ制作
+- seo-geo-claude-skills(aaron-he-zhu、Apache-2.0)：既出のAgriciDaniel/claude-blog・claude-seoとほぼ重複
+- note.com MCPサーバー(shimayuz/note-com-mcp、TaisukeAndo/note-mcp)：note.comのメール/パスワードでPlaywrightヘッドレスログインしCookie取得する非公式MCP。利用規約上の懸念に加え認証情報をツール側に渡す構成でセキュリティリスクが高いため不採用（要注意扱い）
+
+個人の業務効率
+- ComposioHQ/awesome-claude-skillsのinvoice-organizer：SKILL.mdにライセンス表記なし、要本体確認。afrexai-invoice-engine：MIT-0主張だがセキュリティスキャンで「suspicious patterns」フラグあり、非推奨
+
+チームの業務効率/AIコンサル方向
+- ai-bpo-proposal-generator（takusaotome/claude-skills-library内）：ターゲットが在米日系企業向けBPO提案でSME国内診断とはズレるが、ROI算出スクリプト・提案書テンプレ構成は参考程度
+- Agensi.ioマーケットプレイスの有料コンサル系スキル群：ソース非公開・ライセンス不明・類似品乱立で品質検証不可、採用候補にはしないが市場ニーズの裏付けとして参考
+
+ステータス：新規★候補4件（jobscope、humanizer、Misoca MCP連携、ai-adoption-consultant）を`categories.md`・`スキル活用一覧.xlsx`に反映。`invoice-tax-prep`ドラフトへMisoca MCP連携・既存会計MCPの状況更新を追記。他3件はドラフト化は見送り（jobscopeは米国テック職特化で要翻案、humanizerは独立スキルではなくnote-editor拡張のベンチマーク、ai-adoption-consultantは次回以降詳細検討）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-05）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
