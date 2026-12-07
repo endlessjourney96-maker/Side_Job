@@ -1328,3 +1328,28 @@ note・コンテンツ制作
 ステータス：新規★候補4件（jobscope、humanizer、Misoca MCP連携、ai-adoption-consultant）を`categories.md`・`スキル活用一覧.xlsx`に反映。`invoice-tax-prep`ドラフトへMisoca MCP連携・既存会計MCPの状況更新を追記。他3件はドラフト化は見送り（jobscopeは米国テック職特化で要翻案、humanizerは独立スキルではなくnote-editor拡張のベンチマーク、ai-adoption-consultantは次回以降詳細検討）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-05）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-07（いつものルーティーン）
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**結果**：4カテゴリすべて新規★候補なし。既出候補（Career-Ops、HERP Career MCP、SE Ranking SEO Skills、humanizer、AgriciDaniel/claude-blog・claude-seo、invoice-tax-prep関連の各会計MCP、ai-adoption-consultant、Skills over MCP/Tasks/Elicitation GA等）との重複ヒットが中心で、独立して反映する価値のある新規事例は見つからなかった。調査がかなり出尽くした状態が続いている。
+
+**ネタ帳（今回の調査分・補足メモのみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- 新規ヒットなし。career-ops系・スクレイピング前提のjob-search系スキル（MadsLorentzen/ai-job-search等、既存の不採用方針に該当）の再掲のみ
+
+note・コンテンツ制作
+- Ahrefs社のコンテンツエンジニアリング事例（23 skillファイル構成のブログパイプライン）：既出のSE Ranking SEO Skills系と同趣旨で重複
+- 「Voice DNA」スキル（lout33作、個人の文体をMarkdown化して再利用）：既出の文体パターン抽出事例と同系の発想だが、humanizerより具体性・採用実績が薄く追加候補にはしない
+
+個人の業務効率
+- Clawhub-skills（hanabi-jpn）の「freee Agent」「JP Tax Calc」：ライセンス表記が第三者サイト由来で未確認、機能的にも既出`shinkoku`/`him0/freee-mcp`と重複するため見送り
+
+チームの業務効率
+- Anthropic Enterprise機能アップデート（2026-10-28、smart reports・in-app surveys・pooled group budgets・Efficient mode）：既出のClaude Meetings/Whiteboards/Sheets・Claude Projects・Claude Shipと同系統のEnterprise機能群。`pm-ai-kit`/`dx-consulting-framework`の「AI投資対効果を定量化して見せる」提案ネタのベンチマークとして参考価値はあるが、単体では★候補ではなく既出Enterprise機能群への補記メモ止め
+
+ステータス：新規★候補なし。`categories.md`・`スキル活用一覧.xlsx`への追記は見送り。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-06）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
