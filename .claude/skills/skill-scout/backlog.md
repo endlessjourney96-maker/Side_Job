@@ -1353,3 +1353,28 @@ note・コンテンツ制作
 ステータス：新規★候補なし。`categories.md`・`スキル活用一覧.xlsx`への追記は見送り。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-06）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-08（いつものルーティーン）
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+- **[no-ai-slop]**（note・コンテンツ制作、[petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)、MIT）：「AではなくB」構文・思わせぶり前置き・曖昧な出典表示など20種以上のAI文章パターンを検出・除去するClaude Code/ChatGPT/Codex対応スキル。「/no-ai-slop」で編集、「is this slop?」で検出のみという二段モードが既出の`humanizer`に無い新規性。`note-editor`の「AIっぽさを消す」工程強化の実装候補として、humanizerと合わせて次回以降検討する。同系統のstop-slop／Zero Slop／slopbuster／unsloppify／deslop-the-copy等も確認したが、作者の知名度・ドキュメント充実度でno-ai-slopが優位と判断し単独反映
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- `adamwardecki/job-tracker-mcp`（star4・fork0、実績薄い）、`ajitsingh25/placed-skills`(Exidian-Tech、26ツール・MIT表記だが外部SaaS`placed.exidian.tech`へのAPIキー登録必須で履歴書等の個人情報を外部に渡す構造のため日本語ユーザー向けには個人情報保護観点でリスクが高く非推奨)、`razroo/jobforge`・`chinpeerapat/jobspy-mcp-server`・`freehire`（いずれも求人スクレイピング・応募代行系で既存の不採用方針に該当）。Career-Opsのstar数誇張疑惑（記載85,000 vs 実際5,031〜9,100程度）を別記事でも再確認し、既存の疑惑認識を補強
+
+note・コンテンツ制作
+- note公式API(note pro)は提携先限定・下書き保存限定で外部ツール自由連携は不可と明記されていることを確認。非公式API経由の投稿ツールは2026年7月頃から記事取得エンドポイントが405エラーを返すとの個人報告（Qiita）もあり、非公式経路の自動投稿リスク（既存「要注意」判定）がさらに補強された
+
+個人の業務効率
+- Harvest社公式リモートMCP（`api.harvestapp.com/mcp`）：工数記録・プロジェクト管理・請求書作成を一体でClaude Codeから操作できるベンダー公式MCP。商用SaaS利用規約準拠でOSSではなく、海外サービス前提のため既出のFreelanceOS等と同じ理由で見送り（参考メモ止め）。`jajpo-tools/freelancer-tax-mcp`（MIT・star0）は米国自営業者向け四半期税額推定で日本の確定申告には直接適用不可。弥生会計Next公式MCPは本日時点でも「2026年12月以降リリース予定」のまま変化なし（BCN報道では名称がManagement CopilotとModel Context Protocolで混在し正式名称も未確定）
+
+チームの業務効率／AIコンサル方向
+- `DataDrivenConstruction/DDC_Skills_for_AI_Agents_in_Construction`（GitHub本体確認済み、238スキルだが建設業特化でSME向けDXとは対象レイヤーズレ、既出`anthropics/financial-services`と同種の判断で不採用）、ココナラの中小企業診断士出品2件（販売実績0件・自己申告のみで既出のコミクス／miyabidecより裏付け薄い）、Microsoft Teamsの会議要約新機能（Claude非関連、競合ベンチマークとして参考メモのみ）
+
+ステータス：新規★候補1件（no-ai-slop）を`categories.md`・`スキル活用一覧.xlsx`（1行追加）に反映。ドラフト化は見送り（独立スキルではなくnote-editor拡張のベンチマーク候補のため）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-07）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

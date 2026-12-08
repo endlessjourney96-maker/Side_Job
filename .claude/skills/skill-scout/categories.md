@@ -60,7 +60,7 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-06）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-08）
 
 詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。
 
@@ -104,6 +104,7 @@
 - ★Anthropic公式「draft-content」スキル（2026-12-04調査、[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)内）：ブログ/SNS/メルマガ/ランディングページ/プレスリリース/ケーススタディをチャネル別フォーマット＋SEO提案付きで一括ドラフト生成。`note-boss`は「note記事」特化の一気通貫チームだが、これはAnthropic公式のマルチチャネル横断スキル。スキル移植対象ではなく`note-promoter`の多チャネル展開（メルマガ化等）を検討する際のベンチマークとして有望
 - ★AgriciDaniel/claude-blog（2026-12-04調査、MIT、オーケストレーター1＋サブスキル31の大規模構成）：記事執筆に加え「5カテゴリ100点満点の品質/SEO/E-E-A-T/AI引用(GEO)スコアリング」「サイト全体の健全性監査（孤立ページ・トピック重複・コンテンツ陳腐化検知）」「編集カレンダー作成」「Gemini TTSによる音声ナレーション生成」を持つ。`note-editor`にはこの採点・監査機能が無く、`note-boss`には編集カレンダー機能が無いため新規性あり。ただしBRAND.md/VOICE.md等を外部テキストとして読み込む設計に関する指摘があり、導入前のファイル内容確認が必要。star数は出典間で319〜1365と不一致のため本体確認済みの数値のみ参考にする
 - ★[humanizer](https://github.com/blader/humanizer)（2026-12-06調査、MIT・スター4万〜6万超）：AI文章特有の29パターンを検出し自然な文体に修正するClaude Codeスキル。特定個人の文体を学習・再現する「voice calibration」機能を持つ。既出の「過去記事の文体パターン抽出事例」より具体的・実装済みのOSSツールで、`note-editor`の「AIっぽさを消す」工程を直接強化できる実装候補として有望
+- ★[no-ai-slop](https://github.com/petergyang/no-ai-slop)（2026-12-08調査、MIT）：「AではなくB」構文・思わせぶり前置き・曖昧な出典表示など20種以上のAI文章パターンを検出・除去するClaude Code/ChatGPT/Codex対応スキル。「/no-ai-slop」で編集、「is this slop?」で検出のみという二段モードがhumanizerに無い新規性。`note-editor`強化の実装候補として、humanizerと合わせて次回以降検討
 
 ### チームの業務効率
 - ★議事録→Issue自動起票（techaide.jp／Qiita事例）：「30分→5分」「週5時間削減」という具体的数字付き。pm-ai-kitの議事録整理をMCP連携で完全自動化する設計図であり、AIコンサルとしてクライアントに提案する際の一枚目スライド候補
