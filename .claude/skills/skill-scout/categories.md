@@ -62,9 +62,10 @@
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-08）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-09）
 
 ### 転職活動
+- ★[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)（2026-12-09調査、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望。`skill-scout/drafts/salary-negotiation`に実装参考として反映済み
 - ★[Otame4 Work Skills](https://github.com/ficilcom/otame4-work-skills)（フィシルコム株式会社、2026-12-05調査、GitHub本体でMITライセンス・最終更新2026-09-23を直接確認済み）：日本の就活・転職・採用支援Agent Skills集（19種）。自己分析・ES添削・企業研究・面接対策・内定比較交渉・退職入社準備に加え、「おためし転職」(トライアル就労)の求職者側/企業側双方の支援、副業規定確認までを扱う。「事実・未確認事項・判断基準を分離し、合否や適性は予測・判定しない」という出力規律が`job-hunt-kit`に無い観点。固定残業代分離＋みなし残業込み時給換算(`job-posting-analysis`)、スカウト文の事実仕分け(`scout-message-triage`)、内定条件比較・交渉準備(`offer-comparison`/`offer-negotiation`)、おためし転職ワークフロー(`otameshi-candidate`/`trial-work-design`等)が`job-hunt-kit`拡張の具体的な参考候補。19スキル全体の移植ではなく個別機能の取り込みを次回以降検討
 - ★[Career-Ops](https://github.com/santifer/career-ops)（MIT、2026-11-06にGitHub本体を直接確認済み：80.7k★・MIT license・3,935 commits。出典間の星数の揺れ(9.1K〜80.7K)は改ざんではなく短期間での急成長のスナップショット差と判断）：A-F評価(10軸)の求人票評価・ATS最適化CV生成という発想を`job-posting-fit-score`としてドラフト化（→ `skill-scout/drafts/job-posting-fit-score`、2026-11-06）。求人URLスクレイピング等のツール機能は規約・個人情報観点で意図的に不採用
 - interview-coach-skill／The Claude Code Job Search OS：面接想定問答を「スコアリング」する発想、面接準備〜交渉までの工程拡張の参考
@@ -95,6 +96,8 @@
 - ★Misoca MCP連携（2026-12-06調査、弥生株式会社公式、[yayoi-kk.co.jp](https://www.yayoi-kk.co.jp/seikyusho/scene/mcp/)、2026-09-15より有料プラン向け提供開始）：Claude・Cursor・Notion AI等からMCP経由でMisocaの請求書を作成・検索・編集できる公式SaaS機能。Excel/Googleスプレッドシートの請求リストから一括生成も可能。個人事業主の請求書作成を直接自動化できる点が既存の会計系公式MCP（freee・マネーフォワード）と異なる新規性。`invoice-tax-prep`ドラフトに実装参考として反映済み
 
 ### note・コンテンツ制作
+- note pro MCP（β）（2026-12-09調査、note公式、2026-11-26発表）：note pro契約企業限定で、Claude/ChatGPTのカスタムコネクタから記事入稿（Word/Googleドキュメント/Notion原稿→下書き化）、マガジン一括整理、PV・読了率分析が可能。既出の非公式note MCPサーバー（規約・セキュリティ懸念で不採用）とは異なりnote公式が初めて提供する正式MCP連携という点で新規性があるが、note pro契約前提のため現状は個人利用の対象外。note公式の動向ベンチマークとして記録
+- ★[iKora128/stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp)（2026-12-09調査、MITライセンス確認済み・最終コミット2026-06頃）：hardikpandya/stop-slop（英語版）の日本語版フォーク。SKILL.md＋phrases.md/structures.md/examples.mdで日本語特有のAI臭（体言止め見出し・対比の多用・段落の均質化等）を検出・採点。既出のhumanizer/no-ai-slopは英語ベースのため、日本語専用実装という点でnote-editorの検出ルール強化に使える新規性あり
 - ★[SE Ranking×Planable「Claude SEO/Content Skills」](https://github.com/seranking/seo-skills)（2026-11-25調査、MIT）：SEO企業公式の32種スキル群。SEO記事ブリーフ作成（キーワード・SERP分析・競合分解・内部リンク計画・AI検索(AI Overview/LLM citation)向け切り口）という、既存7工程（リサーチ→企画→執筆→編集→集客）に無い「SEO設計・ブリーフ化」「AI検索最適化(GEO)」工程。note自体のSEO効果は限定的だが、`note-research`/`note-planner`の拡張工程の参考として有望
 - 過去記事の文体パターンを抽出してスキル化し再利用する事例（2026-10-22調査）：`note-writer`に「自分の過去記事から文体を学習する」工程を追加するアイデア。おすすめ度4
 - note記事の執筆〜入稿・公開までの自動化手順（2026-10-22調査）：Playwrightでの自動投稿に触れるが、note利用規約上の扱いが未確認のため「要注意」。公開前の目視確認は必須という立場は`note-boss`の運用方針と一致
@@ -107,6 +110,7 @@
 - ★[no-ai-slop](https://github.com/petergyang/no-ai-slop)（2026-12-08調査、MIT）：「AではなくB」構文・思わせぶり前置き・曖昧な出典表示など20種以上のAI文章パターンを検出・除去するClaude Code/ChatGPT/Codex対応スキル。「/no-ai-slop」で編集、「is this slop?」で検出のみという二段モードがhumanizerに無い新規性。`note-editor`強化の実装候補として、humanizerと合わせて次回以降検討
 
 ### チームの業務効率
+- ★[getagentseal/founder-playbook](https://github.com/getagentseal/founder-playbook)（2026-12-09調査、MITライセンスをGitHub本体で確認済み・★828・フォーク157）：Mom Test/Lean Startup/Traction/StoryBrand/Made to Stick等15冊のビジネス書をSKILL.md化し、入口の「diagnose」メタスキルが状況に応じて最適フレームワークへ自動振り分ける構成。既出の経営フレームワーク系4件（DogInfantry/sruthir28/gcamilo/anotb、いずれもMBB型）とは異なるスタートアップ・マーケティング実務書ベースという別系統で新規性あり。`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補
 - ★議事録→Issue自動起票（techaide.jp／Qiita事例）：「30分→5分」「週5時間削減」という具体的数字付き。pm-ai-kitの議事録整理をMCP連携で完全自動化する設計図であり、AIコンサルとしてクライアントに提案する際の一枚目スライド候補
 - Slack公式MCP導入実践／Async Standupワークフロー：チーム向け提案の具体的な導入手順・ROI訴求ネタ
 - claude-skills/project-management：pm-ai-kitとの機能重複比較に使える

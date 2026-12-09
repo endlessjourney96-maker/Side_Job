@@ -1378,3 +1378,30 @@ note・コンテンツ制作
 ステータス：新規★候補1件（no-ai-slop）を`categories.md`・`スキル活用一覧.xlsx`（1行追加）に反映。ドラフト化は見送り（独立スキルではなくnote-editor拡張のベンチマーク候補のため）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-07）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-09（いつものルーティーン）
+
+実行前に、このクラウド実行環境のローカル`main`参照がHEAD detached状態だったが`origin/main`とは完全一致（遅れなし）していたため、`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（4件すべてcategories.md・スキル活用一覧.xlsxに反映）**
+- **[refoundai/lenny-skills]**（転職活動、[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望と判断し、ドラフトに実装参考として反映済み
+- **[note pro MCP（β）]**（note・コンテンツ制作、note公式、2026-11-26発表）：note pro契約企業限定で、Claude/ChatGPTのカスタムコネクタから記事入稿（Word/Googleドキュメント/Notion原稿→下書き化）、マガジン一括整理、PV・読了率分析が可能。既出の非公式note MCPサーバー（規約・セキュリティ懸念で不採用）と異なりnote公式が初めて提供する正式MCP連携という新規性があるが、note pro契約前提のため現状は個人利用の対象外。参考メモとして反映
+- **[iKora128/stop-ai-slop-jp]**（note・コンテンツ制作、[iKora128/stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp)、MITライセンス確認済み・最終コミット2026-06頃）：hardikpandya/stop-slop（英語版・MIT）の日本語版フォーク。SKILL.md＋phrases.md/structures.md/examples.mdで日本語特有のAI臭（体言止め見出し・対比の多用・段落の均質化等）を検出・採点。既出のhumanizer/no-ai-slopは英語ベースのため、日本語専用実装という点で`note-editor`の検出ルール強化に使える新規性あり
+- **[getagentseal/founder-playbook]**（チームの業務効率/AIコンサル方向、[getagentseal/founder-playbook](https://github.com/getagentseal/founder-playbook)、MITライセンスをGitHub本体で確認済み・★828・フォーク157）：Mom Test/Lean Startup/Traction/StoryBrand/Made to Stick等15冊のビジネス書をSKILL.md化し、入口の「diagnose」メタスキルが状況に応じて最適フレームワークへ自動振り分ける構成。既出の経営フレームワーク系4件（DogInfantry/sruthir28/gcamilo/anotb、いずれもMBB型）とは異なるスタートアップ・マーケティング実務書ベースという別系統で新規性あり。`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- `BareMinimumHQ/parcel-plugin`（Parcel、Claude公式マーケットプレイス掲載）：求人・書類・面接準備の一元管理プラグインだが、GitHub本体確認でGPL-3.0-only（MIT/Apache-2.0ではない）かつ外部SaaS(workinparcel.com)へのOAuth連携必須のため、Public repoルール上取り込み・ドラフト化は非推奨と判断し着想メモ止め。`anthropics/claude-plugins-community`の「job-hunt-skills」「kate-the-career-coach」はアグリゲーターサイト掲載があるものの、リポジトリ本体を直接確認した結果該当プラグインが存在せず実在性未確認
+
+個人の業務効率
+- Financial & Invoice Manager（mcpmarket.com掲載、請求書管理＋Googleカレンダー連携＋日本向け税額シミュレーションと説明）：GitHub star数0・ライセンス未確認で実在性・品質とも未検証のため参考メモ止め。弥生会計Next公式MCPは依然「2026年12月以降リリース予定」のまま変化なし。freee-mcp／マネーフォワード公式MCP／Misoca MCPとも新機能アップデートなし
+
+チームの業務効率/AIコンサル方向
+- `aapersh/strategy-skills-for-claude`（★385、GitHub本体でライセンス未確認）：既出の経営フレームワーク系4件と同系統のMBB型戦略パックで新規性は薄い。Anthropic公式の2026年12月新着（Claude Managed Agents for Amazon Bedrock、月次recap機能等）はエンタープライズ基盤/個人向けでSME向けDXコンサルへの新規性は無し
+
+ステータス：新規★候補4件（refoundai/lenny-skills、note pro MCP、stop-ai-slop-jp、founder-playbook）を`categories.md`・`スキル活用一覧.xlsx`（4行追加）に反映。`salary-negotiation`ドラフトへlenny-skillsの実装参考を追記。他3件はいずれも独立ドラフト化は見送り（既存スキル・ドラフトの強化参考、またはnote pro契約前提で現状対象外）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-08）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
