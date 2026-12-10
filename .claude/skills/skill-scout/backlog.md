@@ -1405,3 +1405,30 @@ note・コンテンツ制作
 ステータス：新規★候補4件（refoundai/lenny-skills、note pro MCP、stop-ai-slop-jp、founder-playbook）を`categories.md`・`スキル活用一覧.xlsx`（4行追加）に反映。`salary-negotiation`ドラフトへlenny-skillsの実装参考を追記。他3件はいずれも独立ドラフト化は見送り（既存スキル・ドラフトの強化参考、またはnote pro契約前提で現状対象外）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-08）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-10（いつものルーティーン）
+
+このクラウド実行環境のローカル`main`参照がHEAD detached状態だったが`origin/main`とは完全一致（遅れなし）していたため、`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**結果**：4カテゴリすべて新規★候補なし。既出候補（Career-Ops、jobscope、proficientlyjobs、shinkoku、freee関連、Misoca MCP、humanizer、no-ai-slop、stop-ai-slop-jp、MBB型経営フレームワーク系等）との重複ヒットが中心。調査の出尽くし感がさらに続いている。
+
+**ネタ帳（今回の調査分・補足メモのみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- `engineer-drill`（個人開発者公開、技術面接の壁打ちClaude Codeスキル）：GitHub実体・star数・ライセンス未確認、技術エンジニア面接特化で対象が狭く個人の自作記事レベル。追加候補にはしない
+
+個人の業務効率
+- DEV Community「7 Claude Code Skills That Kill Freelance Admin Work」（agentedeia）：invoices/proposalsに加え**契約書レッドライン（条項修正）**をセットにした有料7スキルパック。既存`invoice-tax-prep`に無い工程だが有料・ライセンス不明のため取り込み対象外、着想メモのみ
+- claudelab.jp「請求書発行に月3時間を奪われない」：Supabase＋Claude Codeの自作請求システム事例。スキルではなく実装事例の参考メモ程度
+
+チームの業務効率／AIコンサル方向
+- genai-ai.co.jp「中小企業診断士事務所向けClaude Codeセミナー」・同社の補助金申請自動化記事群：Claude Code Routines（定期実行）で補助金公募情報を週次収集→メール通知、という発想。`pm-ai-kit`/`dx-consulting-framework`の「定期監視・通知系」提案ネタとして一応参考になるが、販促記事でコード・ライセイスも無く独立候補にはしない
+
+note・コンテンツ制作
+- `conorbronsdon/avoid-ai-writing`（MIT、GitHub本体確認済み）：既出no-ai-slop同様の検出/修正二段モードに加えNode.js製検出スクリプトでスコアを算出する点が差分だが、humanizer/no-ai-slop/stop-ai-slop-jpと機能が近く独立候補にするほどの新規性ではないため見送り
+
+ステータス：新規★候補なし。`categories.md`・`スキル活用一覧.xlsx`への追記は見送り。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-09）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
