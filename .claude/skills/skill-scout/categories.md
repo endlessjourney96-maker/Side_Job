@@ -62,7 +62,7 @@
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-08）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-09）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-11）
 
 ### 転職活動
 - ★[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)（2026-12-09調査、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望。`skill-scout/drafts/salary-negotiation`に実装参考として反映済み
@@ -108,6 +108,8 @@
 - ★AgriciDaniel/claude-blog（2026-12-04調査、MIT、オーケストレーター1＋サブスキル31の大規模構成）：記事執筆に加え「5カテゴリ100点満点の品質/SEO/E-E-A-T/AI引用(GEO)スコアリング」「サイト全体の健全性監査（孤立ページ・トピック重複・コンテンツ陳腐化検知）」「編集カレンダー作成」「Gemini TTSによる音声ナレーション生成」を持つ。`note-editor`にはこの採点・監査機能が無く、`note-boss`には編集カレンダー機能が無いため新規性あり。ただしBRAND.md/VOICE.md等を外部テキストとして読み込む設計に関する指摘があり、導入前のファイル内容確認が必要。star数は出典間で319〜1365と不一致のため本体確認済みの数値のみ参考にする
 - ★[humanizer](https://github.com/blader/humanizer)（2026-12-06調査、MIT・スター4万〜6万超）：AI文章特有の29パターンを検出し自然な文体に修正するClaude Codeスキル。特定個人の文体を学習・再現する「voice calibration」機能を持つ。既出の「過去記事の文体パターン抽出事例」より具体的・実装済みのOSSツールで、`note-editor`の「AIっぽさを消す」工程を直接強化できる実装候補として有望
 - ★[no-ai-slop](https://github.com/petergyang/no-ai-slop)（2026-12-08調査、MIT）：「AではなくB」構文・思わせぶり前置き・曖昧な出典表示など20種以上のAI文章パターンを検出・除去するClaude Code/ChatGPT/Codex対応スキル。「/no-ai-slop」で編集、「is this slop?」で検出のみという二段モードがhumanizerに無い新規性。`note-editor`強化の実装候補として、humanizerと合わせて次回以降検討
+- ★[nanaism/yomiyasu](https://github.com/nanaism/yomiyasu)（2026-12-11調査、MIT・GitHub本体でライセンス直接確認済み、ALGO ARTIS社開発、2026-12-10最終更新）：AI生成の不自然な日本語（曖昧な主述関係・比喩の不具体さ・過剰な装飾）を、禁止語リストではなく文構造そのものの立て直し（省略された主体の復元等）で直すスキル。既出のstop-ai-slop-jp（検出・採点中心）・humanizer（英語ベース）と異なり、日本語の文構造を書き直す専門ツールという新規性。`note-editor`強化の実装候補
+- ★[coji/natural-japanese](https://github.com/coji/natural-japanese)（2026-12-11調査、MIT・GitHub本体でライセンス直接確認済み、2026-11-06最終更新）：ビジネス文書向け日本語校正スキル。12条の「文体憲法」を執筆前に適用し、sudachipyの形態素解析スクリプト(lint.py)で定型句・翻訳調を機械検出する点が既出候補（ルールベースの事後チェック中心）に無い新規性。`note-editor`強化の実装候補
 
 ### チームの業務効率
 - ★[getagentseal/founder-playbook](https://github.com/getagentseal/founder-playbook)（2026-12-09調査、MITライセンスをGitHub本体で確認済み・★828・フォーク157）：Mom Test/Lean Startup/Traction/StoryBrand/Made to Stick等15冊のビジネス書をSKILL.md化し、入口の「diagnose」メタスキルが状況に応じて最適フレームワークへ自動振り分ける構成。既出の経営フレームワーク系4件（DogInfantry/sruthir28/gcamilo/anotb、いずれもMBB型）とは異なるスタートアップ・マーケティング実務書ベースという別系統で新規性あり。`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補
