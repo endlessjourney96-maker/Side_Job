@@ -1448,3 +1448,25 @@ note・コンテンツ制作
 ステータス：新規★候補2件（yomiyasu、natural-japanese）を`categories.md`・`スキル活用一覧.xlsx`に反映。ドラフト化は見送り（独立スキルではなくnote-editor拡張のベンチマーク候補のため）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（19スキル）と`categories.md`の導入済み一覧を再確認。前回（2026-12-10）からの変更点なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-12（いつものルーティーン）
+
+**実行前の重要な修正**：このクラウド実行環境のローカル`main`参照がHEAD detached状態だったため、いつもの通り`git checkout -B main origin/main`で整合させたところ、2026-12-11分のコミット（`e740695`）が`origin/main`側にまだpushされておらずローカルのブランチ参照から外れる事態になった（コミット自体はreflogに残っており実害は無かったが、一時的に`categories.md`・`スキル活用一覧.xlsx`からyomiyasu/natural-japanese等の12/11分の反映が消えた状態で作業を始めてしまった）。`git merge --ff-only e740695`で安全に復旧し、12/11分の内容を正しく引き戻した上で今回分を追記した。**今後の教訓**：detached HEAD整合時は`git log origin/main`と現在のHEADを比較し、ローカルにしか無い未push分が無いかを先に確認すること。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（2件、categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+- **[sergebulaev/x-skills]**（note・コンテンツ制作、[sergebulaev/x-skills](https://github.com/sergebulaev/x-skills)、MIT確認済み・★217・2026-12-04最終コミット）：「文体エンジン＋承認前チェック」方式のX(旧Twitter)運用スキル9種（週単位の投稿計画、他媒体記事のXスレッド変換、Apify連携の読者分析、バイラル投稿のフック抽出等）。`note-promoter`は現在「宣伝文を1本作る」だけだが、本スキル群は「記事公開後のX集客設計・継続運用」を体系的に支援する点が新規性。姉妹プロジェクトlinkedin-skills（★400+）もあるが、AI臭除去系のx-humanizerは既出分野と重複するため対象外とした
+- **[alonw0/web-asset-generator]**（note・コンテンツ制作、[alonw0/web-asset-generator](https://github.com/alonw0/web-asset-generator)、MIT確認済み・★552・Awesome Claude Code掲載）：ロゴ・テキスト・emojiからfavicon全サイズ・OGP/SNSシェア画像を自動生成するPython製スキル。`note-thumbnail`は現在HTML/SVG手作りのため、サムネイル・OGP画像生成の自動化パイプラインとして新規性あり（出力は汎用画像でnote向けブランド調整は別途必要）
+
+**既出候補の訂正・補強（categories.mdに反映）**
+- **SkillMatch MCP**（転職活動）：過去に「応募自動化系」としてLoopCV等と同じ括りで不採用扱いにしていたが、今回GitHub本体（[jarmstrong158/skillmatch-mcp](https://github.com/jarmstrong158/skillmatch-mcp)、MIT）を直接確認した結果、実際はGitHubの自分の公開リポジトリ（実コード）・履歴書・希望条件から適合度を分析し、応募記録をローカルSQLiteで管理するだけで自動応募機能は無いと判明。方針不一致での不採用は誤りだったため訂正。「実コードを根拠にフィット度を測る」という切り口は`job-hunt-kit`/`research-kit`に無く、次回以降の検討候補とする
+- **job-search-tracker-skill**（転職活動、petehawtree、MIT）：求人を定期収集・スコアリングしKanban風ダッシュボードで応募パイプラインを管理する新規性はあるが、収集手段にApifyの求人ボードスクレイピングActorを使う設計があり既存の不採用方針に一部抵触する可能性があるため★は付けず保留
+- **tera911/mf-invoice-mcp**（個人の業務効率）：既存ドラフト`invoice-tax-prep`内で「マネーフォワード公式MCPと重複の可能性、要再確認」としていた点を解消。公式MCPは会計・仕訳中心かつ士業事務所限定サポートのため、士業でない個人事業主（本ドラフトの想定ユーザー）は対象外になりやすい一方、`tera911/mf-invoice-mcp`はマネーフォワード クラウド請求書API v3特化で士業資格の有無に関わらず使える点が明確な差分であることを確認し、ドラフトに追記した
+
+**他カテゴリの調査結果（新規候補なし、参考メモのみ）**
+- チームの業務効率／AIコンサル方向：`britt/claude-code-skills`（MIT・★13、GitHub監視・トリアージ型のPM支援、実績薄い）、`pmprompt/claude-plugin-product-management`・`mrthames/lean-pm-skills`（いずれもPdM戦略フレームワーク系で層が違う）を参考確認したが独立候補にはしない。genai-ai.co.jpの中小企業診断士事務所向け研修（競合する副業コンサル事業の動向メモ）も一言記録のみ
+
+ステータス：新規★候補2件（x-skills、web-asset-generator）を`categories.md`・`スキル活用一覧.xlsx`に反映。既出候補2件（SkillMatch MCP、tera911/mf-invoice-mcp）を訂正・補強。job-search-tracker-skillは方針整合性の判断待ちで保留扱い。いずれもドラフト化は見送り（既存スキル拡張のベンチマーク候補のため）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし（invoice-tax-prepのみ上記の補強追記あり）、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。完全に一致し、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

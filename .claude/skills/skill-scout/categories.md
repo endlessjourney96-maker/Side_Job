@@ -62,7 +62,7 @@
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-08）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-11）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-12）
 
 ### 転職活動
 - ★[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)（2026-12-09調査、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望。`skill-scout/drafts/salary-negotiation`に実装参考として反映済み
@@ -84,6 +84,8 @@
 - ★[squerne/open-career-skills](https://trendshift.io/repositories/75916)（2026-10-25調査、MITライセンス）：evidence-miner（git履歴・過去資料から実績を自動抽出しSTARストーリー化）という発想が`job-hunt-kit`に無い工程。実績の裏取りをレビュー担当が行う二段構成も品質チェックの参考
 - ★[xungirl/jd-resume-tailor](https://github.com/xungirl/jd-resume-tailor)（2026-11-22調査、GitHub本体を直接確認：MIT・0 stars・公開直後）：既存の経歴から「事実バンク」を作り、求人票に合わせて箇条書きを選択・並べ替えるだけで新しい実績を作らない（捏造禁止）、根拠のないスキルは「準備すべきギャップ」として報告するという発想。`job-hunt-kit`にない「捏造防止＋ギャップの面接対策への変換」という工程。求人票の自動取得(ATS API)部分は規約・個人情報観点で不採用、求人票の手動貼り付け前提に読み替える想定。0 stars・公開直後で実績が無いため、即ドラフト化はせず次回以降`job-hunt-kit`への機能追加候補として検討
 - ★**salary-negotiation**（2026-11-23ドラフト化）：内定後の年収交渉準備（市場相場整理・交渉戦略・BATNA整理）と複数内定の総報酬ベース比較を支援。`davila7/claude-code-templates`（MIT）内の`salary-negotiation-prep`/`offer-comparison-analyzer`を実装参考に`skill-scout/drafts/salary-negotiation`としてドラフト化。`job-hunt-kit`は内定後の工程を持たないため有望
+- [SkillMatch MCP](https://github.com/jarmstrong158/skillmatch-mcp)（2026-12-12再調査、MIT確認済み・PyPI配布あり・2026-08-02最終コミット）：過去に「応募自動化系」としてLoopCV等と同じ括りで不採用扱いにしていたが、GitHub本体を直接確認した結果、実際はGitHubの自分の公開リポジトリ（実コード）・履歴書・希望条件から職務記述書との適合度を分析し、応募記録をローカルSQLiteで管理するだけで、自動応募機能は無いと判明（README上「自分のGitHub公開APIコール以外は外部送信なし」と明記）。「実コードを根拠にフィット度を測る」という切り口は`job-hunt-kit`/`research-kit`に無く、方針不一致での不採用は誤りだったため訂正。ただし採用実績・第三者レビューは未確認で、即ドラフト化はせず次回以降の検討候補とする
+- job-search-tracker-skill（petehawtree、2026-12-12調査、MIT・2026-08-03最終更新・実在確認済み）：求人を定期収集・スコアリングしKanban風ダッシュボードで応募パイプラインを管理。「絶対に自動応募しない」ガードレールは明記されているが、収集手段にApifyの求人ボードスクレイピングActorを使う設計があり、既存の「求人スクレイピング系は規約・方針不一致で不採用」に一部抵触する可能性がある。新規性はあるが方針との整合性が要検討のため★は付けず保留
 
 ### 個人の業務効率
 - ★Executive Assistant Persona／Claude Blattmanの非エンジニア向けツールキット：「コードを書かずにAIに運用を任せる」という自分のスタンスに最も近く、note記事の切り口としても使える
@@ -110,6 +112,8 @@
 - ★[no-ai-slop](https://github.com/petergyang/no-ai-slop)（2026-12-08調査、MIT）：「AではなくB」構文・思わせぶり前置き・曖昧な出典表示など20種以上のAI文章パターンを検出・除去するClaude Code/ChatGPT/Codex対応スキル。「/no-ai-slop」で編集、「is this slop?」で検出のみという二段モードがhumanizerに無い新規性。`note-editor`強化の実装候補として、humanizerと合わせて次回以降検討
 - ★[nanaism/yomiyasu](https://github.com/nanaism/yomiyasu)（2026-12-11調査、MIT・GitHub本体でライセンス直接確認済み、ALGO ARTIS社開発、2026-12-10最終更新）：AI生成の不自然な日本語（曖昧な主述関係・比喩の不具体さ・過剰な装飾）を、禁止語リストではなく文構造そのものの立て直し（省略された主体の復元等）で直すスキル。既出のstop-ai-slop-jp（検出・採点中心）・humanizer（英語ベース）と異なり、日本語の文構造を書き直す専門ツールという新規性。`note-editor`強化の実装候補
 - ★[coji/natural-japanese](https://github.com/coji/natural-japanese)（2026-12-11調査、MIT・GitHub本体でライセンス直接確認済み、2026-11-06最終更新）：ビジネス文書向け日本語校正スキル。12条の「文体憲法」を執筆前に適用し、sudachipyの形態素解析スクリプト(lint.py)で定型句・翻訳調を機械検出する点が既出候補（ルールベースの事後チェック中心）に無い新規性。`note-editor`強化の実装候補
+- ★[sergebulaev/x-skills](https://github.com/sergebulaev/x-skills)（2026-12-12調査、MIT確認済み・★217・2026-12-04最終コミット、姉妹プロジェクトlinkedin-skills（★400+）あり）：「文体エンジン＋承認前チェック」方式のX(旧Twitter)運用スキル9種。x-content-planner（週単位の投稿計画）、x-repurposer（他媒体記事をXスレッドに変換）、x-audience-insights（Apify連携で自分のニッチ・競合の実データ分析）、x-hook-extractor（バイラル投稿のフック抽出）等。`note-promoter`は現在「宣伝文を1本作る」だけだが、本スキル群は「記事公開後のX集客設計・継続運用」を体系的に支援する点が新規（AI臭除去系のx-humanizerは既出分野と重複するため対象外）
+- ★[alonw0/web-asset-generator](https://github.com/alonw0/web-asset-generator)（2026-12-12調査、MIT確認済み・★552・Awesome Claude Code掲載）：ロゴ・テキスト・emojiからfavicon全サイズ・OGP/SNSシェア画像を自動生成するPython製スキル。アクセシビリティ検証・フレームワーク別HTMLタグ組込みまで対応。`note-thumbnail`は現在HTML/SVG手作りのため、サムネイル生成パイプラインの自動化候補として新規性あり（出力は汎用画像でnote向けブランド調整は別途必要）
 
 ### チームの業務効率
 - ★[getagentseal/founder-playbook](https://github.com/getagentseal/founder-playbook)（2026-12-09調査、MITライセンスをGitHub本体で確認済み・★828・フォーク157）：Mom Test/Lean Startup/Traction/StoryBrand/Made to Stick等15冊のビジネス書をSKILL.md化し、入口の「diagnose」メタスキルが状況に応じて最適フレームワークへ自動振り分ける構成。既出の経営フレームワーク系4件（DogInfantry/sruthir28/gcamilo/anotb、いずれもMBB型）とは異なるスタートアップ・マーケティング実務書ベースという別系統で新規性あり。`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補
