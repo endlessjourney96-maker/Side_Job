@@ -1470,3 +1470,31 @@ note・コンテンツ制作
 ステータス：新規★候補2件（x-skills、web-asset-generator）を`categories.md`・`スキル活用一覧.xlsx`に反映。既出候補2件（SkillMatch MCP、tera911/mf-invoice-mcp）を訂正・補強。job-search-tracker-skillは方針整合性の判断待ちで保留扱い。いずれもドラフト化は見送り（既存スキル拡張のベンチマーク候補のため）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし（invoice-tax-prepのみ上記の補強追記あり）、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。完全に一致し、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-13（いつものルーティーン）
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動。調査用にローカルcloneした外部リポジトリは分析後すべて削除済み）。
+
+**新規★候補（2件。categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+- **[lapras-inc/lapras-mcp-server]**（転職活動、[lapras-inc/lapras-mcp-server](https://github.com/lapras-inc/lapras-mcp-server)、MIT・GitHub本体確認済み・★112・fork7、lapras-inc公式）：日本の転職サービスLAPRASの公式MCP。search_job/get_job_detailでの求人検索に加え、get_experiences等で職務経歴書・志向(want_to_do)・技術スキルをLAPRASプロフィールに同期できる12ツール構成。既出のHERP Career MCP（採用企業側の公式MCP）とは逆方向の、求職者本人向け公式プラットフォーム連携という新規性。求人データはLAPRAS自社DBのため第三者スクレイピング・LinkedIn規約違反の懸念なし。要LAPRAS_API_KEY。`job-hunt-kit`の実装参考候補として記録
+- **[yuukiishikawa/business-figures-ja]**（note・コンテンツ制作、[yuukiishikawa/business-figures-ja](https://github.com/yuukiishikawa/business-figures-ja)、MIT・直接clone確認済み・公開直後(本日push)・star0）：note記事本文に貼る「概念図」（比較・構造・順番・循環・状態等23パターンの2×2図・シーケンス図等）を型選定→配置ルール→PNG化→フォント実測のはみ出し/重なり検査まで一気通貫で生成する図解特化スキル。既存`note-thumbnail`はブランドカラーのサムネイルカード生成のみで、記事本文内の概念図生成という別工程を持つ点が新規性。note.comへのアクセスを行わずローカル生成のみのためToS懸念なし。`note-thumbnail`拡張の実装参考候補として記録
+
+**既出候補の訂正・不採用記録（categories.mdに反映。重複調査回避のため記録のみ）**
+- `shimayuz/note-com-mcp`（ライセンス未確認・★32・2026-11-14最終push）・`sekiguchimend/note-mcp`（MIT・★0・2026-10-23最終push）：いずれも非公式note自動化MCP。前者はheadlessログインでスキ・コメント・下書き投稿を自動操作、後者はbot検知回避(stealth・CAPTCHA自動解決・2FA自動取得)を前面に出す設計で、note利用規約が禁じる不正アクセス・スパム行為に抵触するおそれが強く不採用
+- `danielbilsborough/agent-skills`（business-agent-os、MIT・star0・2026-11-10最終コミット）：非エンジニアSMEオーナー向けの「プレーンテキスト事業運営OS」。`dx-consulting-framework`/`pm-ai-kit`とは別レイヤー（継続運営基盤）で新規性はあるがstar0・実績裏付け薄いため★は付けず次回以降の検討候補に留める
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- `Donzhu2020/job-tracker`（star92、ライセンス未確認）・`agent-data/job-search`（MIT・★61）：いずれもLinkedIn/Indeedの非公式スクレイピングを含む設計のため、既存の「求人スクレイピング系は規約・方針不一致で不採用」に該当し不採用
+
+個人の業務効率
+- `kogasura/freee-mcp-solo`（MIT・star0・個人事業主向けfreee非公式MCP、7ツール構成）：README自身が「仕訳の二重計上の恐れ」を注意喚起しており信頼性に懸念。`gooodbilling/mcp-server`（MIT・公式だがstar0・コミット3件のごく初期段階、インボイス制度対応は未明記）：いずれも参考メモ止め、★は付けない
+
+チームの業務効率/AIコンサル方向
+- `cogni-work/insight-wave`（cogni-consultプラグイン、Apache-2.0・最終コミット2026-09-19・star未確認）：複数クライアント案件の進行管理・状態保持(`/consult-resume`)に寄せた設計。`spot-consulting-kit`の案件管理機能強化のアイデア元として参考メモ。`yoichiojima-2/consultant`（MIT・★64）：既出のMBB型フレームワーク系4件と同系統で新規性薄く見送り
+- Anthropic公式「Skills over MCP／Tasks／Elicitation GA」（2026-11-24発表）：2026-11-29に調査済み・categories.md記載済みのため重複、追記不要と確認
+
+ステータス：新規★候補2件（lapras-mcp-server、business-figures-ja）を`categories.md`・`スキル活用一覧.xlsx`に反映。ドラフト化は見送り（独立スキルではなく既存スキル(job-hunt-kit／note-thumbnail)拡張のベンチマーク候補のため）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認したところ、`gig-work-kit`（2026-09-12新設の正式スキル）が「副業収益化」セクションの表に行として反映されておらず`spot-consulting-kit`のみ掲載されている抜け漏れを発見（`スキル活用一覧.xlsx`には2026-10-22時点で既に追加済みだったため実害は限定的）。`categories.md`に行を追記して修正済み。他に重複・放置スキルは見当たらず「要整理」対象は無し。

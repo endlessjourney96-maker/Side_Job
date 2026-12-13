@@ -57,12 +57,13 @@
 | スキル | 何をするか |
 |---|---|
 | `spot-consulting-kit` | AI活用相談・業務AI化診断のスポット相談サービスを運営（商品設計・出品文・問い合わせ対応・診断レポート・収益トラッキング）。noteは「読み物」から「相談への導線」に位置づけ直した |
+| `gig-work-kit` | ココナラ・クラウドワークス等の受託案件を、スコアリング→適性判定→提案文作成→納品物作成→学習まで支援（2026-09-12新設。表に行が無かったため2026-12-13のレビューで追記） |
 
 ---
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-08）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-12）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-13）
 
 ### 転職活動
 - ★[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)（2026-12-09調査、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望。`skill-scout/drafts/salary-negotiation`に実装参考として反映済み
@@ -86,6 +87,7 @@
 - ★**salary-negotiation**（2026-11-23ドラフト化）：内定後の年収交渉準備（市場相場整理・交渉戦略・BATNA整理）と複数内定の総報酬ベース比較を支援。`davila7/claude-code-templates`（MIT）内の`salary-negotiation-prep`/`offer-comparison-analyzer`を実装参考に`skill-scout/drafts/salary-negotiation`としてドラフト化。`job-hunt-kit`は内定後の工程を持たないため有望
 - [SkillMatch MCP](https://github.com/jarmstrong158/skillmatch-mcp)（2026-12-12再調査、MIT確認済み・PyPI配布あり・2026-08-02最終コミット）：過去に「応募自動化系」としてLoopCV等と同じ括りで不採用扱いにしていたが、GitHub本体を直接確認した結果、実際はGitHubの自分の公開リポジトリ（実コード）・履歴書・希望条件から職務記述書との適合度を分析し、応募記録をローカルSQLiteで管理するだけで、自動応募機能は無いと判明（README上「自分のGitHub公開APIコール以外は外部送信なし」と明記）。「実コードを根拠にフィット度を測る」という切り口は`job-hunt-kit`/`research-kit`に無く、方針不一致での不採用は誤りだったため訂正。ただし採用実績・第三者レビューは未確認で、即ドラフト化はせず次回以降の検討候補とする
 - job-search-tracker-skill（petehawtree、2026-12-12調査、MIT・2026-08-03最終更新・実在確認済み）：求人を定期収集・スコアリングしKanban風ダッシュボードで応募パイプラインを管理。「絶対に自動応募しない」ガードレールは明記されているが、収集手段にApifyの求人ボードスクレイピングActorを使う設計があり、既存の「求人スクレイピング系は規約・方針不一致で不採用」に一部抵触する可能性がある。新規性はあるが方針との整合性が要検討のため★は付けず保留
+- ★[LAPRAS MCP Server](https://github.com/lapras-inc/lapras-mcp-server)（2026-12-13調査、MIT・GitHub本体確認済み・★112・fork7、lapras-inc公式。日本の転職サービスLAPRASの公式MCP）：search_job/get_job_detailでの求人検索に加え、get_experiences等で職務経歴書・志向(want_to_do)・技術スキルをLAPRASプロフィールに同期できる12ツール構成。既出のHERP Career MCP（採用企業側の公式MCP）とは逆方向の、求職者本人向け公式プラットフォーム連携という新規性。求人データはLAPRAS自社DBのため第三者スクレイピング・LinkedIn規約違反の懸念なし。要LAPRAS_API_KEY
 
 ### 個人の業務効率
 - ★Executive Assistant Persona／Claude Blattmanの非エンジニア向けツールキット：「コードを書かずにAIに運用を任せる」という自分のスタンスに最も近く、note記事の切り口としても使える
@@ -114,6 +116,8 @@
 - ★[coji/natural-japanese](https://github.com/coji/natural-japanese)（2026-12-11調査、MIT・GitHub本体でライセンス直接確認済み、2026-11-06最終更新）：ビジネス文書向け日本語校正スキル。12条の「文体憲法」を執筆前に適用し、sudachipyの形態素解析スクリプト(lint.py)で定型句・翻訳調を機械検出する点が既出候補（ルールベースの事後チェック中心）に無い新規性。`note-editor`強化の実装候補
 - ★[sergebulaev/x-skills](https://github.com/sergebulaev/x-skills)（2026-12-12調査、MIT確認済み・★217・2026-12-04最終コミット、姉妹プロジェクトlinkedin-skills（★400+）あり）：「文体エンジン＋承認前チェック」方式のX(旧Twitter)運用スキル9種。x-content-planner（週単位の投稿計画）、x-repurposer（他媒体記事をXスレッドに変換）、x-audience-insights（Apify連携で自分のニッチ・競合の実データ分析）、x-hook-extractor（バイラル投稿のフック抽出）等。`note-promoter`は現在「宣伝文を1本作る」だけだが、本スキル群は「記事公開後のX集客設計・継続運用」を体系的に支援する点が新規（AI臭除去系のx-humanizerは既出分野と重複するため対象外）
 - ★[alonw0/web-asset-generator](https://github.com/alonw0/web-asset-generator)（2026-12-12調査、MIT確認済み・★552・Awesome Claude Code掲載）：ロゴ・テキスト・emojiからfavicon全サイズ・OGP/SNSシェア画像を自動生成するPython製スキル。アクセシビリティ検証・フレームワーク別HTMLタグ組込みまで対応。`note-thumbnail`は現在HTML/SVG手作りのため、サムネイル生成パイプラインの自動化候補として新規性あり（出力は汎用画像でnote向けブランド調整は別途必要）
+- ★[yuukiishikawa/business-figures-ja](https://github.com/yuukiishikawa/business-figures-ja)（2026-12-13調査、MIT・直接clone確認済み・公開直後(本日push)・star0）：note記事本文に貼る「概念図」（比較・構造・順番・循環・状態等23パターンの2×2図・シーケンス図等）を型選定→配置ルール→PNG化→フォント実測のはみ出し/重なり検査まで一気通貫で生成する図解特化スキル。既存`note-thumbnail`はブランドカラーのサムネイルカード生成のみで、記事本文内の概念図生成という別工程を持つ点が新規性。note.comへのアクセスを行わずローカル生成のみのためToS懸念なし
+- ⚠️[shimayuz/note-com-mcp](https://github.com/shimayuz/note-com-mcp)（2026-12-13調査、ライセンス未確認・LICENSEファイルなし・★32・2026-11-14最終push）、[sekiguchimend/note-mcp](https://github.com/sekiguchimend/note-mcp)（2026-12-13調査、MIT・★0・2026-10-23最終push）：いずれも非公式note自動化MCP。前者はPlaywrightのheadlessログインでスキ・コメント・下書き投稿等を自動操作、後者はさらにbot検知回避(stealth・CAPTCHA自動解決・2FA自動取得)を前面に出す設計で、note利用規約が禁じる不正アクセス・スパム行為に抵触するおそれが強い。★は付けず不採用、次回以降の重複調査回避のため記録のみ
 
 ### チームの業務効率
 - ★[getagentseal/founder-playbook](https://github.com/getagentseal/founder-playbook)（2026-12-09調査、MITライセンスをGitHub本体で確認済み・★828・フォーク157）：Mom Test/Lean Startup/Traction/StoryBrand/Made to Stick等15冊のビジネス書をSKILL.md化し、入口の「diagnose」メタスキルが状況に応じて最適フレームワークへ自動振り分ける構成。既出の経営フレームワーク系4件（DogInfantry/sruthir28/gcamilo/anotb、いずれもMBB型）とは異なるスタートアップ・マーケティング実務書ベースという別系統で新規性あり。`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補
@@ -140,3 +144,4 @@
 - ★経営コンサルティング・フレームワーク系スキル4件（2026-12-04調査、いずれもGitHub本体確認済み）：`DogInfantry/claude-skill-management-consultant-b1`(Apache-2.0、★177、ケース面接・戦略フレームワーク・市場規模推定)、`sruthir28/enterprise-ai-skills`(MIT、★168、元McKinsey作、マッキンゼー流フレームワーク13種)、`gcamilo/management-consulting`(MIT、★137、構造化問題解決＋40以上のフレームワーク)、`anotb/management-consulting-plugin`(MIT、★70、マルチエージェント対応)。4件が別々に同種のMBB型経営戦略フレームワークを公開している点で需要の裏付けがあり、既存`dx-consulting-framework`/`pm-ai-kit`とは「経営戦略フレームワーク(MBB型)」という毛色の違いがある。独立スキル化ではなく`dx-consulting-framework`への機能追加候補として次回以降検討
 - Lancers「miyabidec」（2026-12-04調査、国内個人/小規模事業者のClaude Code導入支援事例。税理士・建設業特化、「累計支援100社」を自称だがLancers上の実績表示は10件のみで自己申告の信頼性は要検証）：コミクスに続く国内副業コンサル事例として`spot-consulting-kit`の商品設計参考に追記（数値は鵜呑み厳禁）
 - ★[ai-adoption-consultant](https://github.com/takusaotome/claude-skills-library)（2026-12-06調査、MIT・119スキル収録の活発なOSSライブラリ）：業界別・部門別・企業規模別・AIエージェントタイプ別の4軸でヒアリング→課題分析→提案書(エグゼクティブサマリー・ROI・3フェーズ導入計画)までをテンプレ化したAI活用提案コンサルタントスキル。`dx-consulting-framework`/`spot-consulting-kit`の診断レポート作成フローと直接重なる新規発見。同リポジトリ内の`change-management-consultant`・`itil4-consultant`も関連
+- [danielbilsborough/agent-skills](https://github.com/danielbilsborough/agent-skills)（business-agent-os、2026-12-13調査、MIT・GitHub本体確認済み・star0・2026-11-10最終コミット）：非エンジニアの個人事業主・中小企業オーナー向けに「プレーンテキストのみで作る事業運営OS」（クライアント別フォルダ・日次ログ・Obsidian互換知識ベース・`/pickup`等のセッションコマンド）を提供し、同内容を読み取り専用MCPとしても配布。`dx-consulting-framework`/`pm-ai-kit`が「診断・提案の作り方」であるのに対し、こちらは「AIでスモールビジネス運営そのものを継続管理する基盤」という別レイヤーで新規性あり。ただしstar0・個人開発で実績の裏付けが薄いため★は付けず次回以降の検討候補とする
