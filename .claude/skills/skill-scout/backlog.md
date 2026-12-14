@@ -1498,3 +1498,31 @@ note・コンテンツ制作
 ステータス：新規★候補2件（lapras-mcp-server、business-figures-ja）を`categories.md`・`スキル活用一覧.xlsx`に反映。ドラフト化は見送り（独立スキルではなく既存スキル(job-hunt-kit／note-thumbnail)拡張のベンチマーク候補のため）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認したところ、`gig-work-kit`（2026-09-12新設の正式スキル）が「副業収益化」セクションの表に行として反映されておらず`spot-consulting-kit`のみ掲載されている抜け漏れを発見（`スキル活用一覧.xlsx`には2026-10-22時点で既に追加済みだったため実害は限定的）。`categories.md`に行を追記して修正済み。他に重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-14（いつものルーティーン）
+
+実行前に、このクラウド実行環境のローカル`main`参照がHEAD detached状態だったが`origin/main`とは完全一致（遅れなし）していたため、`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**結果**：4カテゴリすべて新規★候補なし。既出候補（Career-Ops、jobscope、SkillMatch MCP、求人スクレイピング系(不採用方針)、shinkoku、freee-mcp、Misoca MCP連携、Executive Assistant Persona系、humanizer、no-ai-slop、stop-ai-slop-jp、yomiyasu、natural-japanese、x-skills、web-asset-generator、note-com-mcp系(不採用)、MBB型経営フレームワーク系4件、ai-adoption-consultant等）との重複ヒットが中心で、独立して反映する価値のある新規事例は見つからなかった。調査の出尽くし感がさらに続いている。
+
+**ネタ帳（今回の調査分・補足メモのみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- Wantedly Hire MCP（2026年提供開始）：採用企業側（ATS）向けの公式MCPで求職者本人は使えないため対象外。HERP Career MCP（求職者向け）とは逆方向
+- JobYap（jobyap.com）：口座登録不要のMCP/API。ライセンス未確認・米国求人ボード中心で日本語ユーザー向けの新規性は薄く見送り
+
+note・コンテンツ制作
+- `guia-matthieu/clawfu-skills`のcontent-writing（Ann Handleyの"Everybody Writes"メソッド基準。読者視点の文章診断＋`brand-voice-learner`も同梱）：既存`note-writer`に無い「読者本位の診断・ブランドボイス学習」という工程があり着想としては新規性があるが、star数が出典間で141〜150と揺れ、GitHub本体でのライセンス・実在性を今回は直接確認できず。次回以降、本体確認ができ次第★候補への格上げを検討
+- 「Note Writer & AI Publisher」（mcpmarket.com掲載）：note.com自動投稿を謳うが既出のnote-com-mcp系と同じ規約抵触リスクのため不採用
+
+個人の業務効率
+- `frihet-mcp`（スペイン税制特化）、`freelance-os`（有料API前提）、`zpankz/mcp-skillset`のinvoice-organizer（ライセンス表記なし系）：いずれも既出パターンと重複または日本の実務に不適合で見送り
+
+チームの業務効率／AIコンサル方向
+- `abinauv/business-consulting-plugin-for-claude`（17スキルの経営コンサル集）：GitHub本体でライセンス確認できず、既出のMBB型フレームワーク系4件と同系統のため新規性なしと判断
+
+ステータス：新規★候補なし。`categories.md`・`スキル活用一覧.xlsx`への追記は見送り。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。前回（2026-12-13）からの変更なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
