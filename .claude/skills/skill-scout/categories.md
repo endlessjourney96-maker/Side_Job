@@ -63,7 +63,7 @@
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-08）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-13）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-15）
 
 ### 転職活動
 - ★[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)（2026-12-09調査、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望。`skill-scout/drafts/salary-negotiation`に実装参考として反映済み
@@ -117,6 +117,7 @@
 - ★[sergebulaev/x-skills](https://github.com/sergebulaev/x-skills)（2026-12-12調査、MIT確認済み・★217・2026-12-04最終コミット、姉妹プロジェクトlinkedin-skills（★400+）あり）：「文体エンジン＋承認前チェック」方式のX(旧Twitter)運用スキル9種。x-content-planner（週単位の投稿計画）、x-repurposer（他媒体記事をXスレッドに変換）、x-audience-insights（Apify連携で自分のニッチ・競合の実データ分析）、x-hook-extractor（バイラル投稿のフック抽出）等。`note-promoter`は現在「宣伝文を1本作る」だけだが、本スキル群は「記事公開後のX集客設計・継続運用」を体系的に支援する点が新規（AI臭除去系のx-humanizerは既出分野と重複するため対象外）
 - ★[alonw0/web-asset-generator](https://github.com/alonw0/web-asset-generator)（2026-12-12調査、MIT確認済み・★552・Awesome Claude Code掲載）：ロゴ・テキスト・emojiからfavicon全サイズ・OGP/SNSシェア画像を自動生成するPython製スキル。アクセシビリティ検証・フレームワーク別HTMLタグ組込みまで対応。`note-thumbnail`は現在HTML/SVG手作りのため、サムネイル生成パイプラインの自動化候補として新規性あり（出力は汎用画像でnote向けブランド調整は別途必要）
 - ★[yuukiishikawa/business-figures-ja](https://github.com/yuukiishikawa/business-figures-ja)（2026-12-13調査、MIT・直接clone確認済み・公開直後(本日push)・star0）：note記事本文に貼る「概念図」（比較・構造・順番・循環・状態等23パターンの2×2図・シーケンス図等）を型選定→配置ルール→PNG化→フォント実測のはみ出し/重なり検査まで一気通貫で生成する図解特化スキル。既存`note-thumbnail`はブランドカラーのサムネイルカード生成のみで、記事本文内の概念図生成という別工程を持つ点が新規性。note.comへのアクセスを行わずローカル生成のみのためToS懸念なし
+- ★[gonta223/humanizer-ja](https://github.com/gonta223/humanizer-ja)（2026-12-15調査、MIT・★167）：既出`blader/humanizer`（英語）の日本語特化フォーク。本家humanizerのIssueトラッカーで日本語対応要望が「プロジェクトの方向性と異なる」としてクローズされたため作られた経緯がある（GIGAZINE記事2026-05-30で確認）。30パターン検出＋誤検知ガード（正当な文章を書き換えすぎない仕組み）＋「削除後に何を入れるか」の具体的指示を持つ。既出のstop-ai-slop-jp（検出・採点中心）・yomiyasu（文構造の立て直し）・natural-japanese（執筆前の文体憲法）のいずれとも異なり「英語版humanizerの日本語直接移植版」という立ち位置が新規。`note-editor`強化の実装候補
 - ⚠️[shimayuz/note-com-mcp](https://github.com/shimayuz/note-com-mcp)（2026-12-13調査、ライセンス未確認・LICENSEファイルなし・★32・2026-11-14最終push）、[sekiguchimend/note-mcp](https://github.com/sekiguchimend/note-mcp)（2026-12-13調査、MIT・★0・2026-10-23最終push）：いずれも非公式note自動化MCP。前者はPlaywrightのheadlessログインでスキ・コメント・下書き投稿等を自動操作、後者はさらにbot検知回避(stealth・CAPTCHA自動解決・2FA自動取得)を前面に出す設計で、note利用規約が禁じる不正アクセス・スパム行為に抵触するおそれが強い。★は付けず不採用、次回以降の重複調査回避のため記録のみ
 
 ### チームの業務効率

@@ -1526,3 +1526,34 @@ note・コンテンツ制作
 ステータス：新規★候補なし。`categories.md`・`スキル活用一覧.xlsx`への追記は見送り。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。前回（2026-12-13）からの変更なし。明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-15（いつものルーティーン）
+
+実行前に、このクラウド実行環境のローカル`main`参照がHEAD detached状態だったが`origin/main`とは完全一致（遅れなし）していたため、`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（1件。categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+- **[gonta223/humanizer-ja]**（note・コンテンツ制作、[gonta223/humanizer-ja](https://github.com/gonta223/humanizer-ja)、MIT・★167）：既出`blader/humanizer`（英語）の日本語特化フォーク。本家のIssueトラッカーで日本語対応要望が「プロジェクトの方向性と異なる」としてクローズされたため作られた経緯がある（GIGAZINE記事2026-05-30で確認）。30パターン検出＋誤検知ガード＋削除後の具体的な書き換え指示を持つ。既出のstop-ai-slop-jp／yomiyasu／natural-japanese（いずれも独自アプローチ）とは異なり「英語版humanizerの日本語直接移植版」という立ち位置が新規。他のnote-editor拡張候補群と同様、独立スキル化ではなくベンチマーク候補としての反映に留める
+
+**既出候補への補足（軽微、categories.md反映なし）**
+- Career-Ops（`job-posting-fit-score`ドラフトの元ネタ）：claudeskills.info経由の別出典で「skills.sh audit: HIGH risk」というセキュリティ警告表示を確認。本ドラフトはコード移植ではなくプロンプト再設計のため採否判断への直接影響はないが、ユーザー確認時の注記材料として記録のみ
+- 弥生会計Next公式MCP：2026-12-02付業界記事で「2026年12月提供予定・追加料金なし・弥生会計Next契約者は申込不要」という情報を確認。従来の「2026年12月以降リリース予定」から日付の確度がやや上がったが具体的な提供開始告知はまだ無く、`invoice-tax-prep`ドラフトの記載を覆すほどの新情報ではないため軽微な補足に留める
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- 「Career Fit Coach」(mcpmarket.com掲載)：claim-to-evidence matrix（主張と根拠の分離）を謳うが、GitHub本体・ライセンス・star数を特定できず検証不可。発想も既出`jd-resume-tailor`・Career-Opsと重複が大きく見送り
+
+note・コンテンツ制作
+- `kousei`（日本語/英語プルーフリーダー、mcpmarket.com掲載）：このクラウド実行環境のネットワーク許可リスト外でGitHub本体・ライセンスを確認できず検証不可、記録のみ
+
+個人の業務効率
+- FreelanceOS（有料API前提、既に見送り済み）・agentedeia「7 Claude Code Skills」（2026-12-10に既出・有料のため見送り済み）の再ヒットのみ
+
+チームの業務効率／AIコンサル方向
+- 新規性のある候補なし。既出のMBBフレームワーク系・libecity/uravation.com/digirise.ai系セミナー記事の再ヒットのみ
+
+ステータス：新規★候補1件（gonta223/humanizer-ja）を`categories.md`・`スキル活用一覧.xlsx`に反映。ドラフト化は見送り（独立スキルではなくnote-editor拡張のベンチマーク候補のため）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
