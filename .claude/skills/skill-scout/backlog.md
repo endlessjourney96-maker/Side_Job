@@ -1557,3 +1557,34 @@ note・コンテンツ制作
 ステータス：新規★候補1件（gonta223/humanizer-ja）を`categories.md`・`スキル活用一覧.xlsx`に反映。ドラフト化は見送り（独立スキルではなくnote-editor拡張のベンチマーク候補のため）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-16（いつものルーティーン）
+
+git状態は良好（`main`=`origin/main`、作業ツリーにも未コミット変更なし）で、前回まで頻発していたHEAD detached・参照キャッシュのズレは今回発生せず。`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（1件。categories.md・スキル活用一覧.xlsxに反映）**
+- **[chatwork/chatwork-mcp-server]**（チームの業務効率/AIコンサル方向、[chatwork/chatwork-mcp-server](https://github.com/chatwork/chatwork-mcp-server)、kubel（Chatwork運営会社）公式・MIT・★55・2026年4月公開）：国内中小企業で普及率の高いビジネスチャットChatworkをAIから操作する公式MCP（メッセージ取得・投稿等）。既出のSlack公式MCP／Notion MCP／Atlassian Rovo MCPはいずれも海外製ツール中心で、国内SME向けの主要チャットツールは未カバーだった。`dx-consulting-framework`/`pm-ai-kit`のクライアント提案ネタ（Slack非導入企業向けの議事録・日報自動配信連携）として新規性あり
+
+**既存候補への実装参考追記（ドラフトに反映、xlsx反映なし）**
+- `freee/freee-mcp`（公式）の再拡張を確認（invoice-tax-prepドラフトに追記）：既存の「freee業務委託管理」対応（2026-12-06記録）に加え、対応APIが計14種まで拡大。専用の`freee-sign-mcp`（電子契約API）新設、freee開業（開業届作成）APIへの対応開始を確認。本ドラフトの用途（請求書・確定申告の下ごしらえ）を超えて「開業手続き」「契約書締結」まで連携範囲が伸びている点を記録
+- `paramchoudhary/resumeskills`の`salary-negotiation-prep`（salary-negotiationドラフトに追記）：GitHub本体確認で★約3,700（第三者出典では1.2k〜1.4kとばらつきあり）。市場相場調査→交渉戦略→カウンターオファー文案という流れは既存のdavila7/lenny-skills参考と大枠重複するが、技術職/経営幹部/学術/クリエイティブ等の職種別トラックを持つ点のみ新規性として記録
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- `fourleafai/clover-public`（four-leaf-coach、MIT・★8・fork1）：Skill+MCPハイブリッドで`negotiate-prep`（報酬バンド比較の交渉スクリプト生成）を持つが、star数が少なく継続性不透明なため観察枠に留め★は付けない
+- `dontellu77/careerproof-claude-skills`、`mohitagw15856/pm-claude-skills`（offer-letter/salary-negotiation）：いずれも採用側（企業・PM）向けで求職者視点ではないため対象外。日本の転職サービス公式MCP（ビズリーチ・Green・Wantedly・OpenWork）は依然新規公式連携なし（LAPRAS・HERP以外に拡大なし）
+
+個人の業務効率
+- freee-mcpの機能拡張（上記invoice-tax-prep追記分と同一ソース）以外は新規性のある候補なし。Composio「awesome-claude-skills」のConnect系（海外製汎用コネクタ）、国内インボイス制度未対応の請求書系OSS数件（AGI-Super-Team/invoice等）はいずれも見送り
+
+チームの業務効率/AIコンサル方向
+- `tfriedel/claude-office-skills`：README自身が公式anthropics/skillsへの移行を案内しており実質非推奨、重複扱い。`claude-office-skills/skills`（136+スキル集）・`kintone Sample MCP Server`（非公式サンプル）はいずれも既出候補と重複/新規性薄いため見送り
+- Anthropic公式2026年12月発表（確認できた範囲）：Claude for Apple Watch（12/1）、Claude Projects新版ベータのTeam/Enterpriseデフォルト有効化（12/9〜）、Claude Design独立サイト閉鎖・本体統合（12/14）。いずれもClaude Code固有のスキル・MCP関連ではないため参考メモ止め
+
+note・コンテンツ制作
+- 新規性のある候補なし。`geonwoo-jeong/japanese-humanizer`（★5、非破壊保証が特色だが既出humanizer系と機能重複）、`akvtr/ai-slop-japanese`（あえてAI文体で書くパロディ的スキル、実用候補としては時期尚早）、`bekoxue/xhs-note-compliance-skill`（小紅書向けで対象プラットフォーム違い）はいずれも見送り。note pro MCP(β)は12月時点で追加アップデートなし
+
+ステータス：新規★候補1件（chatwork-mcp-server）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト2件（invoice-tax-prep／salary-negotiation）へ実装参考を追記。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
