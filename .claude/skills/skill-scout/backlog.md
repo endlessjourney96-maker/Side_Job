@@ -1588,3 +1588,52 @@ note・コンテンツ制作
 ステータス：新規★候補1件（chatwork-mcp-server）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト2件（invoice-tax-prep／salary-negotiation）へ実装参考を追記。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-17（いつものルーティーン）
+
+実行前に、このクラウド実行環境のローカル`main`参照がHEAD detached状態だったが`origin/main`とは完全一致（遅れなし）していたため、`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（6件。categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+
+転職活動
+- **[Reactive Resume公式MCP]**（[rxresu.me/mcp](https://rxresu.me/mcp)、本体`reactive-resume/reactive-resume`・MIT・star数は集計サイト経由で4.1〜4.6万と幅あり・2026-12-17調査）：大規模OSSレジュメビルダーReactive Resumeがリモート接続（HTTP+OAuth）のMCPを公式提供。Claude Code/Cursor/Codex等から職務経歴書・応募書類を直接編集できる。既出候補の多くが「求人票の評価・スクレイピング」中心なのに対し、「書類本体の編集」をMCP経由で行える点が新規。採用検討時はGitHub本体での最新star数・最終更新日の直接確認が必要
+- **[Startup Jobs MCP]**（[api.startup.jobs/mcp](https://api.startup.jobs/mcp)、2026-12-17調査）：スタートアップ求人・企業情報・給与ベンチマークを無認証（フリー枠）で取得できる公式API型MCP。既出のLinkedIn MCPサーバー等のスクレイピング系求人収集とは異なり、提供元自身の公式APIを使うため利用規約面の懸念が無い。対象がスタートアップ求人に限定される点は留意
+
+note・コンテンツ制作
+- **[Agents365-ai/drawio-skill]**（[github.com/Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill)、MIT・Star History約10.6k・最終コミット2026-12-13・2026-12-17調査、GitHub本体をclone確認済み）：自然言語・コード・Terraform/K8s・SQL・OpenAPI等から編集可能な`.drawio`図を生成し、Mermaid変換・PNG/SVG/PPTX/HTML出力まで対応する汎用図解スキル。note専用ではないが、既出の`yuukiishikawa/business-figures-ja`（概念図23パターンに特化）とは別アプローチ（技術資料・設計情報からの図解生成）で、`note-thumbnail`／記事本文の図解工程を補う候補として新規性あり。draw.ioデスクトップCLIという外部依存に要注意
+
+チームの業務効率／AIコンサル方向
+- **[Backlog公式MCPサーバー]**（Nulab公式、[nulab/backlog-mcp-server](https://github.com/nulab/backlog-mcp-server)、★260・MIT・2026年8月にClaude公式コネクタ掲載・v0.12.0でOAuthモード追加（APIキー不要）・2026-12-17調査）：国内中小企業で広く使われるタスク管理ツールBacklogの公式MCP。課題の参照・操作をClaude Codeから直接行える。既出のSlack公式MCP／Notion MCP／Atlassian Rovo MCP／Chatwork公式MCPはいずれも別ツール向けで、Backlog連携は未カバーだった。`pm-ai-kit`の進捗報告・タスク管理自動化のクライアント提案ネタとして新規性あり
+- **[kintone公式MCPサーバー]**（サイボウズ公式、[kintone/mcp-server](https://github.com/kintone/mcp-server)、★63・Apache-2.0・2026-12-17調査）：既出の非公式サンプル（r3-yamauchi/kintone Sample MCP Server、2026-12-14見送り済み）とは別物の、サイボウズ自身による公式版。Human-in-the-Loopの権限制御設計が特徴
+- **[Garoon公式MCPサーバー]**（サイボウズ公式、[garoon/garoon-mcp-server](https://github.com/garoon/garoon-mcp-server)、★10・Apache-2.0・2026-12-17調査）：kintoneと組み合わせることで社内ポータルの自動生成が可能（cybozu.dev記事で確認）。国内SME向けグループウェア連携の新規ネタ
+
+**既出候補への補足・重複確認（categories.md反映なし）**
+- `freee/freee-mcp`公式：個人の業務効率・チームの業務効率の両調査エージェントが改めて確認したが、star数（456/533）・最終コミット（2026-12-16、v0.41.0）・14 API対応という内容は2026-12-16分に既に記録済みの内容とほぼ一致。新情報なしのため追記は見送り
+
+**既存ドラフトへの実装参考追記（invoice-tax-prepに反映。license要再確認のため採否判断は変更せず）**
+- `traygerbig/clawhub-skills`内の`e-tax-agent`・`jp-tax-calc`・`moneyforward-agent`・`yayoi-agent`・決済連携3種（paypay-biz／airpay-agent／square-japan）：同リポジトリ内で既出の「Freee Agent」（2026-11-16記録済み）以外の新規スキルとして確認。特に`e-tax-agent`は確定申告データ作成→e-Tax電子送信→受信通知確認→納税証明書取得→予定納税管理までを扱い、`shinkoku`より踏み込んだ「電子申告の実行」まで対応する点が新規。同リポジトリはルートにLICENSEファイルが無く要確認のため、採用判断は引き続き保留
+
+**不採用方針に該当（記録のみ、重複調査回避のため）**
+- 転職活動：`JobGPT MCP`（6figr-com/jobgpt-mcp-server、有料プラン$34.99/月〜で自動応募機能を提供）・`AI Applyd`（同様に自動応募機能あり）・`suxrobgm/JobPilot`（Claude Codeプラグイン、MIT・★28、`/jobpilot:`コマンドで求人への自動応募・応募フォーム自動入力）：いずれも「応募・ログイン・メッセージ送信は本人のみ」方針に抵触するため不採用
+- note・コンテンツ制作：`drillan/note-mcp`（MIT・最終コミット2026-12-03、Playwrightでnote.comにブラウザログインし下書き作成〜1操作での公開まで自動化）・`nanameru/note-article-skill`（skills.sh掲載、note-mcp＋Codex MCPの組合せでサムネ生成込みの自動投稿。★1・install 1）：いずれもDISCLAIMER明記はあるがnote利用規約に抵触するおそれがあるため、既存の「note自動投稿は規約上不採用」方針に該当し不採用
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- `Faizee-Asad/job-seeker-claude-skills`（resume-optimizer/cover-letter/interview-coach/job-application-tracker/job-seeker-helperの5スキル構成、「経歴・学歴・数値を捏造しない」方針を明記）：既出のjd-resume-tailor等と発想が近く独立候補にはしない
+- `career-compass-mcp`（npm、MIT、v2.13.0）：職務経歴書添削・応募パイプライン管理・面接対策・オファー評価を1サーバーに統合するが、star数等の実績が未確認のため保留
+- `interviewer-mcp`：指定したGitHubリポジトリのコードから技術面接の口頭試問を生成するローカル実行MCP。技術職候補者向けに特化しすぎており対象が狭いため見送り
+
+個人の業務効率
+- `receipt-ocr-sorter`（aktsmm/agent-skills、skillselion.com掲載）：領収書OCRで日付・金額・用途抽出しリネーム/仕分けするが、Microsoft D365の企業出張経費マッピング前提で個人副業ワーカー向けには弱い。OCRロジックの参考程度
+- Telegram×Claude Code×マネーフォワード連携の実践事例（stork.aiブログ）：レシート写真をチャットで送ると仕訳登録される個人ワークフロー。製品ではなく実践レシピのため参考メモ止め
+
+note・コンテンツ制作
+- `TacoSkill LAB「note-draft」`（作者ハンドル名majiayu000、アウトラインから本文を7千〜1万2千字程度生成）：既存`note-writer`と機能重複、サイト自身のレビューでも新規性「中程度」評価。GitHubソース未確認
+- `blog-planner`／`Chronicle Article`／`writing-blogs`（skills.sh, claudskills.com）：いずれも特定プロジェクト固有または抽象的なトーン規定のみで実質的な新規性は確認できず
+
+ステータス：新規★候補6件（Reactive Resume公式MCP、Startup Jobs MCP、Agents365-ai/drawio-skill、Backlog公式MCP、kintone公式MCP、Garoon公式MCP）を`categories.md`・`スキル活用一覧.xlsx`に反映（xlsx新規6行）。既存ドラフト`invoice-tax-prep`へtraygerbig/clawhub-skills内の新規スキル群を実装参考として追記（ライセンス未確認のため採否判断は保留のまま）。不採用方針に該当する候補5件（自動応募系3件、note自動投稿系2件）を記録。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし（invoice-tax-prepのみ上記追記あり）、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

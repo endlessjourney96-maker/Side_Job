@@ -61,9 +61,9 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-08）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-17）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-15）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-17）
 
 ### 転職活動
 - ★[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)（2026-12-09調査、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望。`skill-scout/drafts/salary-negotiation`に実装参考として反映済み
@@ -88,6 +88,8 @@
 - [SkillMatch MCP](https://github.com/jarmstrong158/skillmatch-mcp)（2026-12-12再調査、MIT確認済み・PyPI配布あり・2026-08-02最終コミット）：過去に「応募自動化系」としてLoopCV等と同じ括りで不採用扱いにしていたが、GitHub本体を直接確認した結果、実際はGitHubの自分の公開リポジトリ（実コード）・履歴書・希望条件から職務記述書との適合度を分析し、応募記録をローカルSQLiteで管理するだけで、自動応募機能は無いと判明（README上「自分のGitHub公開APIコール以外は外部送信なし」と明記）。「実コードを根拠にフィット度を測る」という切り口は`job-hunt-kit`/`research-kit`に無く、方針不一致での不採用は誤りだったため訂正。ただし採用実績・第三者レビューは未確認で、即ドラフト化はせず次回以降の検討候補とする
 - job-search-tracker-skill（petehawtree、2026-12-12調査、MIT・2026-08-03最終更新・実在確認済み）：求人を定期収集・スコアリングしKanban風ダッシュボードで応募パイプラインを管理。「絶対に自動応募しない」ガードレールは明記されているが、収集手段にApifyの求人ボードスクレイピングActorを使う設計があり、既存の「求人スクレイピング系は規約・方針不一致で不採用」に一部抵触する可能性がある。新規性はあるが方針との整合性が要検討のため★は付けず保留
 - ★[LAPRAS MCP Server](https://github.com/lapras-inc/lapras-mcp-server)（2026-12-13調査、MIT・GitHub本体確認済み・★112・fork7、lapras-inc公式。日本の転職サービスLAPRASの公式MCP）：search_job/get_job_detailでの求人検索に加え、get_experiences等で職務経歴書・志向(want_to_do)・技術スキルをLAPRASプロフィールに同期できる12ツール構成。既出のHERP Career MCP（採用企業側の公式MCP）とは逆方向の、求職者本人向け公式プラットフォーム連携という新規性。求人データはLAPRAS自社DBのため第三者スクレイピング・LinkedIn規約違反の懸念なし。要LAPRAS_API_KEY
+- ★[Reactive Resume公式MCP](https://rxresu.me/mcp)（2026-12-17調査、本体`reactive-resume/reactive-resume`・MIT・star数は集計サイト経由で4.1〜4.6万と幅あり）：大規模OSSレジュメビルダーReactive Resumeがリモート接続（HTTP+OAuth）のMCPを公式提供。Claude Code/Cursor/Codex等から職務経歴書・応募書類を直接編集できる。既出候補の多くが「求人票の評価・スクレイピング」中心なのに対し「書類本体の編集」をMCP経由で行える点が新規
+- ★[Startup Jobs MCP](https://api.startup.jobs/mcp)（2026-12-17調査）：スタートアップ求人・企業情報・給与ベンチマークを無認証（フリー枠）で取得できる公式API型MCP。既出のスクレイピング系求人収集（LinkedIn MCP等）とは異なり、提供元自身の公式APIを使うため利用規約面の懸念が無い。対象がスタートアップ求人に限定される点は留意
 
 ### 個人の業務効率
 - ★Executive Assistant Persona／Claude Blattmanの非エンジニア向けツールキット：「コードを書かずにAIに運用を任せる」という自分のスタンスに最も近く、note記事の切り口としても使える
@@ -119,6 +121,8 @@
 - ★[yuukiishikawa/business-figures-ja](https://github.com/yuukiishikawa/business-figures-ja)（2026-12-13調査、MIT・直接clone確認済み・公開直後(本日push)・star0）：note記事本文に貼る「概念図」（比較・構造・順番・循環・状態等23パターンの2×2図・シーケンス図等）を型選定→配置ルール→PNG化→フォント実測のはみ出し/重なり検査まで一気通貫で生成する図解特化スキル。既存`note-thumbnail`はブランドカラーのサムネイルカード生成のみで、記事本文内の概念図生成という別工程を持つ点が新規性。note.comへのアクセスを行わずローカル生成のみのためToS懸念なし
 - ★[gonta223/humanizer-ja](https://github.com/gonta223/humanizer-ja)（2026-12-15調査、MIT・★167）：既出`blader/humanizer`（英語）の日本語特化フォーク。本家humanizerのIssueトラッカーで日本語対応要望が「プロジェクトの方向性と異なる」としてクローズされたため作られた経緯がある（GIGAZINE記事2026-05-30で確認）。30パターン検出＋誤検知ガード（正当な文章を書き換えすぎない仕組み）＋「削除後に何を入れるか」の具体的指示を持つ。既出のstop-ai-slop-jp（検出・採点中心）・yomiyasu（文構造の立て直し）・natural-japanese（執筆前の文体憲法）のいずれとも異なり「英語版humanizerの日本語直接移植版」という立ち位置が新規。`note-editor`強化の実装候補
 - ⚠️[shimayuz/note-com-mcp](https://github.com/shimayuz/note-com-mcp)（2026-12-13調査、ライセンス未確認・LICENSEファイルなし・★32・2026-11-14最終push）、[sekiguchimend/note-mcp](https://github.com/sekiguchimend/note-mcp)（2026-12-13調査、MIT・★0・2026-10-23最終push）：いずれも非公式note自動化MCP。前者はPlaywrightのheadlessログインでスキ・コメント・下書き投稿等を自動操作、後者はさらにbot検知回避(stealth・CAPTCHA自動解決・2FA自動取得)を前面に出す設計で、note利用規約が禁じる不正アクセス・スパム行為に抵触するおそれが強い。★は付けず不採用、次回以降の重複調査回避のため記録のみ
+- ★[Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill)（2026-12-17調査、MIT・Star History約10.6k・最終コミット2026-12-13、GitHub本体をclone確認済み）：自然言語・コード・Terraform/K8s・SQL・OpenAPI等から編集可能な`.drawio`図を生成し、Mermaid変換・PNG/SVG/PPTX/HTML出力まで対応する汎用図解スキル。note専用ではないが、既出の`yuukiishikawa/business-figures-ja`（概念図23パターンに特化）とは別アプローチ（技術資料・設計情報からの図解生成）で、`note-thumbnail`／記事本文の図解工程を補う候補として新規性あり。draw.ioデスクトップCLIという外部依存に要注意
+- ⚠️[drillan/note-mcp](https://github.com/drillan/note-mcp)（2026-12-17調査、MIT・最終コミット2026-12-03）、[nanameru/note-article-skill](https://www.skills.sh)（skills.sh掲載、★1・install1）：いずれもPlaywrightでnote.comにブラウザログインし下書き作成〜自動公開までを行う非公式スキル/MCP。DISCLAIMER明記はあるが既存の「note自動投稿は規約上不採用」方針に該当するため不採用、記録のみ
 
 ### チームの業務効率
 - ★[getagentseal/founder-playbook](https://github.com/getagentseal/founder-playbook)（2026-12-09調査、MITライセンスをGitHub本体で確認済み・★828・フォーク157）：Mom Test/Lean Startup/Traction/StoryBrand/Made to Stick等15冊のビジネス書をSKILL.md化し、入口の「diagnose」メタスキルが状況に応じて最適フレームワークへ自動振り分ける構成。既出の経営フレームワーク系4件（DogInfantry/sruthir28/gcamilo/anotb、いずれもMBB型）とは異なるスタートアップ・マーケティング実務書ベースという別系統で新規性あり。`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補
@@ -147,3 +151,6 @@
 - ★[ai-adoption-consultant](https://github.com/takusaotome/claude-skills-library)（2026-12-06調査、MIT・119スキル収録の活発なOSSライブラリ）：業界別・部門別・企業規模別・AIエージェントタイプ別の4軸でヒアリング→課題分析→提案書(エグゼクティブサマリー・ROI・3フェーズ導入計画)までをテンプレ化したAI活用提案コンサルタントスキル。`dx-consulting-framework`/`spot-consulting-kit`の診断レポート作成フローと直接重なる新規発見。同リポジトリ内の`change-management-consultant`・`itil4-consultant`も関連
 - [danielbilsborough/agent-skills](https://github.com/danielbilsborough/agent-skills)（business-agent-os、2026-12-13調査、MIT・GitHub本体確認済み・star0・2026-11-10最終コミット）：非エンジニアの個人事業主・中小企業オーナー向けに「プレーンテキストのみで作る事業運営OS」（クライアント別フォルダ・日次ログ・Obsidian互換知識ベース・`/pickup`等のセッションコマンド）を提供し、同内容を読み取り専用MCPとしても配布。`dx-consulting-framework`/`pm-ai-kit`が「診断・提案の作り方」であるのに対し、こちらは「AIでスモールビジネス運営そのものを継続管理する基盤」という別レイヤーで新規性あり。ただしstar0・個人開発で実績の裏付けが薄いため★は付けず次回以降の検討候補とする
 - ★[chatwork/chatwork-mcp-server](https://github.com/chatwork/chatwork-mcp-server)（2026-12-16調査、kubel（Chatwork運営会社）公式・MIT・★55・2026年4月公開）：国内中小企業で普及率の高いビジネスチャットChatworkをAIから操作する公式MCP（メッセージ取得・投稿等）。既出のSlack公式MCP／Notion MCP／Atlassian Rovo MCPはいずれも海外製ツール中心で、国内SME最大手級のチャットツールは未カバーだった。`dx-consulting-framework`/`pm-ai-kit`のクライアント提案ネタ（議事録・日報の自動配信連携）として、Slack非導入の国内中小企業向けの切り口に使える新規性あり
+- ★[Backlog公式MCPサーバー](https://github.com/nulab/backlog-mcp-server)（Nulab公式、2026-12-17調査、★260・MIT・2026年8月にClaude公式コネクタ掲載・v0.12.0でOAuthモード追加）：国内中小企業で広く使われるタスク管理ツールBacklogの公式MCP。課題の参照・操作をClaude Codeから直接行える。既出のSlack/Notion/Atlassian Rovo/Chatwork各公式MCPはいずれも別ツール向けで、Backlog連携は未カバーだった。`pm-ai-kit`の進捗報告・タスク管理自動化のクライアント提案ネタとして新規性あり
+- ★[kintone公式MCPサーバー](https://github.com/kintone/mcp-server)（サイボウズ公式、2026-12-17調査、★63・Apache-2.0）：既出の非公式サンプル（kintone Sample MCP Server）とは別物の、サイボウズ自身による公式版。Human-in-the-Loopの権限制御設計が特徴
+- ★[Garoon公式MCPサーバー](https://github.com/garoon/garoon-mcp-server)（サイボウズ公式、2026-12-17調査、★10・Apache-2.0）：kintoneと組み合わせることで社内ポータルの自動生成が可能。国内SME向けグループウェア連携の新規ネタ
