@@ -61,9 +61,9 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-17）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-18）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-17）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-18）
 
 ### 転職活動
 - ★[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)（2026-12-09調査、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望。`skill-scout/drafts/salary-negotiation`に実装参考として反映済み
@@ -90,6 +90,7 @@
 - ★[LAPRAS MCP Server](https://github.com/lapras-inc/lapras-mcp-server)（2026-12-13調査、MIT・GitHub本体確認済み・★112・fork7、lapras-inc公式。日本の転職サービスLAPRASの公式MCP）：search_job/get_job_detailでの求人検索に加え、get_experiences等で職務経歴書・志向(want_to_do)・技術スキルをLAPRASプロフィールに同期できる12ツール構成。既出のHERP Career MCP（採用企業側の公式MCP）とは逆方向の、求職者本人向け公式プラットフォーム連携という新規性。求人データはLAPRAS自社DBのため第三者スクレイピング・LinkedIn規約違反の懸念なし。要LAPRAS_API_KEY
 - ★[Reactive Resume公式MCP](https://rxresu.me/mcp)（2026-12-17調査、本体`reactive-resume/reactive-resume`・MIT・star数は集計サイト経由で4.1〜4.6万と幅あり）：大規模OSSレジュメビルダーReactive Resumeがリモート接続（HTTP+OAuth）のMCPを公式提供。Claude Code/Cursor/Codex等から職務経歴書・応募書類を直接編集できる。既出候補の多くが「求人票の評価・スクレイピング」中心なのに対し「書類本体の編集」をMCP経由で行える点が新規
 - ★[Startup Jobs MCP](https://api.startup.jobs/mcp)（2026-12-17調査）：スタートアップ求人・企業情報・給与ベンチマークを無認証（フリー枠）で取得できる公式API型MCP。既出のスクレイピング系求人収集（LinkedIn MCP等）とは異なり、提供元自身の公式APIを使うため利用規約面の懸念が無い。対象がスタートアップ求人に限定される点は留意
+- [Zal4DW/career-helper](https://github.com/Zal4DW/career-helper)（2026-12-18調査、★121・最終コミット2026-12-17で活発）：Claude Cowork向け17スキル構成の転職・キャリア支援パッケージ。CV作成・面接対策・求人サーチ計画・オファー評価/年収交渉・パーソナルブランディングまで、コーチ役ペルソナが順序立てて誘導する設計が新規性あり。ただしライセンスが**CC BY-NC 4.0（非営利限定）でMIT/Apache-2.0ではない**ため、Public repoでの移植・ドラフト化はユーザー判断待ちとし、出典のみ記録
 
 ### 個人の業務効率
 - ★Executive Assistant Persona／Claude Blattmanの非エンジニア向けツールキット：「コードを書かずにAIに運用を任せる」という自分のスタンスに最も近く、note記事の切り口としても使える
@@ -98,7 +99,8 @@
 - **secure-document-prep**：機密資料のPDFマスキング〜ZIP暗号化送付までの自動化（`lessons-learned.md`の失敗事例が土台）
 - ★**invoice-tax-prep**（2026-10-22調査・ドラフト作成済み）：請求書・見積書作成のテンプレ化と、確定申告の要否判定・経費仕分けのたたき台作成。`gig-work-kit`/`spot-consulting-kit`の収益記録と直結する副業の定常作業。詳細は`backlog.md`参照
 - ★セッションログ由来の工数/稼働時間自動記録（2026-11-29調査）：`Suto-Michimasa/cc-session-tools`（MIT、`~/.claude/projects/`のタイムスタンプから案件別作業時間を自動推定しtimesheet/daily-report化）、`k-kuwan0/daily-reflection`（ライセンス未確認、Googleカレンダー・Slack・Git log・セッションログから日報と工数管理CSVを生成）。`invoice-tax-prep`の工数ベース請求書作成、`gig-work-kit`/`spot-consulting-kit`の実績記録の根拠データ自動化に接続できる新規性あり
-- ★shinkoku（2026-12-03調査、[kazukinagata/shinkoku](https://claudemarketplaces.com/plugins/kazukinagata-shinkoku/shinkoku)）：日本の確定申告を帳簿管理→税額計算→e-Tax(国税庁 確定申告書等作成コーナー)への入力代行まで一気通貫で自動化するClaude Codeプラグイン（ブラウザ操作でe-Tax送信、マイナンバーカードQR認証の中断・再開対応）。`invoice-tax-prep`は請求書・経費準備（税務代理行為に踏み込まない前提）が中心だが、本件は提出まで踏み込む点で別物。Star数330〜372（出典間で差）、最終更新2026-03-21頃。**2026-12-04追記**：README本体でMITライセンスと確認できブロッカーは解消。ただし「提出まで自動化する範囲に踏み込むか」はライセンスではなくユーザー自身の方針判断（自分の申告であっても提出という後戻りしにくい行為をAIにどこまで委ねるか）のため、ドラフト化は引き続きユーザー確認待ちとする（詳細は`backlog.md`参照）
+- ★[kentaroajisaka/tax-law-mcp](https://github.com/kentaroajisaka/tax-law-mcp)（2026-12-18調査、MIT・star99・65コミット）：e-Gov法令API・国税庁通達（17件）・国税不服審判所裁決事例（約1,950件）をMCP経由で検索・取得でき、確定申告の「経費の可否」「控除適用要件」等を条文・通達原文で裏取りできる。既出の会計系MCP（freee/MF/弥生/shinkoku等）はいずれも記帳・請求書作成寄りで、法令・通達の一次情報照会に特化したツールは初確認。`invoice-tax-prep`ドラフトの判断精度を補強する実装参考として反映済み
+- shinkoku（2026-12-03調査、[kazukinagata/shinkoku](https://claudemarketplaces.com/plugins/kazukinagata-shinkoku/shinkoku)）：日本の確定申告を帳簿管理→税額計算→e-Tax(国税庁 確定申告書等作成コーナー)への入力代行まで一気通貫で自動化するClaude Codeプラグイン（ブラウザ操作でe-Tax送信、マイナンバーカードQR認証の中断・再開対応）。`invoice-tax-prep`は請求書・経費準備（税務代理行為に踏み込まない前提）が中心だが、本件は提出まで踏み込む点で別物。Star数330〜372（出典間で差）、最終更新2026-03-21頃。**2026-12-04追記**：README本体でMITライセンスと確認できブロッカーは解消。ただし「提出まで自動化する範囲に踏み込むか」はライセンスではなくユーザー自身の方針判断（自分の申告であっても提出という後戻りしにくい行為をAIにどこまで委ねるか）のため、ドラフト化は引き続きユーザー確認待ちとする（詳細は`backlog.md`参照）
 - ★Misoca MCP連携（2026-12-06調査、弥生株式会社公式、[yayoi-kk.co.jp](https://www.yayoi-kk.co.jp/seikyusho/scene/mcp/)、2026-09-15より有料プラン向け提供開始）：Claude・Cursor・Notion AI等からMCP経由でMisocaの請求書を作成・検索・編集できる公式SaaS機能。Excel/Googleスプレッドシートの請求リストから一括生成も可能。個人事業主の請求書作成を直接自動化できる点が既存の会計系公式MCP（freee・マネーフォワード）と異なる新規性。`invoice-tax-prep`ドラフトに実装参考として反映済み
 
 ### note・コンテンツ制作
@@ -122,6 +124,9 @@
 - ★[gonta223/humanizer-ja](https://github.com/gonta223/humanizer-ja)（2026-12-15調査、MIT・★167）：既出`blader/humanizer`（英語）の日本語特化フォーク。本家humanizerのIssueトラッカーで日本語対応要望が「プロジェクトの方向性と異なる」としてクローズされたため作られた経緯がある（GIGAZINE記事2026-05-30で確認）。30パターン検出＋誤検知ガード（正当な文章を書き換えすぎない仕組み）＋「削除後に何を入れるか」の具体的指示を持つ。既出のstop-ai-slop-jp（検出・採点中心）・yomiyasu（文構造の立て直し）・natural-japanese（執筆前の文体憲法）のいずれとも異なり「英語版humanizerの日本語直接移植版」という立ち位置が新規。`note-editor`強化の実装候補
 - ⚠️[shimayuz/note-com-mcp](https://github.com/shimayuz/note-com-mcp)（2026-12-13調査、ライセンス未確認・LICENSEファイルなし・★32・2026-11-14最終push）、[sekiguchimend/note-mcp](https://github.com/sekiguchimend/note-mcp)（2026-12-13調査、MIT・★0・2026-10-23最終push）：いずれも非公式note自動化MCP。前者はPlaywrightのheadlessログインでスキ・コメント・下書き投稿等を自動操作、後者はさらにbot検知回避(stealth・CAPTCHA自動解決・2FA自動取得)を前面に出す設計で、note利用規約が禁じる不正アクセス・スパム行為に抵触するおそれが強い。★は付けず不採用、次回以降の重複調査回避のため記録のみ
 - ★[Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill)（2026-12-17調査、MIT・Star History約10.6k・最終コミット2026-12-13、GitHub本体をclone確認済み）：自然言語・コード・Terraform/K8s・SQL・OpenAPI等から編集可能な`.drawio`図を生成し、Mermaid変換・PNG/SVG/PPTX/HTML出力まで対応する汎用図解スキル。note専用ではないが、既出の`yuukiishikawa/business-figures-ja`（概念図23パターンに特化）とは別アプローチ（技術資料・設計情報からの図解生成）で、`note-thumbnail`／記事本文の図解工程を補う候補として新規性あり。draw.ioデスクトップCLIという外部依存に要注意
+- ★[zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude)（2026-12-18調査、MIT・star約12.4k）：AI検索（Perplexity/ChatGPT等）での引用されやすさ採点・AIクローラー分析・スキーマ生成・プラットフォーム別最適化・PDFレポート化までを行うGEO(Generative Engine Optimization)特化スキル。既出のSE Ranking SEO Skills／AgriciDaniel/claude-blogのGEO機能より範囲が広く、`note-research`/`note-planner`のAI検索露出対策強化の実装候補として新規性あり
+- ★[jzOcb/writing-style-skill](https://github.com/jzOcb/writing-style-skill)（2026-12-18調査、MIT・star279）：「AIが下書き→人が編集→差分からルールを自動抽出→SKILL.md自体を自動更新」という自己学習型の文体模倣スキル。既出のhumanizer系（固定ルールでAI臭を除去するのみ）とは異なり、`note-writer`/`note-editor`がユーザー自身の文体を継続的に学習していける点が新規性あり
+- [Upload-Post/upload-post-skill](https://github.com/Upload-Post/upload-post-skill)（2026-12-18調査、MIT・star43）：Upload-Post社の正規APIを経由してX等へ実際に投稿まで行うスキル（note.com自動投稿と違い公式API連携のため規約リスクが低い）。既出の`x-skills`（文案作成止まり）に対し投稿実行まで一気通貫な点が差分だが、別途外部サービスのアカウント・API契約が必要。`note-promoter`拡張の実装参考として記録
 - ⚠️[drillan/note-mcp](https://github.com/drillan/note-mcp)（2026-12-17調査、MIT・最終コミット2026-12-03）、[nanameru/note-article-skill](https://www.skills.sh)（skills.sh掲載、★1・install1）：いずれもPlaywrightでnote.comにブラウザログインし下書き作成〜自動公開までを行う非公式スキル/MCP。DISCLAIMER明記はあるが既存の「note自動投稿は規約上不採用」方針に該当するため不採用、記録のみ
 
 ### チームの業務効率
@@ -154,3 +159,6 @@
 - ★[Backlog公式MCPサーバー](https://github.com/nulab/backlog-mcp-server)（Nulab公式、2026-12-17調査、★260・MIT・2026年8月にClaude公式コネクタ掲載・v0.12.0でOAuthモード追加）：国内中小企業で広く使われるタスク管理ツールBacklogの公式MCP。課題の参照・操作をClaude Codeから直接行える。既出のSlack/Notion/Atlassian Rovo/Chatwork各公式MCPはいずれも別ツール向けで、Backlog連携は未カバーだった。`pm-ai-kit`の進捗報告・タスク管理自動化のクライアント提案ネタとして新規性あり
 - ★[kintone公式MCPサーバー](https://github.com/kintone/mcp-server)（サイボウズ公式、2026-12-17調査、★63・Apache-2.0）：既出の非公式サンプル（kintone Sample MCP Server）とは別物の、サイボウズ自身による公式版。Human-in-the-Loopの権限制御設計が特徴
 - ★[Garoon公式MCPサーバー](https://github.com/garoon/garoon-mcp-server)（サイボウズ公式、2026-12-17調査、★10・Apache-2.0）：kintoneと組み合わせることで社内ポータルの自動生成が可能。国内SME向けグループウェア連携の新規ネタ
+- ★[onewave-ai/claude-skills](https://github.com/onewave-ai/claude-skills)（ai-readiness-assessment／meeting-to-tasks、2026-12-18調査、MIT・star482・最終コミット2026-12-04）：6軸でAI導入準備度を評価する診断スキルと、議事録から担当者・期限付きタスクを抽出しLinear/GitHub Issues形式で出力するスキルのセット。`dx-consulting-framework`の診断軸補強、および既存backlog「meeting-to-action」（未着手）候補の実装参考として新規性あり
+- ★[wondelai/skills](https://github.com/wondelai/skills)（2026-12-18調査、MIT・star約3.6k）：Jobs-to-be-Done・Lean Startup・Blue Ocean Strategy・StoryBrand等ベストセラー経営書50種をスキル化した62件のコレクション。既出のMBB型経営フレームワーク系4件とは異なる「マーケティング・プロダクト検証」系の提案ネタで、`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補（`founder-playbook`と近い系統だが別の書籍群）
+- Anthropic公式「Smart Reports」（Claude Enterprise、2026-10-28 GA）：チーム・期間・利用製品別の組織のClaude活用状況を自然言語で可視化する機能。スキル移植対象ではないが、`spot-consulting-kit`の「AI活用度診断」サービスの構成見本・提案デモ素材として参考価値あり

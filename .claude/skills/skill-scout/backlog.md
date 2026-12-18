@@ -1637,3 +1637,40 @@ note・コンテンツ制作
 ステータス：新規★候補6件（Reactive Resume公式MCP、Startup Jobs MCP、Agents365-ai/drawio-skill、Backlog公式MCP、kintone公式MCP、Garoon公式MCP）を`categories.md`・`スキル活用一覧.xlsx`に反映（xlsx新規6行）。既存ドラフト`invoice-tax-prep`へtraygerbig/clawhub-skills内の新規スキル群を実装参考として追記（ライセンス未確認のため採否判断は保留のまま）。不採用方針に該当する候補5件（自動応募系3件、note自動投稿系2件）を記録。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし（invoice-tax-prepのみ上記追記あり）、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-18（いつものルーティーン）
+
+実行前に、このクラウド実行環境のローカル`main`参照がHEAD detached状態だったが`origin/main`とは完全一致（遅れなし）していたため、`git checkout -B main origin/main`でブランチ参照のみ整合（fast-forward・追加pushなし）。
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（5件。categories.md・スキル活用一覧.xlsxに反映。ドラフト化は見送り）**
+
+note・コンテンツ制作
+- **[zubair-trabzada/geo-seo-claude]**（[github.com/zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude)、MIT・star約12.4k）：AI検索（Perplexity/ChatGPT等）での引用されやすさ採点・AIクローラー分析・スキーマ生成・プラットフォーム別最適化・PDFレポート化までを行うGEO特化スキル。既出のSE Ranking SEO Skills／AgriciDaniel/claude-blogのGEO機能より範囲が広く、`note-research`/`note-planner`のAI検索露出対策強化の実装候補
+- **[jzOcb/writing-style-skill]**（[github.com/jzOcb/writing-style-skill](https://github.com/jzOcb/writing-style-skill)、MIT・star279）：「AIが下書き→人が編集→差分からルールを自動抽出→SKILL.md自体を自動更新」という自己学習型の文体模倣スキル。既出のhumanizer系（固定ルールでAI臭を除去するのみ）と異なり、`note-writer`/`note-editor`がユーザー自身の文体を継続的に学習していける点が新規性あり
+
+個人の業務効率
+- **[kentaroajisaka/tax-law-mcp]**（[github.com/kentaroajisaka/tax-law-mcp](https://github.com/kentaroajisaka/tax-law-mcp)、MIT・star99・65コミット）：e-Gov法令API・国税庁通達・国税不服審判所裁決事例をMCP経由で検索・取得でき、確定申告の判断根拠を一次情報で裏取りできる。既出の会計系MCPはいずれも記帳・請求書作成寄りで、法令・通達照会に特化したツールは初確認。`invoice-tax-prep`ドラフトに実装参考として追記済み
+
+チームの業務効率／AIコンサル方向
+- **[onewave-ai/claude-skills]**（ai-readiness-assessment／meeting-to-tasks、[github.com/onewave-ai/claude-skills](https://github.com/onewave-ai/claude-skills)、MIT・star482・最終コミット2026-12-04）：6軸のAI導入準備度診断スキルと、議事録から担当者・期限付きタスクを抽出するスキルのセット。`dx-consulting-framework`の診断軸補強、および既存backlogの「meeting-to-action」（未着手）候補の実装参考
+- **[wondelai/skills]**（[github.com/wondelai/skills](https://github.com/wondelai/skills)、MIT・star約3.6k）：Jobs-to-be-Done・Lean Startup・Blue Ocean Strategy・StoryBrand等ベストセラー経営書50種をスキル化した62件のコレクション。既出のMBB型経営フレームワーク系4件とは異なる「マーケティング・プロダクト検証」系の提案ネタで、`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補
+
+**既出候補への追記・保留（categories.mdに反映、ドラフト化は見送り）**
+- **[Upload-Post/upload-post-skill]**（note・コンテンツ制作、[github.com/Upload-Post/upload-post-skill](https://github.com/Upload-Post/upload-post-skill)、MIT・star43）：正規APIを経由してX等へ実際に投稿まで行うスキル。既出の`x-skills`（文案作成止まり）に対し投稿実行まで一気通貫な点が差分だが、別途外部サービスのアカウント・API契約が必要。`note-promoter`拡張の実装参考として記録のみ
+- **[Zal4DW/career-helper]**（転職活動、[github.com/Zal4DW/career-helper](https://github.com/Zal4DW/career-helper)、★121・最終コミット2026-12-17で活発）：Claude Cowork向け17スキル構成の転職・キャリア支援パッケージ（CV作成・面接対策・求人サーチ計画・オファー評価/年収交渉・パーソナルブランディング）。コーチ役ペルソナが順序立てて誘導する設計は新規性があるが、**ライセンスがCC BY-NC 4.0（非営利限定）でMIT/Apache-2.0ではない**ため、Public repoでの移植・ドラフト化はユーザー判断を仰ぐ（出典のみcategories.mdに記録、★は付けず）
+
+**不採用方針に該当（記録のみ、重複調査回避のため）**
+- `nextwebb/career-agent`（転職活動）：ATS自動入力のブラウザ操作機能を持つため、既存の「応募・ログイン・メッセージ送信は本人のみ」方針に抵触し不採用
+
+**ネタ帳（今回の調査分・補足のみ。categories.md/xlsx反映は見送り）**
+
+転職活動
+- OpenWork「AI求人検索」（[共同通信PRワイヤー](https://www.sakigake.jp/news/article/20260617PR0015/)、2026-06-17提供開始）：OpenWork自社の口コミ・評価データ（通称「Working Data」）とチャット対話で引き出した希望条件を掛け合わせ、求人票に出ない懸念点も提示する公式機能。基盤AIモデルは非公表。スクレイピング・自動応募ではなく自社データに基づく検索支援のため方針には合致するが、求職者が直接使う転職サービス機能であり取り込むべきスキル/MCPではないため市場動向メモに留める
+- `jpverify-mcp`（japanverify/jpverify-mcp、個人の業務効率）：国税庁インボイス公表サイト連携で取引先のT番号有効性を検証するMCP。1コール$0.01〜0.25の従量課金（x402/USDC決済）、★0・Fork0で実績ゼロのため、新規性はあるが有望性は未知数の段階。次回以降の実績確認待ち
+- Anthropic公式「Smart Reports」（チームの業務効率、Claude Enterprise、2026-10-28 GA）：組織のClaude活用状況を自然言語で可視化する機能。スキル移植対象ではないが`spot-consulting-kit`の「AI活用度診断」サービスの構成見本として参考メモ
+
+ステータス：新規★候補5件（geo-seo-claude、writing-style-skill、tax-law-mcp、onewave-ai/claude-skills、wondelai/skills）を`categories.md`・`スキル活用一覧.xlsx`に反映。`invoice-tax-prep`ドラフトへtax-law-mcpを実装参考として追記。upload-post-skillは既存スキル拡張のベンチマーク候補として記録、career-helperはライセンス要件でユーザー判断待ちとして記録（★は付けず）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし（invoice-tax-prepのみ上記追記あり）、本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
