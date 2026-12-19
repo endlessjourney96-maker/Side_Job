@@ -63,7 +63,7 @@
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-18）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-18）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-19）
 
 ### 転職活動
 - ★[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)（2026-12-09調査、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望。`skill-scout/drafts/salary-negotiation`に実装参考として反映済み
@@ -128,6 +128,7 @@
 - ★[jzOcb/writing-style-skill](https://github.com/jzOcb/writing-style-skill)（2026-12-18調査、MIT・star279）：「AIが下書き→人が編集→差分からルールを自動抽出→SKILL.md自体を自動更新」という自己学習型の文体模倣スキル。既出のhumanizer系（固定ルールでAI臭を除去するのみ）とは異なり、`note-writer`/`note-editor`がユーザー自身の文体を継続的に学習していける点が新規性あり
 - [Upload-Post/upload-post-skill](https://github.com/Upload-Post/upload-post-skill)（2026-12-18調査、MIT・star43）：Upload-Post社の正規APIを経由してX等へ実際に投稿まで行うスキル（note.com自動投稿と違い公式API連携のため規約リスクが低い）。既出の`x-skills`（文案作成止まり）に対し投稿実行まで一気通貫な点が差分だが、別途外部サービスのアカウント・API契約が必要。`note-promoter`拡張の実装参考として記録
 - ⚠️[drillan/note-mcp](https://github.com/drillan/note-mcp)（2026-12-17調査、MIT・最終コミット2026-12-03）、[nanameru/note-article-skill](https://www.skills.sh)（skills.sh掲載、★1・install1）：いずれもPlaywrightでnote.comにブラウザログインし下書き作成〜自動公開までを行う非公式スキル/MCP。DISCLAIMER明記はあるが既存の「note自動投稿は規約上不採用」方針に該当するため不採用、記録のみ
+- ★[shinpr/mcp-image](https://github.com/shinpr/mcp-image)（2026-12-19調査、MIT・GitHub本体直接clone確認済み・★214・最終コミット2026-12-18で活発）：Gemini/OpenAI/BytePlus Seedreamに対応した画像生成・編集MCP。短いプロンプトを構図・照明等を補った詳細プロンプトに自動変換してから生成する点が特徴で、プロンプト作成用のAgent Skillも同梱。既存`note-thumbnail`（ブランドカラーのHTML/SVGカード生成）・`business-figures-ja`/`drawio-skill`（概念図・技術図解生成）はいずれも「図解」止まりで、記事に貼る写真・イラスト等の実写調/イラスト調画像そのものの生成は未カバー。`note-thumbnail`拡張の実装参考候補として記録
 
 ### チームの業務効率
 - ★[getagentseal/founder-playbook](https://github.com/getagentseal/founder-playbook)（2026-12-09調査、MITライセンスをGitHub本体で確認済み・★828・フォーク157）：Mom Test/Lean Startup/Traction/StoryBrand/Made to Stick等15冊のビジネス書をSKILL.md化し、入口の「diagnose」メタスキルが状況に応じて最適フレームワークへ自動振り分ける構成。既出の経営フレームワーク系4件（DogInfantry/sruthir28/gcamilo/anotb、いずれもMBB型）とは異なるスタートアップ・マーケティング実務書ベースという別系統で新規性あり。`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補

@@ -1674,3 +1674,24 @@ note・コンテンツ制作
 ステータス：新規★候補5件（geo-seo-claude、writing-style-skill、tax-law-mcp、onewave-ai/claude-skills、wondelai/skills）を`categories.md`・`スキル活用一覧.xlsx`に反映。`invoice-tax-prep`ドラフトへtax-law-mcpを実装参考として追記。upload-post-skillは既存スキル拡張のベンチマーク候補として記録、career-helperはライセンス要件でユーザー判断待ちとして記録（★は付けず）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも前回から変更なし（invoice-tax-prepのみ上記追記あり）、本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-19（いつものルーティーン）
+
+git状態は良好（`main`=`origin/main`、作業ツリーにも未コミット変更なし）で、今回もHEAD detached・参照キャッシュのズレは発生せず。`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施（ローカル環境で貯まっていれば次回ローカル実行時に処理される想定）。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（1件。categories.md・スキル活用一覧.xlsxに反映）**
+- **[shinpr/mcp-image]**（note・コンテンツ制作、[github.com/shinpr/mcp-image](https://github.com/shinpr/mcp-image)、MIT・GitHub本体を直接clone確認済み・★214・最終コミット2026-12-18で活発）：Gemini/OpenAI/BytePlus Seedream対応の画像生成・編集MCP。短いプロンプトを構図・照明等込みの詳細プロンプトに自動変換してから画像生成する点が特徴で、プロンプト作成用のAgent Skillも同梱。既存`note-thumbnail`（HTML/SVGのブランドカード生成）・`business-figures-ja`/`drawio-skill`（概念図・技術図解生成）はいずれも「図解」止まりで、記事に貼る写真・イラスト調の画像そのものを生成する工程は未カバー。`note-thumbnail`拡張の実装参考候補として記録（独立スキル化ではなく拡張候補のためドラフト化は見送り）
+
+**既存ドラフトへの実装参考追記（job-daily-planner、xlsx反映なし）**
+- **[taylorwilsdon/google_workspace_mcp]**（個人の業務効率、[github.com/taylorwilsdon/google_workspace_mcp](https://github.com/taylorwilsdon/google_workspace_mcp)、MIT・GitHub本体で直接確認済み・★3.7k・4,250コミットで活発）：Gmail(15ツール)・Calendar(7ツール)含む12サービス・120ツール構成のGoogle Workspace MCP。既存ドラフト`job-daily-planner`が「本採用に向けた確認事項」として残していた「Gmail/Calendar MCPの実際の呼び出し方」という論点に対する具体的な実装候補のため、ドラフトSKILL.mdに追記した
+
+**既出候補の補足・不採用判断（記録のみ、categories.md/xlsx反映なし）**
+- `Paramchoudhary/ResumeSkills`（転職活動、MIT・GitHub本体で直接確認済み・★3.7k・最終コミット2026-06-19で半年停滞）：20スキル構成でoffer-comparison-analyzer（複数内定比較）を含むが、既存の`salary-negotiation`ドラフト（2026-11-23作成、複数内定の総報酬ベース比較を既にカバー）と機能が重複し、更新も半年止まっているため新規候補としては追加せず
+- `laddro-app/laddro-career-mcp`（転職活動）：外部API（LADDRO_API_KEY必須）のSaaS連携で、compare_offersツールの有無が出典間で食い違い実体不明のため保留
+- `taylorwilsdon/google_workspace_mcp`以外の個人の業務効率系候補（agentflock/myna：★12で実績薄、daily-briefing／bookkeeping-mcp：ライセンス・star数とも未確認）はいずれも見送り
+- `yoichiojima-2/consultant`（チームの業務効率、MIT・★65、経営コンサル43フレームワーク辞書）・`aapersh/strategy-skills-for-claude`（ライセンス未記載・★394、戦略コンサル21スキル・英語）：いずれも既出のMBB型経営フレームワーク系4件＋founder-playbook＋wondelai/skillsと同系統で新規性薄く、後者はライセンス未確認でもあるため独立候補にはしない
+- `ronantakizawa/japanese-copywriting`（note・コンテンツ制作、MIT・★2）：日本語キャッチコピー・トランスクリエーション特化だが実績が極小で見送り
+
+ステータス：新規★候補1件（mcp-image）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト`job-daily-planner`へgoogle_workspace_mcpを実装参考として追記。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ち。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

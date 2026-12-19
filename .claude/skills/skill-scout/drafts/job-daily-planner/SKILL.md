@@ -62,4 +62,5 @@ Calendar・Gmail・応募企業一覧の3つを横断して、「今日何をす
 ## 本採用に向けた確認事項（ユーザー確認待ち）
 
 - Gmail/Calendar MCPの実際の呼び出し方（既存のjob_hunt_tracker運用と合わせるか、新規に定義するか）
+  - 実装参考（2026-12-19調査、GitHub本体でライセンス・内容を直接確認済み）：[taylorwilsdon/google_workspace_mcp](https://github.com/taylorwilsdon/google_workspace_mcp)（MIT・★3.7k・4,250コミットで活発）。Gmail(15ツール)・Calendar(7ツール)含む12サービス・120ツール構成のGoogle Workspace MCP。本ドラフトが必要とするGmail/Calendar連携をそのままカバーできる候補
 - 「毎朝自動実行」にするか、都度呼びかけ実行にするか（scheduleで自動化する場合はクラウド実行の制約に注意。`skill-scout`のGitHub化検討と合わせて判断）
