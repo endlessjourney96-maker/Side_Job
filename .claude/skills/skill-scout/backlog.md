@@ -1695,3 +1695,52 @@ git状態は良好（`main`=`origin/main`、作業ツリーにも未コミット
 ステータス：新規★候補1件（mcp-image）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト`job-daily-planner`へgoogle_workspace_mcpを実装参考として追記。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ち。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-20（いつものルーティーン）
+
+実行開始時、このクラウド実行環境のローカル`main`参照がHEAD detachedかつ2026-12-19分のコミット（`ba5edd4`）が`origin/main`に未push（前回セッション終了時にpushされずに残っていたもの）という状態を検出。内容はdiffで確認した上で`git checkout main && git merge --ff-only`してpushし、まず前回分を正常反映させてから今回の作業を開始した。`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施。4カテゴリをWeb調査（カテゴリごとに並行調査エージェントを起動）。
+
+**新規★候補（3件。categories.md・スキル活用一覧.xlsxに反映）**
+
+転職活動
+- **[Indeed公式MCPコネクター]**（[claude.com/ja/marketplace/connectors/indeed](https://claude.com/ja/marketplace/connectors/indeed)、仕様[docs.indeed.com/mcp](https://docs.indeed.com/mcp)、2026-12-20調査）：Indeed社自身が提供する公式MCP。`search_jobs`・`get_job_details`のみで応募代行機能なし、Anthropic身元確認済みのDeveloper tier。既出のLinkedIn MCP（規約懸念）・LAPRAS/HERP（日本の転職サービス公式）とは異なり、求人サイト本体によるReadOnly専用公式コネクタという点が新規。ベータの可能性・日本求人対応範囲は要確認
+
+note・コンテンツ制作
+- **[finelagusaz/proofread-ja]**（[github.com/finelagusaz/proofread-ja](https://github.com/finelagusaz/proofread-ja)、MIT・一部`references/jtf-style.md`のみCC BY 4.0・★8・最終コミット2026-12-14、2026-12-20調査）：JTF日本語標準スタイルガイド準拠の校正を行う`proofread-ja`と、文書タイプ別に推敲する`refine-ja`の2スキル構成。既出のAI臭除去・文体修正系（stop-ai-slop-jp／yomiyasu／natural-japanese／humanizer-ja）と異なり、業界標準スタイルガイド準拠という切り口が新規。`note-editor`強化の実装候補。一部ファイルがCC BY 4.0である点に注意
+- **[antvis/chart-visualization-skills]**（antv-infographicスキル、[github.com/antvis/chart-visualization-skills](https://github.com/antvis/chart-visualization-skills)、MIT・★556・コミット65件、2026-12-20調査）：テキストから50種類以上のテンプレートでインフォグラフィックを生成するSkill集。既出`note-thumbnail`（ブランドカードのみ）・`business-figures-ja`/`drawio-skill`（概念図・技術図解）とは異なり、本文に貼る本格インフォグラフィック生成に特化している点が新規
+
+**既存ドラフトへの実装参考追記（job-posting-fit-score、xlsx反映なし）**
+- Indeed公式MCPコネクター（2026-12-20追記）：`job-posting-fit-score`ドラフトが意図的に不採用としているCareer-Ops本体のスクレイピング機能とは異なり、求人サイト公式のReadOnly連携のため、将来「求人票の自動取得」を検討する際の優先候補として記録
+
+**既出候補の再確認・新情報なし（記録のみ、categories.md/xlsx反映なし）**
+- `freee/freee-mcp`公式・マネーフォワード クラウド会計公式MCP：個人の業務効率／チームの業務効率の両調査エージェントが改めて確認したが、ライセンス（Apache-2.0／公式SaaS）・star数（533）・機能範囲はいずれも`invoice-tax-prep`ドラフトに2026-12-16時点まで記録済みの内容と一致（対応API操作数のみ「642」という報告があったが既記録の「636」との差は誤差・丸め範囲と判断し追記見送り）。弥生会計Next公式MCPも「2026年12月提供予定」のまま変化なし
+
+**参考メモ・保留（記録のみ、重複調査回避のため。categories.md/xlsx反映なし）**
+
+転職活動
+- `varunr89/resume-tailoring-skill`（MIT・★947、2026-11作成）：既出のamanattar/resume-tailoring-skill等と同系統のテーラリングツールだが星数・一括処理機能で上回る独立実装。実装参考メモ止め（独立候補としては追加せず）
+- Wantedly Hire「Hire MCP Server」（2026-08-31提供開始）：採用管理システム側（企業向け）のMCPで求職者本人向けではないため候補にはしないが、日本発MCP採用事例として記録
+- `huifer/claude-code-interview`（★27）・`pcmarts/recruiter-roles-mcp`（★1）：いずれも実績薄く見送り
+- `agent-data/job-search`（★61、MIT）：LinkedIn Jobs取得がスクレイピングの可能性があり規約抵触リスク不明瞭なため要注意・不採用
+- Career-Ops(santifer)：skills.sh系サイトの監査で「セキュリティリスクHIGH」との評価を新たに確認（既出候補への補足情報）
+
+個人の業務効率
+- `jezweb/claude-skills`（gws-setup/gws-install、MIT・★1.2k）：taylorwilsdon/google_workspace_mcp等の接続セットアップを支援するスキル。`job-daily-planner`の実装補助候補として参考メモ
+- `RevExOS MCP`：関連とされるGitHubリポジトリが404で存在確認できず実在性未確認のため要確認
+- Classmethopブログ「セッションログから日報と予実を分けて作る」：既知のcc-session-toolsと類似概念のブログ内自作で独立リポジトリなし、参考メモ止め
+
+note・コンテンツ制作
+- `geonwoo-jeong/japanese-humanizer`（MIT・★6）：既出のgonta223/humanizer-ja・coji/natural-japanese等とテーマ重複、更新も半年停滞のため参考止め
+- `gooseworks-ai/goose-skills`（MIT・★1.4k）：マーケティングSkill集だがメディア生成が有料の独自API/クレジット課金に依存するため参考止め
+- `ivcota/skills`内`style-to-skill`：文体プロファイルからSKILL.mdを自動生成する発想はやや新しいが、GitHub本体・ライセンス・最終更新日が未確認のため要確認
+- `K-Dense-AI/claude-scientific-writer`（MIT・★2.7k）：科学論文執筆支援がメインでnote記事制作との親和性が低く不採用
+
+チームの業務効率／AIコンサル方向
+- `alirezarezvani/claude-skills`（MIT、170超のスキル収録だが星数・最終更新日が出典間で不一致）：既出のRFP/コンサル系スキル群と内容重複が多く裏取りも困難なため参考メモ止め
+- `nlink-jp/rfp`（MIT・★0）：日本語での対話形式RFP作成支援という発想は既出候補に無く新しいが、実績が薄く未成熟のため参考メモ止め（既存backlogの「提案書・RFP対応スキル」候補群の関連情報として記録）
+- HiroshimAI「AI/DX健康診断」：ツールではなく競合の人的コンサル診断サービス事例。`dx-consulting-framework`/`spot-consulting-kit`の商品設計（ヒアリング→可視化のステップ構成）のベンチマークとして参考メモ
+- claudecodehq.com「Claude Skills for Consultants」ブログ記事：具体的な導入実体（リポジトリ）が確認できず、既出の経営コンサルフレームワーク系候補と概念重複のため不採用
+
+ステータス：新規★候補3件（Indeed公式MCPコネクター、finelagusaz/proofread-ja、antvis/chart-visualization-skills）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト`job-posting-fit-score`へIndeed公式MCPコネクターを実装参考として追記。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ち（変更なし、job-posting-fit-scoreのみ上記追記あり）。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

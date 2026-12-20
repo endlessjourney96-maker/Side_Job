@@ -63,9 +63,10 @@
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-18）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-19）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-20）
 
 ### 転職活動
+- ★[Indeed公式MCPコネクター](https://claude.com/ja/marketplace/connectors/indeed)（2026-12-20調査、claude.comマーケットプレイス掲載・仕様は[docs.indeed.com/mcp](https://docs.indeed.com/mcp)）：Indeed社自身が提供する公式MCP。ツールは`search_jobs`（求人検索）・`get_job_details`（詳細取得）の2つのみで応募代行機能は無く、Anthropicが身元確認済みのDeveloper tier。既出のLinkedIn MCP（規約懸念で要注意）・LAPRAS/HERP（日本の転職サービス公式）とは異なり、求人サイト本体が提供する**ReadOnly専用の公式コネクタ**という点が新規。ベータの可能性・日本求人の対応範囲は要確認
 - ★[refoundai/lenny-skills](https://github.com/refoundai/lenny-skills)（2026-12-09調査、MIT・GitHub本体確認済み・★約1.6k・最終コミット2026-07-15）：negotiating-compensation／career-transitionsスキル。Lenny's Podcast/Newsletterの知見を基に、市場レンジを逆質問で引き出すスクリプト、給与開示回避の台本、レベル別交渉戦略、株式評価チェックリストまで体系化した内定後交渉フレームワーク。既存★salary-negotiationドラフト（davila7/claude-code-templates由来）より内容が濃く、実装強化の参考ソースとして有望。`skill-scout/drafts/salary-negotiation`に実装参考として反映済み
 - ★[Otame4 Work Skills](https://github.com/ficilcom/otame4-work-skills)（フィシルコム株式会社、2026-12-05調査、GitHub本体でMITライセンス・最終更新2026-09-23を直接確認済み）：日本の就活・転職・採用支援Agent Skills集（19種）。自己分析・ES添削・企業研究・面接対策・内定比較交渉・退職入社準備に加え、「おためし転職」(トライアル就労)の求職者側/企業側双方の支援、副業規定確認までを扱う。「事実・未確認事項・判断基準を分離し、合否や適性は予測・判定しない」という出力規律が`job-hunt-kit`に無い観点。固定残業代分離＋みなし残業込み時給換算(`job-posting-analysis`)、スカウト文の事実仕分け(`scout-message-triage`)、内定条件比較・交渉準備(`offer-comparison`/`offer-negotiation`)、おためし転職ワークフロー(`otameshi-candidate`/`trial-work-design`等)が`job-hunt-kit`拡張の具体的な参考候補。19スキル全体の移植ではなく個別機能の取り込みを次回以降検討
 - ★[Career-Ops](https://github.com/santifer/career-ops)（MIT、2026-11-06にGitHub本体を直接確認済み：80.7k★・MIT license・3,935 commits。出典間の星数の揺れ(9.1K〜80.7K)は改ざんではなく短期間での急成長のスナップショット差と判断）：A-F評価(10軸)の求人票評価・ATS最適化CV生成という発想を`job-posting-fit-score`としてドラフト化（→ `skill-scout/drafts/job-posting-fit-score`、2026-11-06）。求人URLスクレイピング等のツール機能は規約・個人情報観点で意図的に不採用
@@ -104,6 +105,8 @@
 - ★Misoca MCP連携（2026-12-06調査、弥生株式会社公式、[yayoi-kk.co.jp](https://www.yayoi-kk.co.jp/seikyusho/scene/mcp/)、2026-09-15より有料プラン向け提供開始）：Claude・Cursor・Notion AI等からMCP経由でMisocaの請求書を作成・検索・編集できる公式SaaS機能。Excel/Googleスプレッドシートの請求リストから一括生成も可能。個人事業主の請求書作成を直接自動化できる点が既存の会計系公式MCP（freee・マネーフォワード）と異なる新規性。`invoice-tax-prep`ドラフトに実装参考として反映済み
 
 ### note・コンテンツ制作
+- ★[finelagusaz/proofread-ja](https://github.com/finelagusaz/proofread-ja)（2026-12-20調査、MIT・一部`references/jtf-style.md`のみCC BY 4.0・★8・最終コミット2026-12-14で活発）：JTF（日本翻訳連盟）日本語標準スタイルガイド準拠の校正を行う`proofread-ja`（誤字脱字・表記揺れ・文法）と、小説/ブログ/技術文書/ビジネス等モード別に推敲する`refine-ja`の2スキル構成。既出のstop-ai-slop-jp／yomiyasu／natural-japanese／humanizer-ja（いずれもAI臭除去・文体修正が主眼）と異なり、業界標準スタイルガイド準拠という切り口が新規。`note-editor`の校正工程強化の実装候補。取り込む場合は一部ファイルがCC BY 4.0である点に留意
+- ★[antvis/chart-visualization-skills](https://github.com/antvis/chart-visualization-skills)（antv-infographicスキル、2026-12-20調査、MIT・★556・コミット65件で活発）：テキストからインフォグラフィックを生成するAIエージェント向けSkill集。比較・時系列・階層・関係等50種類以上のテンプレートに対応。既出`note-thumbnail`（HTML/SVGのブランドカードのみ）・`business-figures-ja`/`drawio-skill`（概念図・技術図解）とは異なり、本文中に貼る本格的なインフォグラフィック生成に特化している点が新規
 - note pro MCP（β）（2026-12-09調査、note公式、2026-11-26発表）：note pro契約企業限定で、Claude/ChatGPTのカスタムコネクタから記事入稿（Word/Googleドキュメント/Notion原稿→下書き化）、マガジン一括整理、PV・読了率分析が可能。既出の非公式note MCPサーバー（規約・セキュリティ懸念で不採用）とは異なりnote公式が初めて提供する正式MCP連携という点で新規性があるが、note pro契約前提のため現状は個人利用の対象外。note公式の動向ベンチマークとして記録
 - ★[iKora128/stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp)（2026-12-09調査、MITライセンス確認済み・最終コミット2026-06頃）：hardikpandya/stop-slop（英語版）の日本語版フォーク。SKILL.md＋phrases.md/structures.md/examples.mdで日本語特有のAI臭（体言止め見出し・対比の多用・段落の均質化等）を検出・採点。既出のhumanizer/no-ai-slopは英語ベースのため、日本語専用実装という点でnote-editorの検出ルール強化に使える新規性あり
 - ★[SE Ranking×Planable「Claude SEO/Content Skills」](https://github.com/seranking/seo-skills)（2026-11-25調査、MIT）：SEO企業公式の32種スキル群。SEO記事ブリーフ作成（キーワード・SERP分析・競合分解・内部リンク計画・AI検索(AI Overview/LLM citation)向け切り口）という、既存7工程（リサーチ→企画→執筆→編集→集客）に無い「SEO設計・ブリーフ化」「AI検索最適化(GEO)」工程。note自体のSEO効果は限定的だが、`note-research`/`note-planner`の拡張工程の参考として有望

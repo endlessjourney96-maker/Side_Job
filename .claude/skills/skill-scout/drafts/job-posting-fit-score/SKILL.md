@@ -91,4 +91,5 @@ source: "[santifer/career-ops](https://github.com/santifer/career-ops)（MITラ�
 - ①の採点結果を`company-scoring-sheet`の2シートとは別の3枚目シートとして`応募企業一覧.xlsx`に統合するか、独立ファイルにするか
 - Career-Ops本体にある「求人URLのバッチ処理」「求人サイトスクレイピング」機能は、利用規約・個人情報の観点で今回は意図的に採用していない（手動で貼ってもらう前提を維持）。将来必要になった場合のみ別途検討
 - 採点基準（10軸の重み付け）を`knowledge/user-profile.md`のキャリア軸と連動させてパーソナライズするか
+- 実装参考候補を追加（2026-12-20追記）：Indeed公式MCPコネクター（[claude.com/ja/marketplace/connectors/indeed](https://claude.com/ja/marketplace/connectors/indeed)、Indeed社自身が提供、`search_jobs`/`get_job_details`のみでスクレイピング・応募代行機能なし）。上記で意図的に不採用としたCareer-Ops本体のスクレイピング機能とは異なり、求人サイト公式のReadOnly連携であるため、将来「求人票の自動取得」を検討する際はこちらを優先候補にできる。ただし日本求人の対応範囲・ベータ状況は採用検討時に別途確認が必要
 - Career-Ops本体について、第三者セキュリティスキャンサイト（skills.sh）で「high risk」判定が出ているという情報を新たに確認した（2026-11-20追記）。本ドラフトはCareer-Opsのコード自体を移植せず、発想（A-F評価10軸・ATS最適化CV調整）のみプロンプト＋テンプレで再設計しているためこのリスク評価が直接影響するものではないが、将来Career-Ops本体のコード・MCP等を追加で取り込む判断をする場合は、この監査結果を事前に確認すること
