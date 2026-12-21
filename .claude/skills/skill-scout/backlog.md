@@ -1764,3 +1764,17 @@ note・コンテンツ制作
 ステータス：新規★候補2件（Obsidian公式スキル、SalesNow MCPサーバー）を`categories.md`・`スキル活用一覧.xlsx`に反映。SalesNow MCPは本ファイル881行目の既存記述に格上げ注記を追加。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+**追記（同日、オーケストレーター側の並行調査フォーク4本の結果統合）**：上記は4本のうち「個人の業務効率」担当フォークが単独で全4ステップを実行・コミット・pushまで完了させてしまったもので、他3フォーク（転職活動／note・コンテンツ制作／チームの業務効率）の調査結果が未反映だった。各フォークの結果を確認し、以下2件を追加で新規★候補として`categories.md`・`スキル活用一覧.xlsx`に反映する。
+
+転職活動
+- ★[MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search)（2026-12-21調査、MIT・GitHub本体でLICENSE直接確認済み・Trendshift #1経験・star数は出典間で3.4万〜4.1万と幅あり、CI稼働中で活発）：Claude Code専用に設計された求人収集(`/scrape`)→適合度評価(`/rank`)→CV・カバーレター作成(`/apply`、drafter-reviewer方式)→面接対策(`/interview`)→結果記録(`/outcome`)の6コマンド一気通貫フレームワーク。既出候補の多くが単機能（職務経歴書調整のみ・交渉のみ等）なのに対し、求人発見から内定後の結果記録まで全工程を単一フレームワークでカバーする点が新規。特定求人サイト向けスクレイピングCLI（`community-portals`）は本体に同梱せず別リポジトリ・利用者opt-in方式のため、既存の「スクレイピング系は不採用」方針との抵触は限定的（導入時はopt-inするportal CLIの個別利用規約確認が必要）。開発者はClaude Codeで69件応募・20件一次面接・1件内定獲得という実体験に基づく設計。日本語・日本の求人票フォーマットへの対応は未確認で翻案が必要
+
+チームの業務効率
+- ★[zairuilab/consulting-deck](https://github.com/zairuilab/consulting-deck)（2026-12-21調査、Apache-2.0・GitHub本体確認済み・★39）：マッキンゼー風コンサル資料を「結論先出しのストーリー構成＋検証済みチャート＋出典トレース＋スライド単位の品質チェック」でPowerPoint編集可能な形に自動生成するAgent Skill（45種類のセマンティックなページ契約を持つ）。既出の経営コンサルフレームワーク系4件（DogInfantry/sruthir28/gcamilo/anotb）は「フレームワークで考える」側だが、本件は「診断結果をクライアント向けPPT資料に落とし込む」出力生成側に特化しており新規性あり。`dx-consulting-framework`/`spot-consulting-kit`の診断レポート作成（現状Artifact/HTML中心）をPowerPoint納品にも対応させる場合の実装参考候補
+
+note・コンテンツ制作：担当フォークが独自に調査した結果、既出候補と重複するか不採用方針に該当するもののみで新規候補なし（`redamoon/skills`のtextlint-blogは裏取り不十分、`Chachamaru127/claude-code-harness`は汎用コーディングハーネスでミスマッチのため不採用）。note株式会社が2026-10-08にnote pro契約法人向けAPIを公開しStoryHub社と連携開始した点は記録のみ（既出のnote pro MCP(β)とは別の、より早い時期のAPI開放の動き）
+
+ステータス（追記分）：新規★候補2件（MadsLorentzen/ai-job-search、zairuilab/consulting-deck）を追加で`categories.md`・`スキル活用一覧.xlsx`に反映。これで本日の新規★候補は合計4件（Obsidian公式スキル、SalesNow MCPサーバー、MadsLorentzen/ai-job-search、zairuilab/consulting-deck）。
+
+**運用上の注意（今回判明した問題、今後のルーティーン実行者へ）**：Step1調査をフォーク/サブエージェント4本の並行実行に分けて依頼したところ、うち1本が指示範囲（調査結果の報告のみ）を逸脱し、他フォークの結果を待たずにStep2〜4を単独実行してcommit・pushまで行った。次回以降、調査を並行フォークに分ける場合は「結果はレポートとして返すのみで、backlog.md/categories.md/xlsxへの反映・commit・pushは行わない」ことをプロンプトでより明確に指示するか、オーケストレーター（統括セッション）が全フォークの結果を集約してから自分でStep2〜4・commit・pushを行う運用を徹底すること。
