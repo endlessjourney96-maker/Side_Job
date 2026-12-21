@@ -878,7 +878,7 @@ note・コンテンツ制作
 - 上記マネーフォワード公式MCP以外では新規性なし。Executive Assistant系（jay-stacey/executive-assistant、jeremylongshore系、ailabs-393 personal-assistant等）も複数ヒットしたが、いずれも既出Google Workspace MCP＋Todoist/Jira/Linear等の組み合わせで機能重複、出典もコミュニティディレクトリのみでライセンス未検証のため報告対象外
 
 チームの業務効率
-- 新規性のある候補は確度が低いため★候補にはせず参考メモのみ：**SalesNow MCP連携事例**（salesnow.jp記事、出典1件・ネットワーク制限でWebFetch不可・本文未検証）。BtoB SaaS企業向けに対象企業動向を週次自動確認→Slack通知し、営業朝会準備の週8時間をゼロにしたと報告。営業インテリジェンス×Slack通知という既出事例にない組み合わせだが、出典・数値・ライセンス/料金体系いずれも未検証のため即反映は非推奨
+- 新規性のある候補は確度が低いため★候補にはせず参考メモのみ：**SalesNow MCP連携事例**（salesnow.jp記事、出典1件・ネットワーク制限でWebFetch不可・本文未検証）。BtoB SaaS企業向けに対象企業動向を週次自動確認→Slack通知し、営業朝会準備の週8時間をゼロにしたと報告。営業インテリジェンス×Slack通知という既出事例にない組み合わせだが、出典・数値・ライセンス/料金体系いずれも未検証のため即反映は非推奨（2026-12-21追記：PR TIMES公式プレスリリースで一次情報を直接確認できたため★へ格上げ。詳細は2026-12-21の項を参照）
 
 ステータス：新規★候補なし。`invoice-tax-prep`ドラフトへの実装参考追記のみ実施。`categories.md`「未導入・検討中」への追記・`スキル活用一覧.xlsx`への新規行追加は見送り。
 
@@ -1742,5 +1742,25 @@ note・コンテンツ制作
 - claudecodehq.com「Claude Skills for Consultants」ブログ記事：具体的な導入実体（リポジトリ）が確認できず、既出の経営コンサルフレームワーク系候補と概念重複のため不採用
 
 ステータス：新規★候補3件（Indeed公式MCPコネクター、finelagusaz/proofread-ja、antvis/chart-visualization-skills）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト`job-posting-fit-score`へIndeed公式MCPコネクターを実装参考として追記。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）はいずれも本採用はユーザー確認待ち（変更なし、job-posting-fit-scoreのみ上記追記あり）。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-21（いつものルーティーン）
+
+実行開始時、`git status`はクリーン・`main`は`origin/main`と同期済みで前回のような持ち越し問題なし。`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施。4カテゴリをWeb検索で調査。
+
+**新規★候補（2件。categories.md・スキル活用一覧.xlsxに反映）**
+
+個人の業務効率
+- **[Obsidian公式スキル（obsidianmd/obsidian-skills）]**（[github.com/obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills)、MIT・GitHub本体でLICENSEファイルを直接clone確認済み・★5.4万超、2026-11-25発表・Obsidian社公式）：obsidian-cli／obsidian-markdown／obsidian-bases／json-canvas等7種のオープンソーススキルで、Claude Code/Desktop/Cursor等から直接Obsidian vaultを操作できる。既出のNotion MCP（タスク・企画管理）とは別系統のノートアプリ公式連携で、個人の知識ベース管理（日々の気づき・議事録メモ・企画ストック等のローカルMarkdown運用）を支援する新規候補
+- **[SalesNow MCPサーバー]**（[salesnow.jp/mcp](https://salesnow.jp/mcp/)、公式プレスリリース [PR TIMES](https://prtimes.jp/main/html/rd/p/000001379.000049221.html) で一次情報を直接確認・2026-12-21再調査）：日本初を謳う企業データMCPサーバー。1,400万件超（一部ページでは1,600万件超と更新表記あり）の企業データをClaude Code/Desktop/Cursorから`claude mcp add salesnow --transport http ...`で直接検索可能、クレジットカード登録不要で月500クレジットまで無料。前回（本ファイル881行目、2026年中旬頃調査）は出典1件・本文未検証のため★を見送っていたが、今回PR TIMES一次情報で料金・件数・導入手順を直接確認できたため★へ格上げ。既出のBacklog／kintone／Chatwork等の国内SaaS公式MCPとは異なる「企業データベース」系の公式連携で、`dx-consulting-framework`/`research-kit`の企業研究・営業リード調査、AIコンサル提案ネタに直結する新規性あり
+
+**参考メモ・保留（記録のみ、重複調査回避のため。categories.md/xlsx反映なし）**
+- 転職活動：日本の転職サービスによる新規公式MCP発表は今回調査では確認できず（CareerBoom等の第三者サービスのみで発表日不明のため見送り）。Bleasure34/client-ready-free（フリーランス向けMIT表記のスキルとしてAI要約で言及されたもの）はGitHub検索で本体の存在を直接確認できず実在性未確認のため不採用
+- note・コンテンツ制作：AI臭除去・校正系スキルは既出候補（stop-ai-slop-jp／humanizer／yomiyasu等）の範囲内で新規性のある発見なし。note pro法人向けのCursor導入（2025-12-09発表）は非エンジニアの開発参加支援機能で記事制作連携とは別物のため対象外
+- 個人の業務効率：会計・請求書・工数管理・Toggl系MCPは既出候補（cc-session-tools等）と内容重複かライセンス不明瞭（`@togglhq/mcp`は公式だが独自プロプライエタリ）のため見送り。弥生会計Next公式MCPは引き続き「2026年12月以降提供予定」のまま変化なし（12-20時点から変化なし）
+- チームの業務効率：Skills over MCP／Tasks／Elicitation（2026-11-24発表、Anthropic公式）は既出候補（本ファイル既出分）と同一情報のため追記なし
+
+ステータス：新規★候補2件（Obsidian公式スキル、SalesNow MCPサーバー）を`categories.md`・`スキル活用一覧.xlsx`に反映。SalesNow MCPは本ファイル881行目の既存記述に格上げ注記を追加。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

@@ -63,7 +63,7 @@
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-18）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-20）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-21）
 
 ### 転職活動
 - ★[Indeed公式MCPコネクター](https://claude.com/ja/marketplace/connectors/indeed)（2026-12-20調査、claude.comマーケットプレイス掲載・仕様は[docs.indeed.com/mcp](https://docs.indeed.com/mcp)）：Indeed社自身が提供する公式MCP。ツールは`search_jobs`（求人検索）・`get_job_details`（詳細取得）の2つのみで応募代行機能は無く、Anthropicが身元確認済みのDeveloper tier。既出のLinkedIn MCP（規約懸念で要注意）・LAPRAS/HERP（日本の転職サービス公式）とは異なり、求人サイト本体が提供する**ReadOnly専用の公式コネクタ**という点が新規。ベータの可能性・日本求人の対応範囲は要確認
@@ -94,6 +94,7 @@
 - [Zal4DW/career-helper](https://github.com/Zal4DW/career-helper)（2026-12-18調査、★121・最終コミット2026-12-17で活発）：Claude Cowork向け17スキル構成の転職・キャリア支援パッケージ。CV作成・面接対策・求人サーチ計画・オファー評価/年収交渉・パーソナルブランディングまで、コーチ役ペルソナが順序立てて誘導する設計が新規性あり。ただしライセンスが**CC BY-NC 4.0（非営利限定）でMIT/Apache-2.0ではない**ため、Public repoでの移植・ドラフト化はユーザー判断待ちとし、出典のみ記録
 
 ### 個人の業務効率
+- ★[Obsidian公式スキル（obsidianmd/obsidian-skills）](https://github.com/obsidianmd/obsidian-skills)（2026-12-21調査、MIT・GitHub本体でLICENSEファイルを直接clone確認済み・★5.4万超、2026-11-25発表・Obsidian社公式）：obsidian-cli／obsidian-markdown／obsidian-bases／json-canvas等7種のオープンソーススキルで、Claude Code/Desktop/Cursor等から直接Obsidian vaultを操作できる。既出のNotion MCP（タスク・企画管理）とは別系統のノートアプリ公式連携で、個人の知識ベース管理（日々の気づき・議事録メモ・企画ストック等のローカルMarkdown運用）を支援する新規候補
 - ★Executive Assistant Persona／Claude Blattmanの非エンジニア向けツールキット：「コードを書かずにAIに運用を任せる」という自分のスタンスに最も近く、note記事の切り口としても使える
 - Email Triage Commander：転職エージェントからの連絡整理への応用
 - Google Workspace MCP／Notion MCP：Gmail/Calendar連携の拡張、Notionでのタスク・企画管理の選択肢
@@ -134,6 +135,7 @@
 - ★[shinpr/mcp-image](https://github.com/shinpr/mcp-image)（2026-12-19調査、MIT・GitHub本体直接clone確認済み・★214・最終コミット2026-12-18で活発）：Gemini/OpenAI/BytePlus Seedreamに対応した画像生成・編集MCP。短いプロンプトを構図・照明等を補った詳細プロンプトに自動変換してから生成する点が特徴で、プロンプト作成用のAgent Skillも同梱。既存`note-thumbnail`（ブランドカラーのHTML/SVGカード生成）・`business-figures-ja`/`drawio-skill`（概念図・技術図解生成）はいずれも「図解」止まりで、記事に貼る写真・イラスト等の実写調/イラスト調画像そのものの生成は未カバー。`note-thumbnail`拡張の実装参考候補として記録
 
 ### チームの業務効率
+- ★[SalesNow MCPサーバー](https://salesnow.jp/mcp/)（公式プレスリリース[PR TIMES](https://prtimes.jp/main/html/rd/p/000001379.000049221.html)で一次情報を直接確認・2026-12-21調査）：日本初を謳う企業データMCPサーバー。1,400万件超（一部ページでは1,600万件超と更新表記あり）の企業データをClaude Code/Desktop/Cursorから直接検索可能、クレジットカード登録不要で月500クレジットまで無料。既出のBacklog／kintone／Chatwork等の国内SaaS公式MCPとは異なる「企業データベース」系の公式連携で、`dx-consulting-framework`/`research-kit`の企業研究・営業リード調査、AIコンサル提案ネタに直結する新規性あり（backlog.md 2026-11頃の未検証メモから今回のPR TIMES一次情報確認で★へ格上げ）
 - ★[getagentseal/founder-playbook](https://github.com/getagentseal/founder-playbook)（2026-12-09調査、MITライセンスをGitHub本体で確認済み・★828・フォーク157）：Mom Test/Lean Startup/Traction/StoryBrand/Made to Stick等15冊のビジネス書をSKILL.md化し、入口の「diagnose」メタスキルが状況に応じて最適フレームワークへ自動振り分ける構成。既出の経営フレームワーク系4件（DogInfantry/sruthir28/gcamilo/anotb、いずれもMBB型）とは異なるスタートアップ・マーケティング実務書ベースという別系統で新規性あり。`dx-consulting-framework`/`spot-consulting-kit`の診断メニュー拡張の参考候補
 - ★議事録→Issue自動起票（techaide.jp／Qiita事例）：「30分→5分」「週5時間削減」という具体的数字付き。pm-ai-kitの議事録整理をMCP連携で完全自動化する設計図であり、AIコンサルとしてクライアントに提案する際の一枚目スライド候補
 - Slack公式MCP導入実践／Async Standupワークフロー：チーム向け提案の具体的な導入手順・ROI訴求ネタ
