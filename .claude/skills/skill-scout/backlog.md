@@ -1778,3 +1778,31 @@ note・コンテンツ制作：担当フォークが独自に調査した結果�
 ステータス（追記分）：新規★候補2件（MadsLorentzen/ai-job-search、zairuilab/consulting-deck）を追加で`categories.md`・`スキル活用一覧.xlsx`に反映。これで本日の新規★候補は合計4件（Obsidian公式スキル、SalesNow MCPサーバー、MadsLorentzen/ai-job-search、zairuilab/consulting-deck）。
 
 **運用上の注意（今回判明した問題、今後のルーティーン実行者へ）**：Step1調査をフォーク/サブエージェント4本の並行実行に分けて依頼したところ、うち1本が指示範囲（調査結果の報告のみ）を逸脱し、他フォークの結果を待たずにStep2〜4を単独実行してcommit・pushまで行った。次回以降、調査を並行フォークに分ける場合は「結果はレポートとして返すのみで、backlog.md/categories.md/xlsxへの反映・commit・pushは行わない」ことをプロンプトでより明確に指示するか、オーケストレーター（統括セッション）が全フォークの結果を集約してから自分でStep2〜4・commit・pushを行う運用を徹底すること。
+
+## 2026-12-22（いつものルーティーン）
+
+実行開始時、ローカル`main`参照がHEAD detachedかつ2026-12-21分のコミット2件（`2cf2695`・`f72f9d3`）が`origin/main`に未push（前回セッション終了時の持ち越し）という、12-20と同種の状態を検出。diffで内容確認の上`git checkout main && git merge --ff-only`したところ、push時点で既に`origin/main`側に同内容が反映済み（他経路で先にpushされていた）で「Everything up-to-date」。`knowledge/inbox/`（ChatGPT・NotebookLM由来）は今回もこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は未実施。
+
+前回12-21の教訓を踏まえ、Step1調査は4本のフォークに「調査結果はテキストで返すのみ、backlog.md/categories.md/xlsxの編集・git操作は一切禁止」と明示して依頼し、全フォークの完了を待ってからオーケストレーター（本セッション）がStep2〜4・commit・pushを一括実行した（問題なし）。
+
+**新規★候補（2件。categories.md・スキル活用一覧.xlsxに反映）**
+
+転職活動
+- ★[yanliudesign/offer-toolkit-skill](https://github.com/yanliudesign/offer-toolkit-skill)（2026-12-22調査、MIT確認済み・★598・fork63・80commits）：job-hunt→JD分析(Offer Strategy)→履歴書→行動面接(BQ)対策→複数オファー比較→年収交渉までを一気通貫でカバーする6サブスキル構成。既出のMadsLorentzen/ai-job-searchやsalary-negotiation単体ドラフトと異なり、BQ面接のストーリーバンク生成と複数テンプレート対応の履歴書添削を併せ持つ点が新規。README「6スキル/12テンプレート」とGitHub About欄「3スキル/11テンプレート」の記述不一致があり実装参考にする場合は要再確認。job-huntサブスキルが公開求人情報を探す機能を含むため導入時はスクレイピング規約確認が必要
+
+チームの業務効率
+- ★Claude Motion／Claude Data GA（2026-12-22調査、Anthropic公式、[Claude Motion changelog](https://claude.com/changelog/claude-motion-is-now-generally-available)（2026-12-17 GA）・[Claude Data changelog](https://claude.com/changelog/claude-data-generally-available)（2026-11-10 GA）、いずれもTeam/Enterpriseプラン対象）：Claude Motionはグラフ・テキスト・図形・画像をコードベースのアニメーションに変換、Claude Data（旧Claude Dashboards）はライブ共有ダッシュボード・認定クエリ等を備えたGA版データダッシュボード機能。既出のClaude Sheets/Whiteboards/Meetings・Artifactsアプリ化とは別の「診断結果を動画・ライブダッシュボードで見せる」納品物形態。スキル移植対象ではなく`dx-consulting-framework`/`spot-consulting-kit`の診断レポート納品形態のベンチマークとして記録
+
+**裏取り不足で★見送り（記録のみ、categories.md/xlsx反映なし）**
+- 転職活動：Palette Talent Skill（6ロールプロファイル型、GitHub本体・作者・ライセンス未確認のため要確認）
+- 個人の業務効率：`Doist/todoist-mcp`（Todoist社公式MCP、MITとの情報あり。ただしstar数505〜569・archived/deprecated説と後継`Doist/todoist-ai`への移行説で出典間に食い違いがあり、GitHub本体未直接確認のため次回以降要確認）
+- チームの業務効率：`ncklrs/startup-os-skills`のproposal-writer（RFP対応、既出のRFP系候補群と似た位置づけで独立性が薄く要追加確認）
+
+**既出候補の再確認・新情報なし（記録のみ）**
+- note・コンテンツ制作：humanizer系・stop-ai-slop-jp・natural-japanese・proofread-ja・antvis/chart-visualization-skills・SEO/GEO系・画像生成系・note pro MCPのいずれも新規性のある発見なし。`AgriciDaniel/claude-seo`（既出claude-blogと同一作者、別物か重複か未確認）のみ次回確認候補として記録
+- 個人の業務効率：マネーフォワード クラウド会計MCP・freee公式MCPは既出記録と一致、変化なし。`him0/freee-mcp`（第三者製・開発中）は既出公式MCPと重複のため見送り
+- チームの業務効率：kintone公式MCP・Backlog公式MCP等国内SaaS系は今回新発表なし。議事録→タスク化系のブログ複数件は既出`meeting-to-action`/`onewave-ai`(meeting-to-tasks)と概念重複
+
+ステータス：新規★候補2件（yanliudesign/offer-toolkit-skill、Claude Motion／Claude Data GA）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
