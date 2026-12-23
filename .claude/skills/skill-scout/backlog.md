@@ -1806,3 +1806,34 @@ note・コンテンツ制作：担当フォークが独自に調査した結果�
 ステータス：新規★候補2件（yanliudesign/offer-toolkit-skill、Claude Motion／Claude Data GA）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-23（いつものルーティーン）
+
+実行開始時、ローカル`main`参照がHEAD detached（2026-12-22分コミット`42cb990`時点）だったが、`git fetch`で確認したところ`origin/main`は既に`42cb990`まで進んでおり（前回セッションでpush済み）、持ち越し問題なし。`git checkout main && git merge --ff-only origin/main`で同期し作業開始。`knowledge/inbox/`（ChatGPT・NotebookLM由来）は今回もこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は未実施。
+
+前回12-21の教訓（並行フォークがStep2〜4・git操作まで単独実行してしまった件）を踏まえ、Step1調査は4本のフォークに「調査結果はテキストで返すのみ、backlog.md/categories.md/xlsxの編集・git操作は一切禁止」と明示して依頼し、全フォークの完了を待ってからオーケストレーター（本セッション）がStep2〜4・commit・pushを一括実行した（問題なし）。
+
+**新規★候補（3件。categories.md・スキル活用一覧.xlsxに反映）**
+
+note・コンテンツ制作
+- ★[Hao0321/claude-skill-social-post](https://github.com/Hao0321/claude-skill-social-post)（2026-12-23調査、MIT・GitHub本体確認済み・★949・fork200）：学習した自分の文体を元にSNS投稿文を計画・作成し確認後に投稿するワークフロー型スキル。既出の`sergebulaev/x-skills`より活発度が高く、`note-promoter`のSNS集客工程強化の実装参考候補。README/UIが繁体字中国語のため日本語への翻案が必要
+
+個人の業務効率
+- ★[atomchung/ccstory](https://github.com/atomchung/ccstory)（2026-12-23調査、MIT・GitHub本体確認済み・★43・PyPIで0.7.2まで継続更新中で活発）：Claude Code/Codex/Google Antigravity/Grok CLIのセッションログを読み、稼働時間・コスト・作業内容の週次サマリーをナラティブ（物語）形式で生成するPython CLI。重複セッションの時間二重計上を回避する設計あり。既出の`Suto-Michimasa/cc-session-tools`等が数値集計中心なのに対し「何をしていたか」を文章化する点が新規。`invoice-tax-prep`の工数記録・請求根拠づくりの実装参考候補として有望
+
+チームの業務効率
+- ★[w95/awesome-claude-corporate-skills](https://github.com/w95/awesome-claude-corporate-skills)（2026-12-23調査、MIT・GitHub本体確認済み・★379・2026-12-14最終コミットで活発）：経営・財務・人事・マーケ・営業・法務・調達・ドキュメント処理等14職種166個のSkill集（Claude Code/Cowork/API対応）。既出の`onewave-ai/claude-skills`/`wondelai/skills`と同系統だがカテゴリ網羅性が広く、調達カテゴリの`rfp-builder`・財務の`dd-meeting-prep`・法務の`meeting-briefing`等が既存backlogの「提案書・RFP対応スキル」候補群（未着手、2026-11-29記載）の実装参考として有望
+
+**既出候補の再確認・新情報あり（記録のみ、categories.md/xlsx反映なし）**
+- `freee/freee-mcp`公式（個人の業務効率／チームの業務効率の両フォークが独立に再確認）：リモート版（mcp.freee.co.jp/mcp）が2026年3月提供開始、対応範囲が会計・人事労務等6領域→12領域（確定申告・電子契約・開業・人事評価・サーベイ等）に拡大、654操作まで対応（既記録と近い数値）。既出`invoice-tax-prep`ドラフトの前提情報のアップデートとして記録に留め、ドラフト反映は次回以降に実施予定
+- マネーフォワード クラウド会計MCP：2026年9月24日時点でClaude Desktop/Claude WebがAPIキー認証に未対応という制約情報を新たに確認（公式サポートサイト直接確認）。`invoice-tax-prep`の前提に注意書きとして追記予定
+- `yoichiojima-2/consultant`（MIT・★67・2026-08-20最終コミットでやや停滞）：2026-12-19時点の既存判断（既出のMBB型フレームワーク系4件＋founder-playbook＋wondelai/skillsと同系統で新規性薄く見送り）を維持
+
+**裏取り不足・方針不一致で★見送り（記録のみ、categories.md/xlsx反映なし）**
+- 転職活動：`strelov1/freehire`（MIT・★4.1k、ATS横断クロール型求人検索MCP。活発だが日本の求人媒体非対応で日本語ユーザーへの適用性低いため見送り、参考記録のみcategories.mdに反映）、LoopCV Claude Skill/MCP（商用SaaS・ライセンス不明・日本語UIありだが対象求人ボードが海外中心）、`poferraz/career-ops`（既出Career-Ops(santifer)と同名の別アカウント発・低活性で新規性薄い）
+- note・コンテンツ制作：`highlystatic/seo`（star0・ライセンス記載なし・コミット2件の初期段階）、`amigoscode/skills`（star3・LinkedIn自動投稿機能がToS懸念）、`charlie947/social-media-skills`内youtube-thumbnail（★5000だがYouTube向けでnote直接適用薄い、プロンプト設計手法のみ参考）
+- 個人の業務効率：`cctimereporter`（npmのみでGitHub本体未確認・ライセンス不明のため保留）、`takuya0206/obsidian-mcp`（star3・2026年1月アーカイブ済みで活発性なし）
+
+ステータス：新規★候補3件（Hao0321/claude-skill-social-post、atomchung/ccstory、w95/awesome-claude-corporate-skills）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。freee-mcp／マネーフォワードMCPの仕様アップデートはinvoice-tax-prepドラフトへの反映を次回以降に実施予定。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
