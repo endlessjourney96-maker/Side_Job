@@ -63,7 +63,7 @@
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-18）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-23）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-24）
 
 ### 転職活動
 - ★[yanliudesign/offer-toolkit-skill](https://github.com/yanliudesign/offer-toolkit-skill)（2026-12-22調査、MIT確認済み・★598・fork63・80commits）：job-hunt→JD分析(Offer Strategy)→履歴書(複数テンプレート)→行動面接(BQ)対策→複数オファー比較→年収交渉までを一気通貫でカバーする6サブスキル構成。既出のMadsLorentzen/ai-job-search（求人収集〜結果記録の全工程型）やsalary-negotiation単体ドラフトとは異なり、BQ面接のストーリーバンク生成と複数テンプレート対応の履歴書添削を併せ持つ点が新規。README「6スキル/12テンプレート」とGitHub About欄「3スキル/11テンプレート」の記述が食い違っており実装時は要再確認。job-huntサブスキルに公開求人情報を探す機能が含まれるため、導入時はスクレイピング規約面の確認が必要
@@ -138,6 +138,7 @@
 - ⚠️[drillan/note-mcp](https://github.com/drillan/note-mcp)（2026-12-17調査、MIT・最終コミット2026-12-03）、[nanameru/note-article-skill](https://www.skills.sh)（skills.sh掲載、★1・install1）：いずれもPlaywrightでnote.comにブラウザログインし下書き作成〜自動公開までを行う非公式スキル/MCP。DISCLAIMER明記はあるが既存の「note自動投稿は規約上不採用」方針に該当するため不採用、記録のみ
 - ★[shinpr/mcp-image](https://github.com/shinpr/mcp-image)（2026-12-19調査、MIT・GitHub本体直接clone確認済み・★214・最終コミット2026-12-18で活発）：Gemini/OpenAI/BytePlus Seedreamに対応した画像生成・編集MCP。短いプロンプトを構図・照明等を補った詳細プロンプトに自動変換してから生成する点が特徴で、プロンプト作成用のAgent Skillも同梱。既存`note-thumbnail`（ブランドカラーのHTML/SVGカード生成）・`business-figures-ja`/`drawio-skill`（概念図・技術図解生成）はいずれも「図解」止まりで、記事に貼る写真・イラスト等の実写調/イラスト調画像そのものの生成は未カバー。`note-thumbnail`拡張の実装参考候補として記録
 - ★[Hao0321/claude-skill-social-post](https://github.com/Hao0321/claude-skill-social-post)（2026-12-23調査、MIT・GitHub本体確認済み・★949・fork200）：学習した自分の文体を元にSNS投稿文を計画・作成し、確認後に投稿するワークフロー型スキル。既出の`sergebulaev/x-skills`より活発度が高く、`note-promoter`のSNS集客工程強化の実装参考候補。README/UIが繁体字中国語のため日本語への翻案が必要
+- ★[AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)（2026-12-24調査、GitHub本体README直接確認済み・MIT・star数は出典間で23,675〜28,355と幅がある大規模プロジェクト、25サブスキル・18専門エージェント構成）：技術SEO監査・E-E-A-T・Schema.org・GEO(AI Overviews最適化)・ローカルSEO・ECまで対応するサイト全体のSEO監査特化スキル。`/seo content-brief`でキーワード・構成・内部リンク計画つきブリーフを生成、`/seo geo <url>`でAI検索最適化診断ができる。既出の同一作者`AgriciDaniel/claude-blog`（執筆・採点・編集カレンダー中心）とは「サイト全体を監査する」側という別物。`note-research`/`note-planner`のGEO/SEO工程強化の実装参考として有望
 
 ### チームの業務効率
 - ★Claude Motion／Claude Data GA（2026-12-22調査、Anthropic公式、[Claude Motion changelog](https://claude.com/changelog/claude-motion-is-now-generally-available)（2026-12-17 GA）・[Claude Data changelog](https://claude.com/changelog/claude-data-generally-available)（2026-11-10 GA）、いずれもTeam/Enterpriseプラン対象）：Claude Motionはグラフ・テキスト・図形・画像をコードベースのアニメーションに変換する機能（単語・数値・タイミングを後から編集可能）、Claude Data（旧Claude Dashboards）はライブ共有ダッシュボード・認定クエリ等を備えたGA版データダッシュボード機能。既出のClaude Sheets/Whiteboards/Meetings・Artifactsアプリ化とは別物で、「診断結果を動画・ライブダッシュボードで見せる」という新しい納品物形態。スキル移植対象ではなく`dx-consulting-framework`/`spot-consulting-kit`の診断レポート納品形態のベンチマークとして記録

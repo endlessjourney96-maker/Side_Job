@@ -1837,3 +1837,40 @@ note・コンテンツ制作
 ステータス：新規★候補3件（Hao0321/claude-skill-social-post、atomchung/ccstory、w95/awesome-claude-corporate-skills）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。freee-mcp／マネーフォワードMCPの仕様アップデートはinvoice-tax-prepドラフトへの反映を次回以降に実施予定。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-24（いつものルーティーン）
+
+実行開始時、`git status`はクリーン・`main`は`origin/main`と同期済みで持ち越し問題なし。`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施。
+
+前回までの教訓（並行フォークがStep2〜4・git操作まで単独実行してしまった件）を踏まえ、Step1調査は4本のフォークに「調査結果はテキストで返すのみ、backlog.md/categories.md/xlsxの編集・git操作は一切禁止」と明示して依頼し、全フォークの完了を待ってからオーケストレーター（本セッション）がStep2〜4・commit・pushを一括実行した（問題なし）。
+
+**新規★候補（1件。categories.md・スキル活用一覧.xlsxに反映）**
+
+note・コンテンツ制作
+- ★[AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)（2026-12-24調査、GitHub本体README直接確認済み・MIT・star数は出典間で23,675〜28,355と幅がある大規模プロジェクト、25サブスキル・18専門エージェント構成）：技術SEO監査・E-E-A-T・Schema.org・GEO(AI Overviews最適化)・ローカルSEO・ECまで対応するサイト全体のSEO監査特化スキル。`/seo content-brief`でキーワード・構成・内部リンク計画つきブリーフを生成、`/seo geo <url>`でAI検索最適化診断ができる。前回12-22時点では同一作者の`AgriciDaniel/claude-blog`（記事執筆＋採点＋編集カレンダー、既出）と「同一か重複か未確認」として次回確認候補に挙げていたが、今回README直接確認で「書く」側(`claude-blog`)と「サイト全体を監査する」側(`claude-seo`)の別物と判明したため★へ格上げ。`note-research`/`note-planner`のGEO/SEO工程強化の実装参考として有望
+
+**既出候補の再確認・判明事項（記録のみ、categories.md/xlsx反映なし）**
+- 上記`AgriciDaniel/claude-seo`自体が、2026-12-22記載「同一作者の別物か重複か未確認」の解消。
+
+**参考メモ・保留（記録のみ、重複調査回避のため。categories.md/xlsx反映なし）**
+
+転職活動：新規性のある有望候補は見つからず
+- `sickn33/agentic-awesome-skills`（MIT・skill本文はCC BY 4.0、★4.75万・2,687スキル収録の全ジャンル横断アグリゲータ）：interview-coach等を含むが個別スキルの出典・品質が不明瞭で転職特化の新規性は薄く見送り
+- CareerProof MCP（mcp.so掲載、商用SaaS・コード非公開・料金体系不明のため不採用）
+- `teebs4140/cowork-job-search`：Web検索では実在確認できず不採用
+- Ficilcom「Trial Job Change」MCP連携求人掲載：既出`Otame4 Work Skills`（Ficilcom社）と同一ベンダーの関連動向と見られ、独立候補ではなく既存記録の更新情報扱いが妥当（詳細未確認）
+
+個人の業務効率：新規性のある有望候補は見つからず
+- invoice-organizer系（`davila7/claude-code-templates`等複数リポジトリに散在）：既出`w95/awesome-claude-corporate-skills`と概念重複
+- 時間記録・日報系（`p-daily-report`/`work-logger`等）：既出`cc-session-tools`/`ccstory`/`daily-reflection`と概念重複
+- 受信箱仕分け系（`triage-inbox`/`email-check`等）：GitHub本体・ライセンス未確認、既出`Email Triage Commander`と概念重複
+- 弥生会計Next MCP：「2026年12月以降提供予定」のまま変化なし
+- Skills over MCPの一般提供拡大情報：二次報道のみで一次情報未確認
+
+チームの業務効率／AIコンサル：新規スキル候補は見つからず
+- Anthropic公式「ターミナルからのコネクタ追加」（2026-12-03発表）・「Claude Auto-Connect」GA（2026-12-01）：スキル移植対象ではないが`dx-consulting-framework`/`spot-consulting-kit`がクライアントにMCP導入・運用設計を説明する際のベンチマーク事例として記録
+- RFP/コンサル提案系（`mohitagw15856/pm-claude-skills`等）：2026-11-29記載の既出候補群と同一で新情報なし
+
+ステータス：新規★候補1件（AgriciDaniel/claude-seo）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
