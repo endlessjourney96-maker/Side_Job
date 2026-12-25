@@ -1873,4 +1873,31 @@ note・コンテンツ制作
 
 ステータス：新規★候補1件（AgriciDaniel/claude-seo）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
 
+## 2026-12-25（いつものルーティーン）
+
+実行開始時、`git status`はクリーン・`main`は`origin/main`と同期済みで持ち越し問題なし。`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施。
+
+前回までの教訓（並行フォークがStep2〜4・git操作まで単独実行してしまった件）を踏まえ、Step1調査は4本のフォークに「調査結果はテキストで返すのみ、backlog.md/categories.md/xlsxの編集・git操作は一切禁止」と明示して依頼し、全フォークの完了を待ってからオーケストレーター（本セッション）がStep2〜4・commit・pushを一括実行した（問題なし）。
+
+**新規★候補（1件。categories.md・スキル活用一覧.xlsxに反映）**
+
+個人の業務効率
+- ★[Harvest MCP公式コネクタ](https://claude.com/connectors/harvest-mcp)（2026-12-25調査、claude.comマーケットプレイス掲載・[Harvest公式サポート記事](https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP)でも案内あり）：世界的に使われる時間管理・請求書サービスHarvestの公式MCP。Claude上で工数記録・プロジェクト/予算確認・請求書ドラフト作成ができ、他人の工数は編集不可・削除時は確認を求める・請求書は下書きのまま人がレビューして送信という安全設計。既出の`cc-session-tools`/`daily-reflection`/`ccstory`（セッションログからの工数推定）とは異なり、工数記録と請求書発行を同一サービス内で一体化した公式連携という点が新規。ただし英語圏サービスで日本語UIなし・確定申告/インボイス制度対応は未確認のため日本語ユーザーへの適用性は限定的（`invoice-tax-prep`ドラフトの「海外ツール版」参考程度）。非公式の第三者製`ianaleck/harvest-mcp-server`とは別物のため混同注意
+
+**裏取り不足・方針不一致で★見送り（記録のみ、categories.md/xlsx反映なし）**
+- 転職活動：[FoundRole MCP](https://github.com/foundrole/jobs-mcp-proxy)（`@foundrole/ai-job-search-mcp`v1.1.9。ゴースト求人検出＋ビザスポンサー確認付き求人検索・応募パイプライン管理。既出`jobscope`と機能近接。ライセンス未確認のため次回以降確認待ち）、`agent-data/job-search`（MIT・star34、ただし求人データ取得元がLinkedIn Jobsスクレイピング相当で既存の規約懸念方針に抵触する可能性が高く不採用寄り）、`aradotso/trending-skills`内`career-ops-job-search`（既出`santifer/career-ops`の`npx skills`配布ラッパーに過ぎず独立候補ではない。skills.sh監査で「Security: HIGH risk」表記あり）
+- 個人の業務効率：`aktsmm/Agent-Skills`内`receipt-tax-ocr`（個人事業主向けレシートOCR、star27・fork5。ライセンス未確認、既出`kazukinagata/shinkoku`の`reading-receipt`サブスキルと機能重複の可能性があり保留）
+- note・コンテンツ制作：`geonwoo-jeong/japanese-humanizer`（GitHub本体未確認・star0・ライセンス記載なし、既出の`gonta223/humanizer-ja`/`nanaism/yomiyasu`/`coji/natural-japanese`と概念重複が強く独立候補とする裏付け薄い）、`infrasity-labs/dev-gtm-claude-skills`（MIT見込みだがLICENSE未直接確認、既出`AgriciDaniel/claude-seo`/SE Ranking SEO Skills/`geo-seo-claude`と機能重複大、開発者マーケティング寄りでnote適用性薄い）
+
+**既出候補の再確認・新情報あり（記録のみ、categories.md/xlsx反映なし）**
+- 転職活動：`Paramchoudhary/ResumeSkills`（既出ResumeSkillsと同一、MIT確認・★3.8k、全20スキル構成と判明）。Wantedly Hire MCP Server（2026-08-31提供開始、ウォンテッドリー公式だが採用企業側向けでHERP/LAPRAS（求職者向け）とは逆方向。`job-hunt-kit`対象外だが`dx-consulting-framework`の採用企業向けAI活用提案ネタとして参考）
+- チームの業務効率：Claude Whiteboardsが2026-12-17〜18にTeam/Enterprise限定ベータからFree〜Enterprise全プランへ拡大しGA化したとの第三者報道あり（Anthropic公式changelog未確認・未検証。backlog記載の「Claude Meetings／Whiteboards／Sheets」(2026-11-27記載)の前提アップデート候補として次回裏取り推奨）
+
+**新規性のある発見なし（記録のみ）**
+- 転職活動：新規★候補は見つからず（上記FoundRole MCP等は裏取り不足で見送り）
+- note・コンテンツ制作：新規★候補は見つからず
+- チームの業務効率／AIコンサルDX：新規★候補は見つからず。Slack公式「MCP and Skills Plugin」（2026-07-31、既出の「Slack公式MCP導入実践」と概念重複）、Atlassian Skills for Claude／Atlassian MCP（既出2026-12-04記載と同一事象の再確認）、`sruthir28/enterprise-ai-skills`等既出の経営コンサルフレームワーク系との重複多数、`aapersh/strategy-skills-for-claude`（コミット2件のみで活発性なし）、`aznatkoiny/zai-skills`内`consulting-frameworks`（GitHub本体・ライセンス未確認）はいずれも見送り
+
+ステータス：新規★候補1件（Harvest MCP公式コネクタ）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
+
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

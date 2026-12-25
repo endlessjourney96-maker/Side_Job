@@ -63,7 +63,7 @@
 
 ## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-18）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-24）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-25）
 
 ### 転職活動
 - ★[yanliudesign/offer-toolkit-skill](https://github.com/yanliudesign/offer-toolkit-skill)（2026-12-22調査、MIT確認済み・★598・fork63・80commits）：job-hunt→JD分析(Offer Strategy)→履歴書(複数テンプレート)→行動面接(BQ)対策→複数オファー比較→年収交渉までを一気通貫でカバーする6サブスキル構成。既出のMadsLorentzen/ai-job-search（求人収集〜結果記録の全工程型）やsalary-negotiation単体ドラフトとは異なり、BQ面接のストーリーバンク生成と複数テンプレート対応の履歴書添削を併せ持つ点が新規。README「6スキル/12テンプレート」とGitHub About欄「3スキル/11テンプレート」の記述が食い違っており実装時は要再確認。job-huntサブスキルに公開求人情報を探す機能が含まれるため、導入時はスクレイピング規約面の確認が必要
@@ -108,6 +108,7 @@
 - ★[atomchung/ccstory](https://github.com/atomchung/ccstory)（2026-12-23調査、MIT・GitHub本体確認済み・★43・PyPI 0.7.2まで継続更新で活発）：Claude Code/Codex/Google Antigravity/Grok CLIのセッションログから稼働時間・コスト・作業内容をナラティブ形式で週次サマリー生成するPython CLI。既出のcc-session-tools等が数値集計中心なのに対し「何をしていたか」を文章化する点が新規。`invoice-tax-prep`の工数記録・請求根拠づくりの実装参考候補
 - shinkoku（2026-12-03調査、[kazukinagata/shinkoku](https://claudemarketplaces.com/plugins/kazukinagata-shinkoku/shinkoku)）：日本の確定申告を帳簿管理→税額計算→e-Tax(国税庁 確定申告書等作成コーナー)への入力代行まで一気通貫で自動化するClaude Codeプラグイン（ブラウザ操作でe-Tax送信、マイナンバーカードQR認証の中断・再開対応）。`invoice-tax-prep`は請求書・経費準備（税務代理行為に踏み込まない前提）が中心だが、本件は提出まで踏み込む点で別物。Star数330〜372（出典間で差）、最終更新2026-03-21頃。**2026-12-04追記**：README本体でMITライセンスと確認できブロッカーは解消。ただし「提出まで自動化する範囲に踏み込むか」はライセンスではなくユーザー自身の方針判断（自分の申告であっても提出という後戻りしにくい行為をAIにどこまで委ねるか）のため、ドラフト化は引き続きユーザー確認待ちとする（詳細は`backlog.md`参照）
 - ★Misoca MCP連携（2026-12-06調査、弥生株式会社公式、[yayoi-kk.co.jp](https://www.yayoi-kk.co.jp/seikyusho/scene/mcp/)、2026-09-15より有料プラン向け提供開始）：Claude・Cursor・Notion AI等からMCP経由でMisocaの請求書を作成・検索・編集できる公式SaaS機能。Excel/Googleスプレッドシートの請求リストから一括生成も可能。個人事業主の請求書作成を直接自動化できる点が既存の会計系公式MCP（freee・マネーフォワード）と異なる新規性。`invoice-tax-prep`ドラフトに実装参考として反映済み
+- ★[Harvest MCP公式コネクタ](https://claude.com/connectors/harvest-mcp)（2026-12-25調査、claude.comマーケットプレイス掲載・[Harvest公式サポート記事](https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP)でも案内あり）：世界的に使われる時間管理・請求書サービスHarvestの公式MCP。Claude上で工数記録・プロジェクト/予算確認・請求書ドラフト作成ができ、他人の工数は編集不可・削除時は確認を求める・請求書は下書きのまま人がレビューして送信という安全設計。既出の`cc-session-tools`/`daily-reflection`/`ccstory`（セッションログからの工数推定）とは異なり、工数記録と請求書発行を同一サービス内で一体化した公式連携という点が新規。ただし英語圏サービスで日本語UIなし・確定申告/インボイス制度対応は未確認のため日本語ユーザーへの適用性は限定的（`invoice-tax-prep`ドラフトの「海外ツール版」参考程度）。非公式の第三者製`ianaleck/harvest-mcp-server`とは別物のため混同注意
 
 ### note・コンテンツ制作
 - ★[finelagusaz/proofread-ja](https://github.com/finelagusaz/proofread-ja)（2026-12-20調査、MIT・一部`references/jtf-style.md`のみCC BY 4.0・★8・最終コミット2026-12-14で活発）：JTF（日本翻訳連盟）日本語標準スタイルガイド準拠の校正を行う`proofread-ja`（誤字脱字・表記揺れ・文法）と、小説/ブログ/技術文書/ビジネス等モード別に推敲する`refine-ja`の2スキル構成。既出のstop-ai-slop-jp／yomiyasu／natural-japanese／humanizer-ja（いずれもAI臭除去・文体修正が主眼）と異なり、業界標準スタイルガイド準拠という切り口が新規。`note-editor`の校正工程強化の実装候補。取り込む場合は一部ファイルがCC BY 4.0である点に留意
