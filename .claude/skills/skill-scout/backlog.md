@@ -1901,3 +1901,37 @@ note・コンテンツ制作
 ステータス：新規★候補1件（Harvest MCP公式コネクタ）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-26（いつものルーティーン）
+
+実行開始時、ローカル`main`参照がHEAD detached（2026-12-25分コミット`c83671f`時点）だったが、`git fetch`で確認したところ`origin/main`も同じ`c83671f`で持ち越し問題なし。`git checkout main && git merge --ff-only origin/main`で同期し作業開始。`knowledge/inbox/`（ChatGPT・NotebookLM由来）は今回もこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は未実施。
+
+前回までの教訓（並行フォークがStep2〜4・git操作まで単独実行してしまった件）を踏まえ、Step1調査は4本のフォークに「調査結果はテキストで返すのみ、backlog.md/categories.md/xlsxの編集・git操作は一切禁止」と明示して依頼し、全フォークの完了を待ってからオーケストレーター（本セッション）がStep2〜4・commit・pushを一括実行した（問題なし）。
+
+**新規★候補（4件。categories.md・スキル活用一覧.xlsxに反映）**
+
+転職活動
+- ★[pedrambuilds/job-search-skill](https://github.com/pedrambuilds/job-search-skill)（2026-12-26調査、GitHub本体をclone・LICENSEファイル直接確認済み・MIT・★24・fork11・2026-12-14公開/最終コミット）：求人探索→適合度採点→求人別の履歴書・カバーレター作成→応募フォーム入力→応募トラッキング→フォローアップ→面接想定問答→模擬面接採点→給与交渉文例まで一気通貫で行う15サブスキル構成。既出の一気通貫型候補（offer-toolkit-skill／Otame4／ResumeSkills等）と似た規模だが「Nothing is sent until you say yes」を掲げ、応募送信は必ず直前で停止しユーザー承認が必須という安全設計を明文化している点が新規。求人取得も企業採用ページ・Greenhouse/Lever/Ashby/SmartRecruiters等の公開求人限定で、Indeed/LinkedIn/Glassdoorのスクレイピングやログイン代行・パスワード入力・CAPTCHA突破を明示的に対象外としており、既存の「求人スクレイピング系は不採用」方針と最も整合する一気通貫型という位置づけ
+
+個人の業務効率
+- ★Toggl公式MCPサーバー（[app.toggl.com/mcp](https://app.toggl.com/mcp)、2026-12-26調査、Toggl Track社公式プロダクトページ「Toggl MCP is Now in The Claude Directory」で確認。一次情報の掲載日は直接確認できず検索結果からの推定）：APIトークン不要でサインインのみで利用できるリモートMCP（npm `@togglhq/mcp`）。タスク・プロジェクト・工数(time entries)の作成/更新/開始・停止にClaudeから対応。既出のHarvest MCP公式コネクタ（2026-12-25記載）と同系統のホスト型公式工数管理MCPだが、Toggl Trackという別の主要工数管理ツールの公式MCPは未収録だった。`invoice-tax-prep`/`gig-work-kit`の工数記録自動化の選択肢として有望。SaaSホスト型のためライセンス確認は不可（Harvest同様の扱い）、日本語対応状況は未確認
+
+note・コンテンツ制作
+- ★[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)（2026-12-26調査、GitHub本体をclone・LICENSEファイル直接確認済み・MIT・Trendshift掲載・CI稼働中で当日(2026-12-26)にもコミットがあり活発。star数はREADMEバッジ表示のみでGitHub APIに到達できず数値確認は不可）：ブランドカラー・フォントを自動反映し、エディトリアル品質のダイアグラム（HTML+SVG単一ファイル）を生成するAgent Skill。54種類の図解タイプに対応し、drawio/Mermaid/Excalidraw/PlantUMLからのインポートにも対応。既出の図解系候補（`Agents365-ai/drawio-skill`／`yuukiishikawa/business-figures-ja`／`antvis/chart-visualization-skills`）より「自サイトの配色・フォントを読み取って反映する」エディトリアル指向が強く、`note-thumbnail`拡張の実装候補として新規性あり。同時に発見した`tt-a1i/archify`（Apache-2.0/MIT二重ライセンス・GitHub本体clone確認済み・当日コミットあり活発）はソフトウェアアーキテクチャ図解寄りで note 適用性が一段落ちるため、参考メモ止まりとした（下記参照）
+
+チームの業務効率／AIコンサルティング・DX
+- ★Sansan MCPサーバー（2026-12-26調査、Sansan公式、[webtan.impress.co.jp](https://webtan.impress.co.jp/n/2025/11/25/51730)・[PR TIMES](https://prtimes.jp/main/html/rd/p/000000821.000049627.html)で確認、2025-11-21発表・2026-04にContract One向け拡張）：Microsoft CopilotやClaude等から名刺・ビジネスデータベースを直接検索・分析できる企業向け公式MCP。契約管理クラウド「Contract One」向け拡張では審査時間を約40%削減した社内実績が紹介されている。既出のSalesNow MCPサーバー（企業データベース系、2026-12-21/26記載）とは異なる「名刺・契約データ」という切り口で、`dx-consulting-framework`/`research-kit`の企業研究・営業リード調査、クライアント提案ネタとして新規性あり。エンタープライズ商材のため公開GitHubリポジトリはなくライセンス確認は不可（SaaSコネクタのためHarvest/Toggl同様の扱い）、個人副業での直接利用は限定的
+
+**参考メモ・保留（記録のみ、重複調査回避のため。categories.md/xlsx反映なし）**
+- 転職活動：Wantedly Hire MCP Server（ウォンテッドリー公式、2026-08-31提供開始）・Greenhouse公式Claudeコネクタ（claude.com marketplace掲載）はいずれも採用企業側向けBtoBツールで求職者本人向けではないため`job-hunt-kit`の対象外（`dx-consulting-framework`の採用企業向け提案ネタとして参考）。OneWave-AI/claude-skills・curiositech/some_claude_skills内の`job-application-optimizer`は既出候補（amanattar/resume-tailoring-skill等）と機能重複。engineer-drill（個人ブログ発信スキル）はリポジトリ・ライセンス未確認で裏付け不足
+- 個人の業務効率：`eugeniughelbur/obsidian-second-brain`（MIT・★5.8k超、マルチAIエージェント横断の永続記憶ツール）は既出のObsidian公式スキルより高機能だが非公式サードパーティ製かつ最終更新日未確認のため保留。SuperIntern×Harvest連携（会議録→工数記録の自動化、商用SaaS）、`yone-k/zaim-api-mcp`（個人家計簿Zaim連携、裏付け不足）、`him0/freee-mcp`（コミュニティ版、公式freee-mcpと命名が紛らわしいが機能重複で独立候補とはしない）
+- note・コンテンツ制作：`tt-a1i/archify`（上記参照、参考メモ）、`Trejon-888/claude-creatives`（SNSカルーセル生成、star14・裏付け薄い）、`Mnilax/infographic-skill`（MIT・star2、小規模）、note自動投稿系の新規発見（`goodnasubi/note-mcp`／`Beehtrix/note-mcp`等）は既出の不採用方針（note.com利用規約違反懸念）に該当するため記録のみ
+- チームの業務効率：`carnot-tech/consulting-pptx-skill`（★約1,700と活発だが**PolyForm Noncommercial License 1.0.0**で商用・副業利用には別途商用ライセンスが必要、かつ既出の経営コンサルフレームワーク系・consulting-deckと機能重複が強いため保留）、`paulmona/pm`（star0・ライセンス記載なしで裏付け不足）、`TomoyaGoto/smarthr_mcp_server`（非公式SmartHR連携、star0・コミット1件で成熟度不足）
+
+**既出候補の再確認・新情報あり（記録のみ、categories.md/xlsx反映なし）**
+- マネーフォワード クラウド会計MCP：2026年9月24日よりAPIキー認証に対応開始（1回の認証で複数事業者を操作可能）。ただしClaude Desktop/Claude Webは引き続きこの認証方式に未対応とされ、既出の「APIキー認証未対応の制約あり」という課題は部分的な解消にとどまる。`invoice-tax-prep`ドラフトへの反映は次回以降に実施予定
+- freee公式MCPサーバー：個人の業務効率／チームの業務効率の両フォークが独立に言及（GitHub本体`freee/freee-mcp`・Apache-2.0・★537）。既出の「freee公式MCP（リモート版、12領域対応に拡大）」と同一のため新規候補としては扱わず、ライセンス（Apache-2.0）・star数（537）の裏付け情報として記録
+
+ステータス：新規★候補4件（pedrambuilds/job-search-skill、Toggl公式MCPサーバー、cathrynlavery/diagram-design、Sansan MCPサーバー）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。ドラフト作成（Step3）は、今回の新規★候補4件がいずれも「既存スキルの拡張候補」であり単独の新規スキルとして切り出すほどの独立性がまだ無いため見送り（前日までと同様の判断）。
