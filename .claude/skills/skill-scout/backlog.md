@@ -1934,4 +1934,26 @@ note・コンテンツ制作
 
 ステータス：新規★候補4件（pedrambuilds/job-search-skill、Toggl公式MCPサーバー、cathrynlavery/diagram-design、Sansan MCPサーバー）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
 
-**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。ドラフト作成（Step3）は、今回の新規★候補4件がいずれも「既存スキルの拡張候補」であり単独の新規スキルとして切り出すほどの独立性がまだ無いため見送り（前日までと同様の判断）。
+## 2026-12-27（いつものルーティーン）
+
+`git checkout main && git merge --ff-only origin/main`で同期（ローカルHEADがdetachedのまま前回コミット`bb61846`を指していたため）。`knowledge/inbox/`（ChatGPT・NotebookLM由来）は今回もこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は未実施。
+
+前回同様、Step1調査は4本のフォーク（転職活動／個人の業務効率／note・コンテンツ制作／チームの業務効率）に「調査結果はテキストで返すのみ、ファイル編集・git操作は一切禁止」と明示して依頼し、全フォーク完了後にオーケストレーター（本セッション）がStep2〜4・commit・pushを一括実行した。
+
+**新規★候補（2件。categories.md・スキル活用一覧.xlsxに反映）**
+
+個人の業務効率
+- ★[makz81/spendlog](https://github.com/makz81/spendlog)（2026-12-27調査、GitHub本体でMITライセンス直接確認済み・npm `spendlog-mcp`・README記載ツール数は38〜43件とソースにより揺れあり・npm週間DL約40件と採用実績は極小）：個人事業主・フリーランス向けの支出管理・予算管理・請求書作成MCPサーバー。データはローカルSQLite保持、PDF請求書・CSV/DATEV出力に対応。既出のMisoca/Harvest/Toggl等のSaaSホスト型と異なり完全ローカル・OSSでMITライセンス確認済みという新規性があるが、採用実績が薄く（週DL約40・star数不明）メンテナンス継続性は未知数。`invoice-tax-prep`ドラフトの実装参考候補として記録、即ドラフト反映は次回以降の検討待ち
+
+チームの業務効率
+- ★[mediiiiium/mcp-jp](https://github.com/mediiiiium/mcp-jp)（2026-12-27調査、GitHub本体をclone・LICENSEファイル直接確認済み・MIT・Awesome MCP Servers掲載）：公式MCPが存在しない日本のSMB向けSaaS（KING OF TIME・SmartHR・カオナビ・CYDAS・Mazrica Sales・invox・スマレジ・ジョブカン経費精算/ワークフロー・BASE・クラウドサイン・HERP Hire・Talentio・LINE WORKS・board・HRMOS勤怠・Misoca・MakeLeaps・NotePM・Re:lation・KARTE・AKASHI・Yappli CRM・PAY.JP等30以上）に独自実装したコネクタのモノレポ（各コネクタは独立pipパッケージ）。既出の単一ベンダー公式MCP（Chatwork／Backlog／kintone／Garoon等）とは異なり、公式MCPが無い中小企業向けSaaSの隙間を広く埋める点が新規。`dx-consulting-framework`/`pm-ai-kit`の国内SME向けツール連携提案ネタとして有望。ただし2026-10-27から保守モード（新規コネクタ追加停止、既存バグ修正のみ）で、ほぼ全コネクタが「実アカウントでの動作未確認」と明記されており、導入前に個別の動作検証が必須。star数は確認できず
+
+**参考メモ・保留（記録のみ、重複調査回避のため。categories.md/xlsx反映なし）**
+- 転職活動：新規★候補なし。Claude公式マーケットプレイスの求人系コネクタ拡大（ZipRecruiter・Snagajob・LinkedIn Hiring Pro・Greenhouse）はいずれも採用企業側向け/米国時給労働市場特化で`job-hunt-kit`の対象外。jobctl（DmytroRybka、MIT・★0）は既出のjob-search-tracker-skill等と機能重複し不採用。LeoYeAI/openclaw-master-skills内job-hunt-tracker・Gsync/jobsync・mcp-job-tracker（developermaroof）は第三者集計サイト経由でしかライセンス・star数を確認できず裏付け不足で見送り
+- 個人の業務効率：「invoice」という別のMCPサーバー（クライアント管理・請求書作成・入金管理）が検索結果に出現したがリポジトリURL・ライセンスとも特定できず裏付け不足のため記録のみ
+- note・コンテンツ制作：新規★候補なし。`infrasity-labs/dev-gtm-claude-skills`（MIT・第三者サイト確認のみ、star数は208〜262と出典間で不一致）は既出のAgriciDaniel/claude-seo・SE Ranking SEO Skills・geo-seo-claudeと機能重複。`@openclaw/note-writer`（mcpmarket／agentskill.sh掲載）はnote.com自動投稿＋画像生成を謳うがライセンス不明・GitHub本体未確認・セキュリティ監査で問題指摘ありのため既存の「note自動投稿系は不採用」方針により不採用
+- チームの業務効率：gBizINFO（経産省公式API）を使ったMCPサーバー群（hirofumitorato/japan-biz-mcp、koizumikento/gbizinfo-mcp等）は無料の政府公式企業データという切り口は新規だが複数の小規模実装が乱立しライセンス・star数とも確認できず裏付け不足のため★は付けず記録のみ。ENECHANGE社のSlackボット「Collmbo」へのMCP外部ツール連携追加は自社Slackボット拡張でありSME向け汎用コネクタではないため対象外
+
+ステータス：新規★候補2件（makz81/spendlog、mediiiiium/mcp-jp）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。今回はいずれもドラフト昇格に値するほどの新規性・実績ではないため、Step3のドラフト新規作成は見送り。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
