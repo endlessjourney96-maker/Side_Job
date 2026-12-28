@@ -1957,3 +1957,31 @@ note・コンテンツ制作
 ステータス：新規★候補2件（makz81/spendlog、mediiiiium/mcp-jp）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。今回はいずれもドラフト昇格に値するほどの新規性・実績ではないため、Step3のドラフト新規作成は見送り。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-28（いつものルーティーン）
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施。前回・前々回と同様、Step1調査は4本のフォーク（転職活動／個人の業務効率／note・コンテンツ制作／チームの業務効率）に「調査結果はテキストで返すのみ、ファイル編集・git操作は一切禁止」と明示して依頼し、各フォークが既存候補との重複を`backlog.md`へのGrepで確認したうえで報告、オーケストレーター（本セッション）がStep2〜4・commit・pushを実施した。
+
+**新規★候補（6件。categories.md・スキル活用一覧.xlsxに反映）**
+
+転職活動
+- ★[Parcel](https://claude.com/marketplace/plugins/parcel)（2026-12-28調査、Anthropic verified認定マーケットプレイスプラグイン・GitHubソース未特定のためライセンス未確認、開発者Simon Ho）：保存した経歴プロフィールと求人情報から、求人比較・履歴書/カバーレターのカスタマイズ・面接準備を行う公式プラグイン。応募代行・スクレイピングを行わず「整理・下ごしらえ」特化という設計が既存のjob-search系候補より安全側に倒れている点で新規
+- ★[Kate the Career Coach](https://claudeskills.info/plugins/anthropics/claude-plugins-community/kate-the-career-coach/)（2026-12-28調査、`anthropics/claude-plugins-community`配下のAnthropic公式コミュニティマーケットプレイス・ライセンス未確認）：VP以上のエグゼクティブ転職者向けに、プロフィール構築→Fit Tier判定（Strong Fit/Positioning Play/Uphill Battle）→ギャップ分析を行う。既存候補は一般職向けが中心でエグゼクティブ層特化は未出。Anthropic自身のコミュニティリポジトリ収録という点も新規
+- ⚠️[openings-mcp](https://www.mdskills.ai/mcp-servers/openings-mcp)（2026-12-28調査、GitHub`amikai/openings-mcp`・star約69(2026-07時点スナップショット・要再確認)・ライセンス未確認・Go製）：マイナビ転職・104・LinkedIn・Indeed等を横断検索する求人ボードMCPで、日本の求人サイトを対象に含む点が既存候補（英語圏中心）と異なり新規性はあるが、配布元自身が「各サイトの公開エンドポイントを叩く仕組みのためスクレイピング的グレーゾーンに注意」と明記しており、導入は要注意扱い（★は付けず記録のみ）
+- ⚠️[job-apply-plugin](https://neonwatty.github.io/job-apply-plugin/)（2026-12-28調査、GitHub`neonwatty/job-apply-plugin`・MIT・star数はアグリゲータ間で17〜100とばらつき）：Claude in Chrome MCP経由でLinkedIn Easy Apply/Greenhouse/Ashby/Lever/Rippling/Workdayへの応募フォーム入力を自動化。送信前に人間確認を挟む設計だが、LinkedIn Easy Apply等の自動入力は既存の「応募代行・スクレイピング系は規約懸念で不採用」方針に該当するため不採用（記録のみ）。LoopCV（第三者レビューで評価割れ・自動応募は規約グレー）も同様の理由で不採用
+- （参考メモ）ZipRecruiter/Snagajob/DiceのClaude公式コネクタ追加を確認したが、2026-12-27時点の既存メモ通り採用企業側向け・米国時給労働市場特化のため求職者本人向けの`job-hunt-kit`対象外の判断を維持。Dice（技術職特化）のみ求職者向け読み取り機能の可能性があるが出典間で情報が錯綜しており今回は見送り、次回以降に再確認
+
+個人の業務効率
+- ★[TrackingTime MCP Server](https://github.com/TrackingTime/mcp)（2026-12-28調査、GitHub本体直接確認済み・ライセンス記載なし＝未確認・★0/Issue0・最終push 2026-11-13、時間管理SaaS「TrackingTime」公式のリモートMCP）：OAuth 2.1対応、Free Planでも利用可。タイマー開始/停止・タイムシートに加え、休暇申請・経費記録・リテイナー残高管理・請求書送信までを1つのMCPでカバーする点が、既出のToggl公式MCP（時間記録のみ）やHarvest公式コネクタとの機能差分。ただしstar0・ライセンス不明で実績は未知数のため継続確認が必要
+- `mohitagw15856/pm-claude-skills`のinvoice-generator等個人事業主向け事務処理スキル（2026-12-28再調査、MIT・★1,742/fork321・最終push当日で非常に活発）：既存backlog（チームの業務効率「提案書・RFP対応スキル」欄）で同リポジトリのconsulting-proposal機能を記録済みだが、同リポジトリには請求書作成等フリーランス事務系スキルも含まれることを確認。既出リポジトリの別機能のため新規★候補としては追加せず、`invoice-tax-prep`ドラフトの実装参考メモに留める
+
+note・コンテンツ制作
+- ★[lyndonkl/claude](https://github.com/lyndonkl/claude)（advisory-editスキル、2026-12-28調査、MIT・★221・GitHub本体確認済み）：文章構成・文法誤りの指摘や言い換え候補の提案は行うが、ユーザーが明示的に依頼しない限り原文を書き換えない「advisory-only」設計。既出のhumanizer／no-ai-slop／yomiyasu／stop-ai-slop-jp／proofread-ja／writing-style-skillはいずれも検出→書き換え型だが、本スキルは逆に「提案はするが勝手に直さない」安全重視のインタラクションパターンを採る点が新規。即戦力というより`note-editor`の将来的な「著者の意図を壊さない提案モード」を検討する際の設計参考
+
+チームの業務効率
+- ★[Asana／monday.com／Linear公式コネクタ](https://claude.com/marketplace/plugins/asana-connector)（2026-12-28調査、各社提供・Anthropic Verified・2025年11月掲載・サインイン要・非OSSのためライセンス適用外）：Asanaは Work Graphの検索・タスク/プロジェクト/ゴール作成更新（ツール15〜30+）、monday.comはボード操作に加え会議内容からのタスク自動作成・SLA監視・遅延リスク検出（ツール33個、エンドポイント`mcp.monday.com/mcp`）、Linearは課題・プロジェクト・チームワークフロー管理（Auto-connect対応）。既出は国内SME向け（Backlog/kintone/Chatwork等）中心でグローバル主要PMツール3社の公式コネクタは未カバーだった。monday.comの「ワークフロー自動構築・遅延リスク検出」は`pm-ai-kit`の進捗報告・リスク洗い出し拡張の実装参考として特に有望
+- ★Unified Claude（Team/Enterpriseプラン一般提供・デフォルト有効化）（2026-12-28調査、Anthropic公式changelog、GA 2026-11-12・2026-12-01からデフォルト有効）：チャットとClaude Coworkの統合により、コード実行・ファイル操作が必要になった時点でクラウド上に処理が継続する仕組み。スキル移植対象ではないが`dx-consulting-framework`/`pm-ai-kit`のクライアント提案ネタ・ベンチマークとして記録
+
+ステータス：新規★候補6件（Parcel・Kate the Career Coach・TrackingTime・lyndonkl/claude・Asana/monday.com/Linear公式コネクタ・Unified Claude）を`categories.md`・`スキル活用一覧.xlsx`に反映（Asana/monday.com/Linearは3件まとめて1行）。⚠️2件（openings-mcp、job-apply-plugin）は規約・品質面の懸念があるため★を付けず記録のみ。既存ドラフト6件は変更なし（本採用はユーザー確認待ち）。今回の候補は大半が公式コネクタ・プラットフォーム更新でありSKILL.mdドラフト化になじまないため、Step3のドラフト新規作成は見送り。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
