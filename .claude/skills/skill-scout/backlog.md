@@ -1985,3 +1985,18 @@ note・コンテンツ制作
 ステータス：新規★候補6件（Parcel・Kate the Career Coach・TrackingTime・lyndonkl/claude・Asana/monday.com/Linear公式コネクタ・Unified Claude）を`categories.md`・`スキル活用一覧.xlsx`に反映（Asana/monday.com/Linearは3件まとめて1行）。⚠️2件（openings-mcp、job-apply-plugin）は規約・品質面の懸念があるため★を付けず記録のみ。既存ドラフト6件は変更なし（本採用はユーザー確認待ち）。今回の候補は大半が公式コネクタ・プラットフォーム更新でありSKILL.mdドラフト化になじまないため、Step3のドラフト新規作成は見送り。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2026-12-29（いつものルーティーン）
+
+`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施。前回までと同様、Step1調査は4本のフォーク（転職活動／個人の業務効率／note・コンテンツ制作／チームの業務効率）に「調査結果はテキストで返すのみ、ファイル編集・git操作は一切禁止」と明示して依頼し、各フォークが`categories.md`の既出候補一覧を踏まえて重複除外したうえで報告、オーケストレーター（本セッション）がStep2〜4・commit・pushを実施した。
+
+**新規★候補：0件**（4カテゴリすべて）。`categories.md`・`スキル活用一覧.xlsx`への反映なし。
+
+- 転職活動：`career-compass-mcp`（npm掲載、MITバッジ表示だがGitHub本体未特定でライセンス未確認）・Career Fit Coach（mcpmarket掲載のみで実在性裏付け薄い）を確認したが、出典の薄さ・既出候補との機能重複により★なし
+- 個人の業務効率：FreelanceOS（sohlin2/freelance-os、コーチングスキル部分はMITだがMCPサーバー本体37ツールは非OSS・サブスク課金のハイブリッド構成と判明、既出のspendlog等と機能重複のため★なし）、Frihet MCP（スペイン語圏フリーランサー向けで対象外）、複数のObsidian非公式セカンドブレイン系（既出の公式`obsidianmd/obsidian-skills`と重複・ライセンス未確認）を確認したが新規候補なし
+- note・コンテンツ制作：`codebdy/claude-seo`（既出AgriciDaniel/claude-seoの単純フォーク）、`geonwoo-jeong/japanese-humanizer`（既出gonta223/humanizer-jaと同系統・star0・ライセンス未確認）等を確認したが実質的な新規性なし
+- チームの業務効率：既出候補の時期違い情報（Skills over MCPのGA時期に関する出典間の食い違い、Claude Cowork組織管理機能拡充は2026年4〜6月頃の発表で既存記録と重複）のみで新規候補なし
+
+既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。Step3のドラフト新規作成は該当候補が無いため見送り。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
