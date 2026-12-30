@@ -1999,4 +1999,31 @@ note・コンテンツ制作
 
 既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。Step3のドラフト新規作成は該当候補が無いため見送り。
 
+## 2026-12-30（いつものルーティーン）
+
+`git status`は実行開始時クリーン、ローカル`main`はHEAD detachedだったが`origin/main`と同一コミットのため`git checkout main && git merge --ff-only origin/main`で同期し作業開始。`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施。
+
+前回までと同様、Step1調査は4本のフォーク（転職活動／個人の業務効率／note・コンテンツ制作／チームの業務効率）に「調査結果はテキストで返すのみ、ファイル編集・git操作は一切禁止」と明示して依頼し、各フォークが`backlog.md`の既出候補一覧を踏まえて重複除外したうえで報告、オーケストレーター（本セッション）がStep2〜4・commit・pushを実施した。転職活動フォークの初回応答が要旨のみで本文を欠いていたため、`SendMessage`で本文の再送を依頼し取得した。
+
+**新規★候補（3件。categories.md・スキル活用一覧.xlsxに反映）**
+
+転職活動
+- ★[job-hunt-skills](https://claudeskills.info/plugins/anthropics/claude-plugins-community/job-hunt-skills/)（2026-12-30調査、Anthropic公式コミュニティマーケットプレイス`anthropics/claude-plugins-community`配下・GitHub本体未直接確認のためライセンス未確認・第三者ミラー経由でstar数317〜324と表記揺れ）：`get-started`スキルで初期セットアップする一般的な求職者向けのスキル・プロンプト・テンプレート集。既出の同マーケットプレイス内「Kate the Career Coach」（VP以上のエグゼクティブ転職者特化）とは異なり、一般層向けパッケージという点で新規性あり。GitHub本体でのライセンス直接確認ができていないため、取り込み判断前に要確認
+
+個人の業務効率
+- ★[AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian)（2026-12-30調査、MIT・raw.githubusercontent.com経由でLICENSE/README直接確認済み・15スキル+3エージェント構成、Claude Code/Codex/Cursor等対応）：Obsidian vaultを「AIセカンドブレイン」化するスキル集。資料・メモ・承認済みWeb調査を安全なトランザクションでリンク付きMarkdownノートに自動整理し知識グラフを育てる。同一作者の`claude-blog`/`claude-seo`（既出）の第3弾。既出の公式`obsidianmd/obsidian-skills`（vault操作CLI群のみ）や保留中の`eugeniughelbur/obsidian-second-brain`（裏付け未確認）と異なり「取り込み→リンク→検索→vault健全性チェック→リサーチ」まで一気通貫の体系を持つ点が新規。star数は第三者集計で約1万と出典複数だがGitHub API未到達のため数値は未確認。個人の知識管理（企業研究・note記事ネタのストック、`knowledge/user-profile.md`運用の発展形）の実装参考候補
+
+チームの業務効率
+- ★ClickUp公式コネクタ（[claude.com/marketplace/connectors/clickup](https://claude.com/marketplace/connectors/clickup)、2026-12-30調査、Anthropic verified marketplace掲載）：タスク・ドキュメント・チャットを自然言語で検索・作成・更新できる公式コネクタ。既出のAsana／monday.com／Linear公式コネクタ（2026-12-28記載）はグローバル主要PMツール3社だったが、ClickUpはそれらと並ぶ主要PMツールでありながら未収録だった。非OSSコネクタのためライセンス適用外・サインイン必須。`pm-ai-kit`のタスク管理・進捗報告連携の提案ネタとして有望
+
+**参考メモ・保留（記録のみ、重複調査回避のため。categories.md/xlsx反映なし）**
+- 転職活動：Recruiter BFF（[claude.com/marketplace/plugins/recruiter-bff](https://claude.com/marketplace/plugins/recruiter-bff)、claude.com公式マーケットプレイス・ライセンス未確認）：求人票を貼ると適合度評価・必須要件照合・応募可否判定を返す「応募前フィット判定」特化スキル。既出の`job-posting-fit-score`ドラフト（Career-Ops由来）・Parcelと概念が近く独自性はやや薄いため★見送り。`gooseworks-ai/goose-skills`のjob-search（MIT・★約1,074）は同リポジトリ内に`linkedin-job-scraper`が同梱され既存の「スクレイピング系は不採用」方針に抵触する懸念ありのため不採用。`varunr89/resume-tailoring-skill`（MIT確認済み）は既出のamanattar/resume-tailoring-skill・xungirl/jd-resume-tailorと概念重複が強く見送り
+- 個人の業務効率：dev.to「freelance admin」系スキル3件（有償$19〜$29、GitHub本体・ライセンス非公開）、`sqlite-notes`（CC-BY-SA-4.0で非MIT）、`knowledge-ops`（親リポジトリの星数流用で個別評価不可）はいずれも裏付け不足・ライセンス不適合で見送り
+- note・コンテンツ制作：新規★候補なし。humanizer系の新規リポジトリ複数（aihxp/humanizer等）はいずれも既出候補と概念重複。`mohitagw15856/pm-claude-skills`のThumbnail Creator（Gemini API必須）、SEO/GEO系新規リポジトリ複数も既出候補と重複。`AutomateLab-tech/publishing-skills`（Ghost CMS向け、★約5）は対象CMSがGhostでnote適用性が薄く見送り
+- チームの業務効率：Atlassian Rovo MCPは既出（2026-12-04記載）の再確認のみで新情報なし。議事録→タスク化系の個別ブログ記事（Classmethod社等）はOSSスキルリポジトリとしての独立性が薄く既出`meeting-to-action`/`onewave-ai`(meeting-to-tasks)と概念重複
+
+ステータス：新規★候補3件（job-hunt-skills、AgriciDaniel/claude-obsidian、ClickUp公式コネクタ）を`categories.md`・`スキル活用一覧.xlsx`に反映。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。今回の候補は実装コード移植よりマーケットプレイス掲載・参考記録が中心のため、Step3のドラフト新規作成は見送り。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
