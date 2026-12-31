@@ -2026,4 +2026,27 @@ note・コンテンツ制作
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
 
+## 2026-12-31（いつものルーティーン）
+
+`git status`は実行開始時クリーンだったがローカル`main`がHEAD detached（`origin/main`と同一コミット）だったため、`git fetch`→`git checkout main`→`git merge --ff-only origin/main`で同期してから作業開始。`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施。
+
+前回までと同様、Step1調査は4本のフォーク（転職活動／個人の業務効率／note・コンテンツ制作／チームの業務効率）に「調査結果はテキストで返すのみ、ファイル編集・git操作は一切禁止」と明示して依頼し、各フォークが`categories.md`の既出候補一覧を踏まえて重複除外したうえで報告、オーケストレーター（本セッション）がStep2〜4・commit・pushを実施した。
+
+**新規★候補（3件。categories.md・スキル活用一覧.xlsxに反映）**
+
+個人の業務効率
+- ★[Claude Personal Finance](https://techcrunch.com/2026/11/05/Claude-can-now-analyze-your-spending-with-its-new-personal-finance-tool/)（2026-12-31調査、Anthropic公式、2026-11-05発表、Plaid経由で銀行・クレジットカード口座を連携し支出分析ができる機能。米国Pro/Max/Ultra向けβ、read-only設計で送金・投資は不可）：既出の会計系MCP（freee/Misoca/Harvest/spendlog等）はいずれも記帳・請求書作成寄りだが、Anthropic自身が提供する「個人の支出分析」機能という点で新規。日本未提供・スキル移植対象ではないが、`invoice-tax-prep`ドラフトの経費仕分け・確定申告準備フェーズのベンチマーク事例として参考価値あり
+- 確認したが見送り：`coleam00/second-brain-skills`（既出`AgriciDaniel/claude-obsidian`と概念重複・ライセンス未確認）、`Zovo Expense Tracker`／`expense-mcp`（既出spendlogと機能重複）、`JP Qualified Invoice Checker`（マーケットプレイス掲載のみでライセンス・実績未確認）、`borghei/Claude-Skills`個人生産性パッケージ（既出候補群と重複・実在性要確認）
+
+チームの業務効率
+- ★[esa.io公式リモートMCPサーバー](https://docs.esa.io/posts/586)（2026-12-31調査、SaaS公式機能のためライセンス適用外・接続先`https://mcp.esa.io`・OAuth認証、チームOwnerの事前許可設定が必要）：日本の開発者・チーム向け情報共有ツールesa.ioの公式リモートMCP。Claude Code/Desktop/Webから記事検索・閲覧等が可能。既出の`mediiiiium/mcp-jp`（非公式・保守モード入り・実アカウント未検証多数）やChatwork/Backlog/kintone/Garoon公式MCPとは異なり、提供元自身が公式提供する点で安全性・継続性が高い。`pm-ai-kit`の議事録・ナレッジ共有連携の提案ネタとして新規性あり
+- ★[DocBase公式リモートMCPサーバー](https://help.docbase.io/posts/3925317)（2026-12-31調査、SaaS公式機能のためライセンス適用外・接続先`https://mcp.docbase.io/mcp`・HTTPトランスポートのみ対応）：日本の中小企業・チームで使われる社内wiki／ドキュメント共有ツールDocBaseの公式MCP。既出候補に同種の国内ドキュメント共有ツールが無く、esa.io同様「国内チームナレッジ共有ツールの公式連携」という新規の切り口
+- 参考メモ・見送り：Zoom for Claude公式コネクタ（2026-04-09ローンチ済みで鮮度が低い）、Microsoft 365公式コネクタ（SharePoint/OneDrive/Outlook/Teams、2025-10発表済みでcategories.md未収録の漏れだったが新規性なし）、PM系スキル検索での重複候補多数（裏付け不足のため不採用）
+
+転職活動：新規候補なし（`career-ops-job-search`は既出`santifer/career-ops`の再パッケージ、`agent-data/job-search`は有償SaaS依存、`SyncGTM job-hunter skill`は有償MCPコネクタ必須、`claudskills.com「Job Hunt Tracker」`はソース・ライセンス不明、Wantedly Hire MCPは採用企業側ツールのため対象外、を確認しいずれも見送り）
+
+note・コンテンツ制作：新規候補なし（`japanese-writing-drafter`は既出`jzOcb/writing-style-skill`／`lyndonkl/claude`のadvisory-editと概念重複、`redamoon/skills`は対象プラットフォームがZenn/はてなブログでnote.com適合性が薄いため見送り。note公式の2026年12月の新規AI機能発表も確認できず）
+
+既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。今回の候補はAnthropic公式機能・SaaS公式コネクタが中心でSKILL.mdドラフト化になじまないため、Step3のドラフト新規作成は見送り。
+
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。

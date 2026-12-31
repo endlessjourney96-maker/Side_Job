@@ -61,9 +61,9 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-18）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-31）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-30）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-31）
 
 ### 転職活動
 - ★[job-hunt-skills](https://claudeskills.info/plugins/anthropics/claude-plugins-community/job-hunt-skills/)（2026-12-30調査、Anthropic公式コミュニティマーケットプレイス`anthropics/claude-plugins-community`配下・GitHub本体未直接確認のためライセンス未確認）：一般的な求職者向けのスキル・プロンプト・テンプレート集。既出の同マーケットプレイス内「Kate the Career Coach」（エグゼクティブ特化）とは異なり一般層向けという点で新規
@@ -118,6 +118,7 @@
 - ★[Harvest MCP公式コネクタ](https://claude.com/connectors/harvest-mcp)（2026-12-25調査、claude.comマーケットプレイス掲載・[Harvest公式サポート記事](https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP)でも案内あり）：世界的に使われる時間管理・請求書サービスHarvestの公式MCP。Claude上で工数記録・プロジェクト/予算確認・請求書ドラフト作成ができ、他人の工数は編集不可・削除時は確認を求める・請求書は下書きのまま人がレビューして送信という安全設計。既出の`cc-session-tools`/`daily-reflection`/`ccstory`（セッションログからの工数推定）とは異なり、工数記録と請求書発行を同一サービス内で一体化した公式連携という点が新規。ただし英語圏サービスで日本語UIなし・確定申告/インボイス制度対応は未確認のため日本語ユーザーへの適用性は限定的（`invoice-tax-prep`ドラフトの「海外ツール版」参考程度）。非公式の第三者製`ianaleck/harvest-mcp-server`とは別物のため混同注意
 - ★[makz81/spendlog](https://github.com/makz81/spendlog)（2026-12-27調査、MIT・GitHub本体で直接確認済み・npm `spendlog-mcp`・README記載ツール数は38〜43件とソースにより揺れあり）：個人事業主・フリーランス向けの支出管理・予算管理・請求書作成MCPサーバー。データはローカルSQLite保持、PDF請求書・CSV/DATEV出力に対応。既出のMisoca/Harvest/Toggl等のSaaSホスト型と異なり完全ローカル・OSSでMITライセンス確認済みという新規性。`invoice-tax-prep`ドラフトの実装参考候補だが、採用実績は極小（npm週間DL約40件、star数不明）でメンテナンス継続性は未知数
 - ★[TrackingTime MCP Server](https://github.com/TrackingTime/mcp)（2026-12-28調査、GitHub本体直接確認済み・ライセンス未確認・★0、時間管理SaaS「TrackingTime」公式リモートMCP）：タイマー・タイムシートに加え休暇申請・経費記録・リテイナー残高管理・請求書送信まで1つのMCPでカバーする点がToggl/Harvestとの差分。実績は未知数で継続確認が必要
+- ★[Claude Personal Finance](https://techcrunch.com/2026/11/05/Claude-can-now-analyze-your-spending-with-its-new-personal-finance-tool/)（2026-12-31調査、Anthropic公式、2026-11-05発表。Plaid経由で銀行・クレジットカード口座を連携し支出分析ができる機能。米国Pro/Max/Ultra向けβ、read-only設計で送金・投資は不可）：既出の会計系MCP（freee/Misoca/Harvest/spendlog等）はいずれも記帳・請求書作成寄りだが、Anthropic自身が提供する「個人の支出分析」機能という点が新規。日本未提供・スキル移植対象ではないが、`invoice-tax-prep`ドラフトの経費仕分け・確定申告準備フェーズのベンチマークとして参考価値あり
 
 ### note・コンテンツ制作
 - ★[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)（2026-12-26調査、MIT・GitHub本体をclone確認済み・Trendshift掲載・CI稼働中で2026-12-26当日にもコミットがあり活発、star数はバッジ表示のみでAPI未到達のため確認不可）：ブランドカラー・フォントを自動反映し、エディトリアル品質のダイアグラム（HTML+SVG単一ファイル）を生成するAgent Skill。54種類の図解タイプに対応し、drawio/Mermaid/Excalidraw/PlantUMLからのインポートにも対応。既出の図解系候補（`Agents365-ai/drawio-skill`／`yuukiishikawa/business-figures-ja`／`antvis/chart-visualization-skills`）より「自サイトの配色・フォントを読み取って反映する」エディトリアル指向が強く、`note-thumbnail`拡張の実装候補として新規性あり
@@ -194,3 +195,5 @@
 - ★[mediiiiium/mcp-jp](https://github.com/mediiiiium/mcp-jp)（2026-12-27調査、MIT・GitHub本体をclone確認済み・Awesome MCP Servers掲載、star数は確認できず）：公式MCPが存在しない日本のSMB向けSaaS（KING OF TIME・SmartHR・カオナビ・Mazrica Sales・invox・ジョブカン経費精算/ワークフロー・BASE・クラウドサイン・HERP Hire・board・HRMOS勤怠・Misoca・NotePM・KARTE・AKASHI等30以上）に独自実装したMCPコネクタのモノレポ。既出の単一ベンダー公式MCP（Chatwork／Backlog／kintone／Garoon等）と異なり、公式MCPが無い国内SME向けSaaSの隙間を広く埋める点が新規。`dx-consulting-framework`/`pm-ai-kit`の国内SME向けツール連携提案ネタとして有望だが、2026-10-27から保守モード（新規コネクタ追加停止）で、ほぼ全コネクタが実アカウントでの動作未確認と明記されており導入前の個別検証が必須
 - ★[Asana／monday.com／Linear公式コネクタ](https://claude.com/marketplace/plugins/asana-connector)（2026-12-28調査、各社提供・Anthropic Verified・2025年11月掲載・非OSSのためライセンス適用外）：グローバル主要PMツール3社の公式コネクタ。既出は国内SME向け（Backlog/kintone/Chatwork等）中心でAsana/monday.com/Linearは未カバーだった。monday.comの「会議内容からのタスク自動作成・SLA監視・遅延リスク検出」が`pm-ai-kit`の進捗報告・リスク洗い出し拡張の実装参考として有望
 - ★Unified Claude（Team/Enterpriseプラン一般提供・デフォルト有効化、2026-12-28調査、Anthropic公式changelog、GA 2026-11-12）：チャットとClaude Coworkの統合により、処理が必要になった時点でクラウド上に継続する仕組み。スキル移植対象ではないが`dx-consulting-framework`/`pm-ai-kit`のクライアント提案ネタ・ベンチマークとして記録
+- ★[esa.io公式リモートMCPサーバー](https://docs.esa.io/posts/586)（2026-12-31調査、SaaS公式機能のためライセンス適用外・接続先`https://mcp.esa.io`・OAuth認証、チームOwnerの事前許可設定が必要）：日本の開発者・チーム向け情報共有ツールesa.ioの公式リモートMCP。記事検索・閲覧等が可能。既出の`mediiiiium/mcp-jp`（非公式・保守モード入り）やChatwork/Backlog/kintone/Garoon公式MCPとは異なり、esa.io自身が公式提供する点で安全性・継続性が高い。`pm-ai-kit`の議事録・ナレッジ共有連携の提案ネタとして新規性あり
+- ★[DocBase公式リモートMCPサーバー](https://help.docbase.io/posts/3925317)（2026-12-31調査、SaaS公式機能のためライセンス適用外・接続先`https://mcp.docbase.io/mcp`・HTTPトランスポート対応）：日本の中小企業・チームで使われる社内wiki/ドキュメント共有ツールDocBaseの公式MCP。既出候補に同種の国内ドキュメント共有ツールが無く、esa.io同様「国内チームナレッジ共有ツールの公式連携」という新規の切り口
