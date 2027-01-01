@@ -61,11 +61,12 @@
 
 ---
 
-## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2026-12-31）
+## 未導入・検討中（ネット調査 + ChatGPT knowledge由来：2026-09-11時点、以降の「いつものルーティーン」で随時追記。最終更新2027-01-01）
 
-詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2026-12-31）
+詳細な出典URLは `backlog.md` のネタ帳セクション参照。★は特に有望と判断したもの。（最終更新2027-01-01）
 
 ### 転職活動
+- ★[career-compass-mcp](https://github.com/benskamps/career-compass-mcp)（2027-01-01調査、MIT・GitHub本体確認済み・★8・fork1・252コミット）：内定後の条件交渉・複数オファー比較を支援するMCP（`evaluate_offer`による総報酬比較・交渉戦略生成、ローカルWebダッシュボードでの応募進捗管理）。データはローカルYAML保存で外部送信なし。`job-hunt-kit`/`research-kit`は応募〜面接までが中心で内定後工程は未カバーのため新規性あり。既存`salary-negotiation`ドラフトと補完関係
 - ★[job-hunt-skills](https://claudeskills.info/plugins/anthropics/claude-plugins-community/job-hunt-skills/)（2026-12-30調査、Anthropic公式コミュニティマーケットプレイス`anthropics/claude-plugins-community`配下・GitHub本体未直接確認のためライセンス未確認）：一般的な求職者向けのスキル・プロンプト・テンプレート集。既出の同マーケットプレイス内「Kate the Career Coach」（エグゼクティブ特化）とは異なり一般層向けという点で新規
 - ★[pedrambuilds/job-search-skill](https://github.com/pedrambuilds/job-search-skill)（2026-12-26調査、MIT・GitHub本体でライセンス直接確認済み・★24・fork11・2026-12-14公開/最終コミット）：求人探索→適合度採点→求人別の履歴書・カバーレター作成→応募フォーム入力→応募トラッキング→フォローアップ→面接想定問答→模擬面接採点→給与交渉文例まで一気通貫で行う15サブスキル構成。既出の一気通貫型候補（offer-toolkit-skill等）と異なり「Nothing is sent until you say yes」を掲げ、応募送信は必ず直前で停止しユーザー承認が必須という安全設計を明文化。求人取得も企業採用ページ・Greenhouse/Lever/Ashby/SmartRecruiters等の公開求人限定で、Indeed/LinkedIn/Glassdoorのスクレイピングやログイン代行・パスワード入力・CAPTCHA突破を明示的に対象外としている点が既出候補より一段踏み込んだ規約配慮
 - ★[yanliudesign/offer-toolkit-skill](https://github.com/yanliudesign/offer-toolkit-skill)（2026-12-22調査、MIT確認済み・★598・fork63・80commits）：job-hunt→JD分析(Offer Strategy)→履歴書(複数テンプレート)→行動面接(BQ)対策→複数オファー比較→年収交渉までを一気通貫でカバーする6サブスキル構成。既出のMadsLorentzen/ai-job-search（求人収集〜結果記録の全工程型）やsalary-negotiation単体ドラフトとは異なり、BQ面接のストーリーバンク生成と複数テンプレート対応の履歴書添削を併せ持つ点が新規。README「6スキル/12テンプレート」とGitHub About欄「3スキル/11テンプレート」の記述が食い違っており実装時は要再確認。job-huntサブスキルに公開求人情報を探す機能が含まれるため、導入時はスクレイピング規約面の確認が必要
@@ -102,6 +103,7 @@
 - ⚠️openings-mcp／job-apply-plugin（2026-12-28調査）：日本の求人サイト横断検索（前者）、LinkedIn Easy Apply等への自動応募フォーム入力（後者）を行うが、いずれもスクレイピング・自動応募の規約懸念があり不採用。記録のみで★は付けず
 
 ### 個人の業務効率
+- ★[jakedahn/pomodoro](https://github.com/jakedahn/pomodoro)（2027-01-01調査、MIT・GitHub本体確認済み・★56・fork7）：ポモドーロタイマーをCLI＋SKILL.md＋ローカルDBで実装した"System Skill Pattern"の参照実装。セッションを跨いで状態を持ち集中しやすい時間帯等を学習していく設計思想が新規。`invoice-tax-prep`の工数記録の前段にある"集中セッションの確保"を補完でき、`skill-creator`での自作スキル設計パターンの参考にもなる
 - ★[AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian)（2026-12-30調査、MIT・raw.githubusercontent.com経由でLICENSE/README直接確認済み）：Obsidian vaultを「AIセカンドブレイン」化する15スキル+3エージェント構成。既出の公式`obsidianmd/obsidian-skills`（vault操作CLI群のみ）と異なり「取り込み→リンク→検索→vault健全性チェック→リサーチ」まで一気通貫の体系を持つ点が新規。個人の知識管理（企業研究・note記事ネタのストック）の実装参考候補
 - ★Toggl公式MCPサーバー（[app.toggl.com/mcp](https://app.toggl.com/mcp)、2026-12-26調査、Toggl Track社公式プロダクトページ「Toggl MCP is Now in The Claude Directory」で確認。一次情報の掲載日は直接確認できず検索結果からの推定）：APIトークン不要でサインインのみで利用できるリモートMCP（npm `@togglhq/mcp`）。タスク・プロジェクト・工数(time entries)の作成/更新/開始・停止にClaudeから対応。既出のHarvest MCP公式コネクタと同系統のホスト型公式工数管理MCPだが、Toggl Trackという別の主要工数管理ツールの公式MCPは未収録だった。`invoice-tax-prep`/`gig-work-kit`の工数記録自動化の選択肢として有望。SaaSホスト型のためライセンス確認は不可（Harvest同様の扱い）、日本語対応状況は未確認
 - ★[Obsidian公式スキル（obsidianmd/obsidian-skills）](https://github.com/obsidianmd/obsidian-skills)（2026-12-21調査、MIT・GitHub本体でLICENSEファイルを直接clone確認済み・★5.4万超、2026-11-25発表・Obsidian社公式）：obsidian-cli／obsidian-markdown／obsidian-bases／json-canvas等7種のオープンソーススキルで、Claude Code/Desktop/Cursor等から直接Obsidian vaultを操作できる。既出のNotion MCP（タスク・企画管理）とは別系統のノートアプリ公式連携で、個人の知識ベース管理（日々の気づき・議事録メモ・企画ストック等のローカルMarkdown運用）を支援する新規候補
@@ -121,6 +123,7 @@
 - ★[Claude Personal Finance](https://techcrunch.com/2026/11/05/Claude-can-now-analyze-your-spending-with-its-new-personal-finance-tool/)（2026-12-31調査、Anthropic公式、2026-11-05発表。Plaid経由で銀行・クレジットカード口座を連携し支出分析ができる機能。米国Pro/Max/Ultra向けβ、read-only設計で送金・投資は不可）：既出の会計系MCP（freee/Misoca/Harvest/spendlog等）はいずれも記帳・請求書作成寄りだが、Anthropic自身が提供する「個人の支出分析」機能という点が新規。日本未提供・スキル移植対象ではないが、`invoice-tax-prep`ドラフトの経費仕分け・確定申告準備フェーズのベンチマークとして参考価値あり
 
 ### note・コンテンツ制作
+- ★[jamditis/claude-skills-journalism](https://github.com/jamditis/claude-skills-journalism)（journalism-core内`fact-check-workflow`/`source-verification`、2027-01-01調査、MIT・GitHub本体でLICENSE直接確認済み・★498・fork78・16スキル構成、最終コミット2026-12-29で活発）：主張を1件ずつ抽出し一次証拠収集→評価→訂正まで行う`fact-check-workflow`と、SIFT法＋ディープフェイク/C2PA検証でソースの真正性を確認する`source-verification`の2スキル。既出の`note-boss`7工程には「公開前の事実確認・ファクトチェック」工程が皆無で、そのギャップを埋める初の実装候補。`note-research`/`note-editor`への工程追加候補として有望
 - ★[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)（2026-12-26調査、MIT・GitHub本体をclone確認済み・Trendshift掲載・CI稼働中で2026-12-26当日にもコミットがあり活発、star数はバッジ表示のみでAPI未到達のため確認不可）：ブランドカラー・フォントを自動反映し、エディトリアル品質のダイアグラム（HTML+SVG単一ファイル）を生成するAgent Skill。54種類の図解タイプに対応し、drawio/Mermaid/Excalidraw/PlantUMLからのインポートにも対応。既出の図解系候補（`Agents365-ai/drawio-skill`／`yuukiishikawa/business-figures-ja`／`antvis/chart-visualization-skills`）より「自サイトの配色・フォントを読み取って反映する」エディトリアル指向が強く、`note-thumbnail`拡張の実装候補として新規性あり
 - ★[finelagusaz/proofread-ja](https://github.com/finelagusaz/proofread-ja)（2026-12-20調査、MIT・一部`references/jtf-style.md`のみCC BY 4.0・★8・最終コミット2026-12-14で活発）：JTF（日本翻訳連盟）日本語標準スタイルガイド準拠の校正を行う`proofread-ja`（誤字脱字・表記揺れ・文法）と、小説/ブログ/技術文書/ビジネス等モード別に推敲する`refine-ja`の2スキル構成。既出のstop-ai-slop-jp／yomiyasu／natural-japanese／humanizer-ja（いずれもAI臭除去・文体修正が主眼）と異なり、業界標準スタイルガイド準拠という切り口が新規。`note-editor`の校正工程強化の実装候補。取り込む場合は一部ファイルがCC BY 4.0である点に留意
 - ★[antvis/chart-visualization-skills](https://github.com/antvis/chart-visualization-skills)（antv-infographicスキル、2026-12-20調査、MIT・★556・コミット65件で活発）：テキストからインフォグラフィックを生成するAIエージェント向けSkill集。比較・時系列・階層・関係等50種類以上のテンプレートに対応。既出`note-thumbnail`（HTML/SVGのブランドカードのみ）・`business-figures-ja`/`drawio-skill`（概念図・技術図解）とは異なり、本文中に貼る本格的なインフォグラフィック生成に特化している点が新規

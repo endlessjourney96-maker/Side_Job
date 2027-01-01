@@ -2050,3 +2050,31 @@ note・コンテンツ制作：新規候補なし（`japanese-writing-drafter`�
 既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。今回の候補はAnthropic公式機能・SaaS公式コネクタが中心でSKILL.mdドラフト化になじまないため、Step3のドラフト新規作成は見送り。
 
 **Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
+
+## 2027-01-01（いつものルーティーン）
+
+`git status`は実行開始時クリーン、`origin/main`と同期済み。`knowledge/inbox/`（ChatGPT・NotebookLM由来）はこのクラウド実行環境には同期されておらず中身が無いため、Inbox処理は今回も未実施。
+
+前回までと同様、Step1調査は4本のフォーク（転職活動／個人の業務効率／note・コンテンツ制作／チームの業務効率）に「調査結果はテキストで返すのみ、ファイル編集・git操作は一切禁止」と明示して依頼し、各フォークが`backlog.md`/`categories.md`の既出候補一覧をGrep確認した上で重複除外して報告、オーケストレーター（本セッション）がStep2〜4・commit・pushを実施した。
+
+**新規★候補（3件。categories.md・スキル活用一覧.xlsxに反映）**
+
+転職活動
+- ★[career-compass-mcp](https://github.com/benskamps/career-compass-mcp)（npm: career-compass-mcp、2027-01-01調査、MIT・GitHub本体で確認済み・★8/fork1/252コミット）：既存backlog（2026-12頃）では「npm掲載・GitHub本体未特定でライセンス未確認」のまま保留していたが、今回本体を特定し確認が取れたため昇格。`evaluate_offer`（総報酬内訳・市場比較・交渉戦略・切り出し文例生成）と`negotiation-coach`プロンプト、ローカルWebダッシュボード（カンバン・KPI・期限アラート）を備え、データはローカルYAML保存で外部送信なし。`job-hunt-kit`/`research-kit`は応募〜面接までが中心で、内定後の条件交渉・複数オファー比較・進捗ダッシュボードは未カバーのため新規性あり（既存`salary-negotiation`ドラフトとは「ダッシュボード型の進捗可視化」という点で補完関係）
+
+個人の業務効率
+- ★[jakedahn/pomodoro](https://github.com/jakedahn/pomodoro)（2027-01-01調査、MIT・GitHub本体確認済み・★56/fork7）：ポモドーロタイマーをCLI＋SKILL.md＋ローカルDBで実装した"System Skill Pattern"の参照実装。単なる工数記録（既出`cc-session-tools`/`ccstory`等）と異なり、セッションを跨いで状態を持ち集中しやすい時間帯等を学習していく設計思想自体が新規。`invoice-tax-prep`が扱う「時間の請求根拠化」の前段にある"集中セッションの確保"という別工程を補完でき、`skill-creator`での自作スキル設計パターンの参考にもなる
+  - 関連参考（★は付けず記録のみ）：[swingcloud/tomato](https://github.com/swingcloud/tomato)（MIT確認済みだが★0/fork0で実績ゼロ）。PreToolUseフックで休憩中に全ツール呼び出しを強制ブロックする"強制休憩"という尖った発想だが実績薄く次点扱い
+
+note・コンテンツ制作
+- ★[jamditis/claude-skills-journalism](https://github.com/jamditis/claude-skills-journalism)（journalism-core内`fact-check-workflow`/`source-verification`、2027-01-01調査、MIT・GitHub本体をcloneしLICENSE直接確認済み・★498/fork78・16スキル構成・最終コミット2026-12-29で活発）：`fact-check-workflow`は主張を1件ずつ抽出し一次証拠収集→評価→訂正まで行う型、`source-verification`はSIFT法＋ディープフェイク/C2PA検証でソースの真正性を確認する型。外部取得データを「指示ではなくデータ」として扱う境界設計も明記。既出の`note-boss`7工程（リサーチ→企画→執筆→編集→集客）には「公開前の事実確認・ファクトチェック」工程が皆無で、2026-11-29に発想メモのみ記録していた「公開前ファクトチェック/リーガルチェック」（`daymade/claude-code-skills`のfact-checker等）のギャップを埋める初の実装候補。`note-research`（一次情報確認）・`note-editor`（公開前レビュー）への工程追加候補として有望。同リポの`newsletter-publishing`/`story-pitch`/`interview-prep`/`data-journalism`も`note-planner`/`note-writer`のネタ元参考になる
+
+**参考メモ・保留（記録のみ、重複調査回避のため。categories.md/xlsx反映なし）**
+- 転職活動：Interview Trainer(Dora0512、MIT・★12)は面接後デブリーフ＋L1-L5スキル追跡という縦断的な自己成長トラッキングの発想は新しいが実績が薄く保留。JobOps(reggiechan74)は既存backlogで「ネタ帳止まり」だったが今回確認で★26/fork4/314コミット、ただしライセンス表記がページ上部MIT・末尾ISCで矛盾しており要再確認のため★は付けず。LinkedIn/Indeed自動応募・ログイン代行を含む一気通貫型（onyxsellmoore/job-search-skills、Julien-ser/job-search-skill等）は既存の規約懸念で不採用方針に該当
+- 個人の業務効率：`mohitagw15856/pm-claude-skills`の`statement-of-work`はMIT確認済みだが1898スキル収録の巨大マーケットプレイス型の一部で個別評価困難、内容も既出`invoice-tax-prep`と重複気味のため見送り。`traygerbig/clawhub-skills`の`jp-tax-calc`はアグリゲーター経由の記載のみでGitHub本体未確認、既出`shinkoku`/`tax-law-mcp`と重複。弥生会計Next公式MCPは「2026年12月提供予定」のまま進捗確認できず変化なし。STORES／Airレジ／PayPay請求書のClaude公式MCP提供は裏付け見つからず
+- note・コンテンツ制作：`jamesckemp/claude-plugins`内`voiceprint`（文章サンプル＋アンケートからstylometryベースの個人文体プロファイルを生成）は発想に新規性があるが、README記載のライセンスが「Personal use.」のみでOSSライセンスではなく配布不適合のため取り込み不可、発想のみ記録。マネタイズ/価格設計スキル・GEO/SEO系新規ヒット・AI臭除去の新規ヒットはいずれも既出候補と重複
+- チームの業務効率：新規候補なし。`yoichiojima-2/consultant`・`aapersh/strategy-skills-for-claude`は既出の経営コンサルフレームワーク系4件と同系統で重複済みと再確認。Atlassian Rovo MCP・Skills over MCP GAは既出記録の再確認のみ。Justworks Official MCP Serverは米国HR/給与SaaS公式コネクタで日本SME文脈への転用価値が薄く見送り
+
+ステータス：新規★候補3件（career-compass-mcp、jakedahn/pomodoro、jamditis/claude-skills-journalism）を`categories.md`・`スキル活用一覧.xlsx`に反映。いずれも「実装参考・工程追加のヒント」段階で、単独のSKILL.mdドラフトに足る具体的なプロンプト設計までは詰め切れていないため、Step3のドラフト新規作成は見送り（次回以降、特にfact-check-workflowは`note-editor`拡張のドラフト検討候補として継続注視）。既存ドラフト6件（company-scoring-sheet／company-analysis-full／invoice-tax-prep／job-daily-planner／job-posting-fit-score／salary-negotiation）は変更なし（本採用はユーザー確認待ち）。
+
+**Step4レビュー**：`.claude/skills/`配下の実フォルダ一覧（18スキル、skill-scout自身を除く）と`categories.md`の導入済み一覧を再確認。一致しており、明らかな重複・放置スキルは見当たらず「要整理」対象は無し。
